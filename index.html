@@ -7200,16 +7200,19 @@ function curPage(){
    return '<figure class="cu-sl" data-k="'+x.g.k+'"><div class="cu-tag" style="background:'+x.g.c+'">'+x.g.t+'</div>'
     +'<a href="#" onclick="curZoom(\'img/'+x.m[0]+'.jpg?v='+v+'\',\''+x.m[1]+'\');return false;"><img src="img/'+x.m[0]+'.jpg?v='+v+'" alt="'+x.m[1]+'"'+(i>1?' loading="lazy"':'')+'></a>'
     +'<figcaption>'+x.m[1]+' <span>🔍 누르면 크게</span></figcaption></figure>'; }).join('');
- return '<div class="pghero big" style="background:linear-gradient(120deg,#4A0F22,#7B1733)"><div class="pgeyebrow">CURRICULUM · 커리큘럼</div><h2>과목별 커리큘럼</h2><p>옆으로 넘겨 보세요 — 영어회화부터 토스까지 한 장씩</p></div>'
+ return '<div class="pghero big" style="background:linear-gradient(120deg,#4A0F22,#7B1733)"><div class="pgeyebrow">CURRICULUM · 커리큘럼</div><h2>과목별 커리큘럼</h2><p>아래로 내려 보세요 — 영어회화부터 토스까지 한 장씩</p></div>'
   +'<div class="cu-tabs" id="cuTabs">'+tabs+'</div>'
   +'<div class="cu-car"><button type="button" class="cu-ar l" aria-label="이전" onclick="curStep(-1)">‹</button>'
   +'<div class="cu-tr" id="cuTr" onscroll="curSync()">'+sl+'</div>'
   +'<button type="button" class="cu-ar r" aria-label="다음" onclick="curStep(1)">›</button></div>'
-  +'<div class="cu-ct" id="cuCt">1 / '+CUSL.length+' · 옆으로 넘기세요 ›</div>'
+  
   +'<div class="cu-cta" id="cuCta">'+curCta(CURR[0])+'</div>'+CTA();
 }
 function curCta(g){ return '<a href="#" class="a" style="background:'+g.c+'" onclick="try{rsvOpen(\''+g.rs+'\');}catch(e){}return false;">'+g.t+' 상담 예약</a><a href="tel:0314666969" class="b">📞 031-466-6969</a>'; }
-function curTo(i,inst){ var tr=document.getElementById('cuTr'); if(!tr)return; i=Math.max(0,Math.min(CUSL.length-1,i)); var el=tr.children[i]; if(!el)return; tr.scrollTo({left:el.offsetLeft-tr.offsetLeft,behavior:inst?'auto':'smooth'}); if(inst){_cuI=-1;curSync();} }
+/* 2026-11-30 대표님 「옆으로 누르면서 하게 하지말고 밑으로 스크롤로 변경」 — 세로로 쌓고 탭은 해당 과목 위치로 내려감 */
+function curTo(i,inst){ var tr=document.getElementById('cuTr'); if(!tr)return; i=Math.max(0,Math.min(CUSL.length-1,i)); var el=tr.children[i]; if(!el)return; try{ el.scrollIntoView({behavior:inst?'auto':'smooth',block:'start'}); }catch(e){ el.scrollIntoView(); } _cuI=-1; curMark(i); }
+function curMark(i){ _cuI=i; var x=CUSL[i]; if(!x)return; var cc=document.getElementById('cuCta'); if(cc&&cc.getAttribute('data-k')!==x.g.k){ cc.innerHTML=curCta(x.g); cc.setAttribute('data-k',x.g.k); }
+ var ts=document.querySelectorAll('#cuTabs a'); for(var j=0;j<ts.length;j++){ ts[j].classList.toggle('on',ts[j].getAttribute('data-k')===x.g.k); } }
 function curStep(d){ curTo(_cuI+d); }
 function curSync(){ var tr=document.getElementById('cuTr'); if(!tr)return; var w=tr.clientWidth||1, i=Math.round(tr.scrollLeft/w); if(i===_cuI)return; _cuI=i; var x=CUSL[i]; if(!x)return;
  var ct=document.getElementById('cuCt'); if(ct) ct.innerHTML=(i+1)+' / '+CUSL.length+' · '+x.g.t+(i<CUSL.length-1?' · 옆으로 넘기세요 ›':'');
@@ -23933,14 +23936,15 @@ body.has-tab #deskPop .dk-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-ar
 .cu-s{padding:22px 4px 8px;scroll-margin-top:64px}
 .cu-tabs a.on{background:var(--cc);color:#fff!important}
 .cu-car{position:relative;max-width:900px;margin:12px auto 0}
-.cu-tr{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:0;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.cu-tr{display:flex;flex-direction:column;gap:22px;overflow:visible}
 .cu-tr::-webkit-scrollbar{display:none}
-.cu-sl{flex:0 0 100%;scroll-snap-align:center;margin:0;padding:0 4px;box-sizing:border-box;position:relative}
+.cu-sl{flex:none;margin:0;padding:0 4px;box-sizing:border-box;position:relative;scroll-margin-top:70px}
+.cu-ar{display:none!important}
 .cu-sl>a{display:block;background:#fff;border:1.5px solid #E7DCCB;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(60,40,20,.08)}
 .cu-sl img{display:block;width:100%;height:auto}
 .cu-sl figcaption{padding:8px 6px 0;font-size:14.5px;font-weight:900;color:#1F1B14;display:flex;justify-content:space-between;gap:8px;word-break:keep-all}
 .cu-sl figcaption span{flex:none;font-size:12px;font-weight:800;color:#8A6A22}
-.cu-tag{display:none;position:absolute;left:14px;top:10px;z-index:2;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:3px 11px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.cu-tag{display:inline-block;position:absolute;left:14px;top:10px;z-index:2;color:#fff;font-weight:900;font-size:13px;border-radius:999px;padding:3px 11px;box-shadow:0 2px 8px rgba(0,0,0,.2)}
 .cu-ar{position:absolute;top:220px;z-index:3;width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:rgba(123,23,51,.88);color:#fff;font-size:30px;font-weight:900;line-height:38px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .cu-ar.l{left:-6px}.cu-ar.r{right:-6px}
 @media(max-width:700px){.cu-ar{top:150px;width:40px;height:40px;font-size:26px;line-height:32px}.cu-ar.l{left:2px}.cu-ar.r{right:2px}}
