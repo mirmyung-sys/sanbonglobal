@@ -6107,10 +6107,10 @@ function heroShelfHTML(){
  +SLIDES.map(function(s,i){
   var t=String(s.t||'').replace(/<br\s*\/?>/g,' ');
   var eb=String(s.e||'').split('·');
-  return '<button type="button" class="hsh-c'+(s.faces&&!s.aki?' fc':'')+(s.wide?' wd':'')+(s.aki?' ak':'')+(s.chips?' ch':'')+'" onclick="'+("try{sgaHit('"+_hsKey(s)+"')}catch(e){};"+String(s.act)).replace(/"/g,'&quot;')+'" style="'+(s.bg?'background-image:url('+s.bg+');':'')+'">'
+  return '<button type="button" class="hsh-c'+(s.faces&&!s.aki&&s.faces.length<=2?' fc':'')+(s.wide?' wd':'')+(s.aki?' ak':'')+(s.chips?' ch':'')+'" onclick="'+("try{sgaHit('"+_hsKey(s)+"')}catch(e){};"+String(s.act)).replace(/"/g,'&quot;')+'" style="'+(s.bg?'background-image:url('+s.bg+');':'')+'">'
    +'<span class="hsh-ov" style="background:'+(s.pbg||'#7B1733')+'"></span><span class="hsh-dk"></span>'
    +(s.bd||i<2?'<span class="hsh-bd">'+(s.bd||(i===0?'NEW':'HOT'))+'</span>':'')
-   +'<span class="hsh-e">'+(s.st||eb[0].trim())+'</span>'+(s.faces&&!s.aki?'<span class="hsh-fc">'+s.faces.map(function(f,k){return '<span><img src="img/teachers/'+f+'.png" alt="'+(s.fnames?s.fnames[k]:'')+' 강사"><b>'+(s.fnames?s.fnames[k]:'')+'</b></span>';}).join('')+'</span>':'')
+   +'<span class="hsh-e">'+(s.st||eb[0].trim())+'</span>'+(s.faces&&!s.aki&&s.faces.length<=2?'<span class="hsh-fc">'+s.faces.map(function(f,k){return '<span><img src="img/teachers/'+f+'.png" alt="'+(s.fnames?s.fnames[k]:'')+' 강사"><b>'+(s.fnames?s.fnames[k]:'')+'</b></span>';}).join('')+'</span>':'')
    +(s.aki?'<img class="hsh-aki" src="'+s.aki+'" alt="산본글로벌어학원 AI 강사 아키">':'')
    +(s.chips?'<span class="hsh-ch">'+(s.go?'<em style="flex-basis:100%;font-style:normal;font-size:11.5px;font-weight:800;color:#F6D58A;margin-bottom:2px">👆 클릭하시면 과정이 보입니다</em>':'')+s.chips.map(function(c,i){return s.gk&&s.gk[i]?'<i onclick="event.stopPropagation();if(window.SGA_GUIDE)SGA_GUIDE.open(\''+s.gk[i]+'\')" style="cursor:pointer;flex:0 0 calc(33.3% - 3px);box-sizing:border-box;text-align:center">'+c+'</i>':s.go&&s.go[i]?'<i onclick="event.stopPropagation();location.href=\''+s.go[i]+'\'" style="cursor:pointer;flex:0 0 calc(50% - 2px);box-sizing:border-box;text-align:center">'+c+' ›</i>':'<i>'+c+'</i>';}).join('')+'</span>':'<span class="hsh-t">'+t+'</span>')
    +'<span class="hsh-s">'+(eb[1]?eb[1].trim():'')+'</span>'
