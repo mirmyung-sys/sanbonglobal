@@ -24716,7 +24716,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1201c';
+var V='?v=1201d';
 function IM(k,alt){return '<div style="max-width:640px;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(91,16,38,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:640px;margin:0 auto 10px"><img src="img/'+k+'.jpg" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타나이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
@@ -24731,7 +24731,7 @@ var S={
  toss:['토익스피킹','TOEIC SPEAKING',[],['viv','syj']],
  opic:['오픽','OPIc',[],['kelly']],
  toefl:['토플','TOEFL',[],['viv']],
- winter:['겨울방학 특강','WINTER',['c6_winter','c6_jlpt','c6_chnin','c6_engwk'],['syj','elly','kmj','oh']]
+ winter:['겨울방학 벼락치기','WINTER',['c6_winter','c6_jlpt','c6_chnin','c6_engwk'],['syj','elly','kmj','oh']]
 };
 window.sgaSubjPage=function(k){var x=S[k];if(!x)return '';
  var ids=x[3].map(function(t){return '<a href="#" onclick="var e=document.getElementById(\'s6_'+t+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});return false;" style="padding:7px 13px;border-radius:999px;border:1px solid #C9A27E;color:#5B1026;font-size:13.5px;font-weight:700;text-decoration:none;background:#fff">'+TN[t]+'</a>';}).join('');
@@ -24764,8 +24764,8 @@ function today(){return new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
 window.sg2PopClose=function(off){if(off){try{localStorage.setItem('sga_sg2pop_off',today());}catch(e){}}var p=document.getElementById('sg2Pop');if(p)p.remove();};
 function show(){try{if(localStorage.getItem('sga_sg2pop_off')===today())return;}catch(e){}
  if(document.getElementById('sg2Pop'))return;
- var m=document.createElement('div');m.id='sg2Pop';m.setAttribute('role','dialog');m.setAttribute('aria-label','겨울방학 특강 · 올프리패스권');
- m.innerHTML='<div class="sg2w"><div class="sg2c" onclick="sg2PopClose();openPage(\'겨울방학특강\')"><img src="img/pop_winter.jpg'+V+'" alt="겨울방학 특강"></div><div class="sg2c" onclick="sg2PopClose();openPage(\'어학상품권\')"><img src="img/pop_allfree.jpg'+V+'" alt="SGA 어학상품권 올프리패스권"></div></div><div class="sg2b"><button type="button" class="sg2k" onclick="sg2PopClose(true)">오늘 하루 보지 않기</button><button type="button" class="sg2x" aria-label="닫기" onclick="sg2PopClose()">✕</button></div>';
+ var m=document.createElement('div');m.id='sg2Pop';m.setAttribute('role','dialog');m.setAttribute('aria-label','겨울방학 벼락치기 · 올프리패스권');
+ m.innerHTML='<div class="sg2w"><div class="sg2c" onclick="sg2PopClose();openPage(\'겨울방학특강\')"><img src="img/pop_winter.jpg'+V+'" alt="겨울방학 벼락치기"></div><div class="sg2c" onclick="sg2PopClose();openPage(\'어학상품권\')"><img src="img/pop_allfree.jpg'+V+'" alt="SGA 어학상품권 올프리패스권"></div></div><div class="sg2b"><button type="button" class="sg2k" onclick="sg2PopClose(true)">오늘 하루 보지 않기</button><button type="button" class="sg2x" aria-label="닫기" onclick="sg2PopClose()">✕</button></div>';
  m.addEventListener('click',function(e){if(e.target===m)sg2PopClose();});
  document.body.appendChild(m);}
 function wait(){var n=0,t=setInterval(function(){n++;if(n>60){clearInterval(t);return;}if(document.querySelector('.amodal.open')||document.getElementById('admLogin'))return;clearInterval(t);show();},500);}
