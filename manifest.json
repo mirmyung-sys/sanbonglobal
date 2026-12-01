@@ -3,7 +3,7 @@
   "short_name": "SGA",
   "description": "산본글로벌어학원 — 출석체크, 아키 AI 강의실, 시간표·수강신청을 한 곳에서.",
   "id": "/app.html",
-  "start_url": "/app.html",
+  "start_url": "/index.html?src=app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
