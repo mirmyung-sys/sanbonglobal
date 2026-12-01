@@ -7764,7 +7764,7 @@ const PAGES={
  '산글AI토익':stPage,
  'JLPT방특':jlptN3Page,
  '이벤트혜택':eventHubPage,
- '강사소개':teacherPage(),
+ '강사소개':sgaT6Page,
  '시험대비반':tGrid('linear-gradient(120deg,#8f1a20,#c81f2b)','시험대비반','토익 · JLPT · 토스 · 오픽 · HSK 한 번에',T_EXAM),
  '영어수강':tGrid('linear-gradient(120deg,#0e5a3c,#1aa06e)','영어회화','원어민과 함께 기초부터 프리토킹까지',T_ENG),
  '일본어수강':tGrid('linear-gradient(120deg,#8a2560,#d64f97)','일본어','회화 · JLPT · 원어민, 살아있는 일본어',T_JPN),
@@ -7795,7 +7795,7 @@ const PAGES={
  /* 2026-08-30 · 대표님 지시로 구독제(아키패스)는 내렸습니다.
     함수는 남겨 두었지만 PAGES 에서 빼서 화면에서는 열리지 않습니다.
     다시 쓰실 때 이 줄을 살리시면 됩니다: '아키패스':passPage, */
- '강사소개':staffPage,
+ '강사소개':sgaT6Page,
  '오시는길':mapPage,
  '시험일 맞춤 단기집중':function(){return oneHubPage(4);},
  '중도입학':midTermPage,
@@ -16141,6 +16141,17 @@ function staffDetail(gi,ti){var G=TSTAFF[gi],t=G&&G.list[ti];if(!t)return;
   +'<div class="pgnote">담당 반은 개강 시점에 따라 조정될 수 있습니다 · 시간표 문의 031-466-6969</div>'
   +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0"><button class="one-cta" style="flex:1 1 220px" onclick="window._bkCat=\''+cat+'\';openPage(\'수강신청\')">이 선생님 수업 보기 ›</button>'
   +'<button class="one-cta" style="flex:1 1 220px;background:#fff;color:#7B1733;border:2px solid #7B1733" onclick="rsvOpen()">무료 청강 예약</button></div></div>');}
+
+/* 2026-12-01 대표님 「전체강사 저렇게 만들어 · 전부 올려 강사진」 — 강사마다 6장 카드뉴스 세로 스크롤(옆으로 넘기기 없음·금액 없음) */
+function sgaT6Page(){
+ var G=[['토익 · 시험대비',[['syj','송윤정'],['elly','엘리 킴'],['viv','김현정(Vivienne)'],['deb','최자운(Deborah)']]],
+ ['영어회화',[['jer','제롤린(Jerollyn)'],['kate','케이티(Kate)'],['may','권미화(May)'],['kelly','켈리(KELLY)']]],
+ ['일본어 · JLPT',[['kmj','김민정'],['tanai','타나이 치토세'],['mihiro','조미히로'],['seo','서정아'],['momo','나카무라 모모코']]],
+ ['중국어 · 신HSK',[['ha','하홍금'],['hyun','현지인'],['oh','오금한']]]];
+ var nav='<div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:14px 0 18px">'+G.map(function(g,i){return '<a href="#" onclick="var e=document.getElementById(\'t6g'+i+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});return false;" style="padding:10px 16px;border-radius:999px;background:#7B1733;color:#FFF8EC;font-weight:800;font-size:15px;text-decoration:none">'+g[0]+'</a>';}).join('')+'</div>';
+ var body=G.map(function(g,i){return '<section id="t6g'+i+'" style="margin:0 0 28px"><h2 style="text-align:center;color:#7B1733;font-size:24px;margin:22px 0 6px">'+g[0]+'</h2><div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px">'+g[1].map(function(t){return '<a href="#" onclick="var e=document.getElementById(\'t6_'+t[0]+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});return false;" style="padding:6px 12px;border-radius:999px;border:1px solid #C9A27E;color:#5B1026;font-size:13px;font-weight:700;text-decoration:none;background:#fff">'+t[1]+'</a>';}).join('')+'</div>'+g[1].map(function(t){return '<div id="t6_'+t[0]+'" style="max-width:640px;margin:0 auto 22px"><img src="img/t6_'+t[0]+'.jpg?v=1201" alt="'+t[1]+' 강사 소개" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(91,16,38,.12)"></div>';}).join('')+'</section>';}).join('');
+ return '<div style="text-align:center;padding:18px 10px 4px"><div style="color:#B08A5A;font-weight:800;letter-spacing:.08em;font-size:13px">TEACHERS · 강사진</div><h2 style="color:#5B1026;font-size:28px;margin:6px 0">산본글로벌 강사진</h2><p style="color:#6B4A52;margin:0">강사님마다 이력 · 수업 방식 · 시간표 · 수강후기를 아래로 내려 보세요</p></div>'+nav+body+'<div class="pgnote" style="text-align:center">상담 031-466-6969 · 산본역 3번 출구 롯데프라자 7층</div>'+(typeof CTA==='function'?CTA():'');
+}
 function staffPage(){
  var _n=TSTAFF.reduce(function(a,G){return a+G.list.length;},0);
  var body=TSTAFF.map(function(G){
