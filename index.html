@@ -24614,7 +24614,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1202n';
+var V='?v=1202o';
 function IM(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(91,16,38,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 10px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타나이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
@@ -24624,12 +24624,12 @@ var S={
  toeic:['토익','TOEIC',['c6_toeicw'],['syj','elly'],TB,['cur_toeic','cur_exam_en']],
  japanese:['일본어','JAPANESE',['c6_jlpt','c6_sat'],['kmj','tanai','mihiro','seo','momo'],null,['cur_ja','cur_ja_book','cur_jlpt']],
  jlpt:['JLPT','JLPT',['c6_jlpt'],['kmj'],null,['cur_jlpt','cur_ja_book']],
- chinese:['중국어','CHINESE',['c6_chnin','c6_sat'],['oh','ha','hyun'],null,['cur_zh','cur_zh_book','cur_hsk']],
+ chinese:['중국어','CHINESE',['c6_hsk','c6_sat'],['oh','ha','hyun'],null,['cur_zh','cur_zh_book','cur_hsk']],
  hsk:['신HSK','HSK',['c6_hsk'],['hyun','ha'],null,['cur_hsk','cur_zh_book']],
  toss:['토익스피킹','TOEIC SPEAKING',['c6_sat'],['kelly','deb','viv','syj'],null,['cur_tos']],
  opic:['오픽','OPIc',['c6_sat'],['kelly','viv'],null,['cur_opic']],
  toefl:['토플','TOEFL',[],['viv']],
- winter:['겨울방학 벼락치기','WINTER',['c6_toeicw','c6_winter','c6_sat','c6_jlpt','c6_chnin','c6_engwk'],['syj','elly','jer','viv','kmj','oh']]
+ winter:['겨울방학 벼락치기','WINTER',['c6_toeicw','c6_winter','c6_sat','c6_jlpt','c6_engwk'],['syj','elly','jer','viv','kmj','oh']]
 };
 var SYJ='<div style="max-width:900px;margin:0 auto 18px;padding:14px 16px;border-radius:14px;background:#7B1733;text-align:center"><div style="color:#FFF8EC;font-size:17px;font-weight:800">송윤정 만점강사의 토익 스파르타,</div><div style="color:#FFD66B;font-size:20px;font-weight:900;margin-top:2px">산본·군포·금정 학원 중 오직 산본글로벌어학원에서만</div></div>';
 var ENGW='<div id="w_eng" style="max-width:640px;margin:0 auto 18px;padding:18px 16px;border-radius:16px;background:#FFF8EC;border:2px solid #C9A27E"><div style="text-align:center;color:#7B1733;font-size:22px;font-weight:900">🗣️ 겨울방학 영어회화</div><div style="text-align:center;color:#6B4A52;font-size:14.5px;margin:4px 0 12px">원어민과 대화하는 회화반</div>'+[['🌅','새벽반','출근·등교 전 이른 아침'],['🌆','저녁반','퇴근·하교 후 저녁'],['🗓️','토요 주말반','토요일 오전 · 김현정 강사 (신규)'],['🎓','대학생 방학반','방학 두 달 회화 집중'],['🛋️','쾌적한 실내','넓고 밝은 롯데프라자 7층 강의실'],['🚇','최고의 입지','산본역 3번 출구 바로 앞']].map(function(r){return '<div style="display:flex;align-items:center;gap:10px;padding:9px 6px;border-top:1px solid #EAD9C4"><span style="font-size:22px">'+r[0]+'</span><b style="color:#5B1026;font-size:16px;min-width:92px">'+r[1]+'</b><span style="color:#4A3A3F;font-size:14.5px">'+r[2]+'</span></div>';}).join('')+'<div style="text-align:center;margin-top:14px"><a href="#" onclick="openPage(\'수강신청\');try{bkGo(\'영어회화\')}catch(e){}return false;" style="display:inline-block;padding:13px 26px;border-radius:999px;background:#C8102E;color:#fff;font-size:17px;font-weight:900;text-decoration:none">영어회화 등록하기 ›</a><div style="margin-top:8px;color:#6B4A52;font-size:13px">레벨 테스트 후 맞는 반으로 안내 · ☎ 031-466-6969</div></div></div>';
@@ -24663,7 +24663,7 @@ function hook(){
     ['opic','오픽',['c6_sat'],null,['cur_opic'],['kelly','viv']],
     ['toss','토익스피킹',['c6_sat'],null,['cur_tos'],['kelly','deb','viv','syj']],
     ['japanese','일본어 · JLPT',['c6_jlptn3','c6_jlptsat','c6_jlpt','c6_sat'],null,['cur_ja','cur_ja_book','cur_jlpt'],['kmj','tanai','mihiro','seo','momo']],
-    ['chinese','중국어 · 신HSK',['c6_chnin','c6_hsk','c6_sat'],null,['cur_zh','cur_zh_book','cur_hsk'],['oh','ha','hyun']],
+    ['chinese','중국어 · 신HSK',['c6_hsk','c6_sat'],null,['cur_zh','cur_zh_book','cur_hsk'],['oh','ha','hyun']],
     ['english','영어회화',['c6_engwk','c6_sat'],null,['cur_en','cur_en_book'],['jer','kate','may','kelly','viv','deb']]];
    var B='display:inline-block;padding:10px 16px;border-radius:999px;border:2px solid #7B1733;font-size:15px;font-weight:800;cursor:pointer;margin:0;';
    var tabs='<div id="nwTabs" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 18px;padding:10px 4px;background:#FBF6F0;position:sticky;top:0;z-index:3">'+L.map(function(x){return '<button type="button" data-k="'+x[0]+'" onclick="sgNwTab(\''+x[0]+'\')" style="'+B+'background:#fff;color:#7B1733">'+x[1]+'</button>';}).join('')+'</div>';
