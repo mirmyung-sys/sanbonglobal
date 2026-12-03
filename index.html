@@ -5955,12 +5955,10 @@ function sgaHitsLoad(cb){
   setTimeout(function(){fin({});},6000);
  }catch(e){ fin({}); }
 }
-/* 2026-12-03 대표님 「우리도 조회수 조사해봐」 — 직원·마리 확인 접속은 세지 않음(?staff=1 로 한 번 열면 그 브라우저는 영구 제외, ?staff=0 해제) + 같은 브라우저가 같은 글을 하루에 여러 번 열어도 1번만 */
+/* 2026-12-03 대표님 「우리도 새로고침 하면 늘어나게 · 조회수 나오게」 — 글·페이지 조회수는 열 때마다(새로고침 포함) +1. 방문자(명)만 브라우저당 하루 1번. 푸터에 오늘 조회수 표시 */
 (function(){try{var q=location.search;if(/[?&]staff=1/.test(q))localStorage.setItem('sga_staff','1');if(/[?&]staff=0/.test(q))localStorage.removeItem('sga_staff');}catch(e){}})();
 function _sgStaff(){try{return localStorage.getItem('sga_staff')==='1';}catch(e){return false;}}
 function sgaHit(id){
- if(_sgStaff())return;
- try{ if(!/^(site|pv_)/.test(String(id))){ var dk='sga_h_'+id+'_'+_sgVDay(); if(localStorage.getItem(dk))return; localStorage.setItem(dk,'1'); } }catch(e){}
  try{
   var u=SGA_HIT_SRV+'?action=hit&id='+encodeURIComponent(id);
   if(window.fetch)fetch(u,{credentials:'omit',keepalive:true}).catch(function(){});
@@ -5974,7 +5972,7 @@ function sgVisit(){try{var day=_sgVDay(),k='sga_vday2',last='';try{last=localSto
   if(last!==day){sgaHit('site');sgaHit('site_'+day);try{localStorage.setItem(k,day);}catch(e){}}
   sgaHit('pv_'+day);
   setTimeout(function(){SGA_HITS=null;sgaHitsLoad(function(){var e=document.getElementById('ftVis');if(!e||!SGA_HITS)return;var a=SGA_HITS['site'],b=SGA_HITS['site_'+day];if(!a&&!b)return;
-   e.innerHTML='오늘 방문 <b>'+(b||0).toLocaleString()+'</b>명 · 누적 <b>'+(a||0).toLocaleString()+'</b>명';});},2500);}catch(e){}}
+   var pv=SGA_HITS['pv_'+day]||0;e.innerHTML='오늘 방문 <b>'+(b||0).toLocaleString()+'</b>명 · 오늘 조회 <b>'+pv.toLocaleString()+'</b>회 · 누적 <b>'+(a||0).toLocaleString()+'</b>명';});},2500);}catch(e){}}
 function sgPgHit(k){try{if(k)sgaHit('pg_'+String(k).replace(/\s+/g,'').slice(0,30)+'_'+_sgVDay());}catch(e){}}
 function _hitTxt(id){
  if(!SGA_HITS) return '—';
