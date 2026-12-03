@@ -6605,7 +6605,7 @@ function sgaJoinBox(){
   +'<li>이름·휴대폰은 <b>처음 한 번만</b> 적으면 결제 때마다 자동으로 들어갑니다.</li></ul>'
   +'</div>';}
 function joinPage(){return memberTabs()
- +'<div class="pghero big" style="background:linear-gradient(120deg,#0F7B6C,#13917F)"><div class="pgeyebrow">JOIN · 회원가입</div><h2>회원가입</h2><p>가입하면 적립금 <b>5,000P</b>와 토익 <b>맛보기 5문제</b>를 바로 드려요. <b>토익 등록 후 수업 첫날</b>에는 전자책 「합격 공식」(최근 3년 토익 출제 경향을 모두 모아 시험에 나올 것만 추린 책)과 실전 모의고사 문제풀이가 전부 열립니다. 학원 수강생은 회원가입 후 수강생 확인을 하면 홈페이지 강의가 전부 무료입니다.</p></div>'
+ +'<div class="pghero big" style="background:linear-gradient(120deg,#0F7B6C,#13917F)"><div class="pgeyebrow">JOIN · 회원가입</div><h2>회원가입</h2><p>가입하면 토익 <b>1강 시험문제 풀이</b>를 바로 드려요. <b>토익 등록 후 수업 첫날</b>에는 전자책 「합격 공식」(최근 3년 토익 출제 경향을 모두 모아 시험에 나올 것만 추린 책)과 실전 모의고사 문제풀이가 전부 열립니다. 학원 수강생은 회원가입 후 수강생 확인을 하면 홈페이지 강의가 전부 무료입니다.</p></div>'
  +'<div style="max-width:440px;margin:18px auto 8px;padding:0 16px">'+sgaJoinBox()+'</div>'
  +'<div class="pgnote" style="text-align:center">만 14세 미만은 보호자와 함께 가입해 주세요 · 문의 031-466-6969</div>'+CTA();}
 
@@ -24623,7 +24623,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1203zd';
+var V='?v=1203ze';
 function IM(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(10,81,72,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 10px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타나이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
@@ -24734,7 +24734,7 @@ window.sg2PopClose=function(off){if(off){try{localStorage.setItem('sga_sg2pop_of
 function show(){try{if(localStorage.getItem('sga_sg2pop_off')===today())return;}catch(e){}
  if(document.getElementById('sg2Pop'))return;
  var m=document.createElement('div');m.id='sg2Pop';m.setAttribute('role','dialog');m.setAttribute('aria-label','겨울방학 특강');
- m.innerHTML='<div class="sg2w"><div class="sg2c" onclick="sg2PopClose();openPage(\'겨울방학특강\')"><img src="img/pop_winter.jpg'+V+'" alt="겨울방학 벼락치기"></div><div class="sg2c" style="cursor:default" onclick="if(window.SG_SUNEUNG_BLOG){sg2PopClose();window.open(SG_SUNEUNG_BLOG,\'_blank\');}"><img src="img/pop_suneung.jpg'+V+'" alt="수험생 수험표 제시하면 전과목 10% 할인 · 방학특강·1:1 제외"></div><button type="button" class="sg2go" onclick="sg2PopClose();openPage(\'겨울방학특강\')">겨울방학 특강 자세히 보기 ›</button><div class="sg2b"><button type="button" class="sg2k" onclick="sg2PopClose(true)">오늘 하루 보지 않기</button><button type="button" class="sg2x" aria-label="닫기" onclick="sg2PopClose()">✕</button></div></div>';
+ m.innerHTML='<div class="sg2w"><div class="sg2c" onclick="sg2PopClose();openPage(\'겨울방학특강\')"><img src="img/pop_winter.jpg'+V+'" alt="겨울방학 벼락치기"></div><div class="sg2c" onclick="if(window.SG_SUNEUNG_BLOG){sg2PopClose();window.open(SG_SUNEUNG_BLOG,\'_blank\');}"><img src="img/pop_suneung.jpg'+V+'" alt="수험생 수험표 제시하면 전과목 10% 할인 · 방학특강·1:1 제외"></div><button type="button" class="sg2go" onclick="sg2PopClose();openPage(\'겨울방학특강\')">겨울방학 특강 자세히 보기 ›</button><div class="sg2b"><button type="button" class="sg2k" onclick="sg2PopClose(true)">오늘 하루 보지 않기</button><button type="button" class="sg2x" aria-label="닫기" onclick="sg2PopClose()">✕</button></div></div>';
  m.addEventListener('click',function(e){if(e.target===m)sg2PopClose();});
  document.body.appendChild(m);}
 function wait(){var n=0,t=setInterval(function(){n++;if(n>60){clearInterval(t);return;}if(document.querySelector('.amodal.open')||document.getElementById('admLogin'))return;clearInterval(t);show();},500);}
@@ -24743,7 +24743,7 @@ if(document.readyState==='complete')setTimeout(wait,1200);else window.addEventLi
 
 </script>
 <script>/* 2026-12-03 13:10 대표님 「공지사항란 옆에 12월 강좌 시간표 · 누르면 전체화면」 */
-window.SG_SUNEUNG_BLOG='';/* 마블 수험표 10% 블로그 발행되면 주소 넣기 */
+window.SG_SUNEUNG_BLOG='https://blog.naver.com/clovergun7/224502613449';/* 마블 수험표 10% 블로그 발행되면 주소 넣기 */
 function sgTT12(){var o=document.getElementById('sgTT');if(!o){o=document.createElement('div');o.id='sgTT';o.style.cssText='position:fixed;inset:0;z-index:99999;background:#F4FAF8;overflow:auto;-webkit-overflow-scrolling:touch';o.innerHTML='<div style="max-width:1080px;margin:0 auto;padding:0 0 120px"><img src="img/c6_tt12.jpg?v=1203zd" alt="12월 전체 시간표 (빨간 날 12/24·25·일요일 휴강)" style="width:100%;display:block"></div><button type="button" onclick="document.getElementById(\'sgTT\').style.display=\'none\';document.body.style.overflow=\'\'" aria-label="닫기" style="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 86px);transform:translateX(-50%);width:64px;height:64px;border-radius:50%;border:0;background:#FFC928;color:#0A5148;font-size:28px;font-weight:900;box-shadow:0 6px 18px rgba(10,81,72,.35);cursor:pointer">✕</button>';document.body.appendChild(o);}o.style.display='block';o.scrollTop=0;document.body.style.overflow='hidden';}
 </script></body>
 </html>
