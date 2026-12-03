@@ -24808,5 +24808,32 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',my);else my();setTimeout(my,1500);
 })();
 </script>
+<script id="sgFix1203b">
+/* 12/03 20:55 대표님 「카드뉴스 치면 옆에 나오는 조회수가 다 0」 — 조회수 서버를 늦게 받으면(폰) 0으로 굳던 것: 여러 번 다시 받아 채움, 받기 전엔 0 대신 … */
+(function(){
+ function fill(){try{if(SGA_HITS&&!Object.keys(SGA_HITS).length)SGA_HITS=null;sgaHitsLoad(function(){if(!SGA_HITS||!Object.keys(SGA_HITS).length)return;document.querySelectorAll('.hsh-vw').forEach(function(e){var k=e.getAttribute('data-hs');var n=(SGA_HITS[k]||0),cur=parseInt(e.textContent.replace(/[^0-9]/g,''))||0;if(n>=cur)e.textContent='조회 '+n.toLocaleString();});document.querySelectorAll('.nt-hit').forEach(function(e){var id=e.getAttribute('data-id');if(id&&SGA_HITS[id]!=null)e.textContent=(SGA_HITS[id]||0).toLocaleString();});});}catch(e){}}
+ [800,2500,5000,9000,15000,25000,40000].forEach(function(t){setTimeout(fill,t);});
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)fill();});
+ try{var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(fill,400);}).observe(document.body,{childList:true,subtree:true});}catch(e){}
+})();
+/* 12/03 20:55 대표님 「연결해 전부 영상」 — 아키 AI 강의실 회화반 과마다 영상관 영상을 연결(영상 없는 과만, 같은 순서) */
+(function(){
+ var MAP={eng_begin:'en_s',eng_mid:'en_m',eng_real:'en_r',jpn_basic:'ja_b',jpn_begin:'ja_s',jpn_mid:'ja_m',jpn_real:'ja_r',chn_basic:'zh_b',chn_begin:'zh_s',chn_mid:'zh_m',chn_real:'zh_r'};
+ function src(raw){raw=String(raw||'');if(/^(media\/|https?:)/.test(raw))return [raw,0];var id=raw.split('').reverse().join('');if(/^(media\/|https?:)/.test(id))return [id,0];return [id,1];}
+ function link(){try{if(typeof AITXT==='undefined'||typeof SGVID==='undefined')return false;for(var k in MAP){var A=AITXT[k],C=SGVID[MAP[k]];if(!A||!C)continue;for(var i=0;i<A.length;i++){var L=A[i],V=C.L[i];if(!L||L.vid||!V||!V[2])continue;var r=src(V[2]);L.vid=r[0];if(r[1])L.vyt=1;}}return true;}catch(e){return false;}}
+ var n=0,t=setInterval(function(){if(link()||++n>30)clearInterval(t);},500);
+ var _o=window.lsVidOpen;
+ window.lsVidOpen=function(n,L){
+  if(!L||!L.vyt)return _o(n,L);
+  try{lsVidClose();}catch(e){}
+  var m=document.createElement('div');m.id='lsVid';m.setAttribute('role','dialog');m.setAttribute('aria-label',n+'과 영상');
+  m.innerHTML='<div class="lv-in"><div class="lv-k">'+n+'과 · 영상 수업</div><h3>'+L.t+'</h3>'
+   +'<div style="position:relative;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#0F2E2A"><iframe src="https://www.youtube-nocookie.com/embed/'+L.vid+'?rel=0&modestbranding=1&playsinline=1&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>'
+   +'<div class="lv-b"><button class="lv-go" type="button" onclick="lsVidText('+n+')">영상 다 봤어요 · 교재와 문제로 복습하기 ›</button></div></div>'
+   +'<button class="lv-x" type="button" aria-label="닫기" onclick="lsVidClose()">✕</button>';
+  document.body.appendChild(m);document.documentElement.style.overflow='hidden';return false;
+ };
+})();
+</script>
 </body>
 </html>
