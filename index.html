@@ -5955,7 +5955,12 @@ function sgaHitsLoad(cb){
   setTimeout(function(){fin({});},6000);
  }catch(e){ fin({}); }
 }
+/* 2026-12-03 대표님 「우리도 조회수 조사해봐」 — 직원·마리 확인 접속은 세지 않음(?staff=1 로 한 번 열면 그 브라우저는 영구 제외, ?staff=0 해제) + 같은 브라우저가 같은 글을 하루에 여러 번 열어도 1번만 */
+(function(){try{var q=location.search;if(/[?&]staff=1/.test(q))localStorage.setItem('sga_staff','1');if(/[?&]staff=0/.test(q))localStorage.removeItem('sga_staff');}catch(e){}})();
+function _sgStaff(){try{return localStorage.getItem('sga_staff')==='1';}catch(e){return false;}}
 function sgaHit(id){
+ if(_sgStaff())return;
+ try{ if(!/^(site|pv_)/.test(String(id))){ var dk='sga_h_'+id+'_'+_sgVDay(); if(localStorage.getItem(dk))return; localStorage.setItem(dk,'1'); } }catch(e){}
  try{
   var u=SGA_HIT_SRV+'?action=hit&id='+encodeURIComponent(id);
   if(window.fetch)fetch(u,{credentials:'omit',keepalive:true}).catch(function(){});
