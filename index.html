@@ -18198,14 +18198,15 @@ a[href="app.html"]{background:linear-gradient(120deg,#C81F2B,#0B5E53)!important}
    say('안녕하세요, <b>AI 아키</b>예요 👋<br>뭐부터 보실까요?');
    btns([{e:'💬',t:'영어 회화',s:'기초부터 원어민까지',go:"gdGo('영어')"},
          {e:'🗾',t:'일본어 · 중국어',s:'입문반부터 원어민반까지',go:"gdGo('일본어')"},
-         {e:'🎯',t:'토익 · 시험 점수',s:'기초문법 1강 무료 맛보기',go:"gdGo('토익기초문법')"},
+         {e:'🎯',t:'토익 · 시험 점수',s:'문법 40강부터 실전 모의고사까지',go:"gdGo('토익문제풀이')"},
          {skip:1,t:'그냥 둘러볼게요',go:'gdHide()'}]);
   }
   gd.classList.add('on');
   setTimeout(function(){gd.classList.add('show');},30);
  };
  window.gdGo=function(k){
-  if(k==='토익')k='토익기초문법'; /* 2026-12-03 '토익'은 페이지 키가 없어 무반응 — 대표님 발견 */
+  /* 2026-12-03 대표님 「토익 문제풀이로 넘겨」 — 아키 AI 강의실 · 시험 · 토익 책을 바로 엽니다 */
+  if(k==='토익'||k==='토익문제풀이'){ gdHide(); setTimeout(function(){ try{ sgShop(2); setTimeout(function(){ try{sgShopBook(2,0);}catch(e){} },450); }catch(e){ try{openPage('토익기초문법');}catch(e2){} } },260); return; }
   gdHide();
   setTimeout(function(){ try{openPage(k);}catch(e){} },260);
  };
