@@ -8663,15 +8663,15 @@ function sgaJoinSync(nm,tel){var u='',s='';try{u=localStorage.getItem('sga_token
  });}
 function sgaProfShow(force){
  if(document.getElementById('sgProf'))return;var p=sgaProf()||{};var u=sgaUser()||{};var dn=(u.name&&u.name!=='회원')?u.name:'';
- var m=document.createElement('div');m.className='sp-modal on';m.id='sgProf';
+ var m=document.createElement('div');m.className='sp-modal on np-keep';m.id='sgProf';
  m.innerHTML='<div class="sp-sheet" style="max-width:420px"><div class="sp-mhead">SANBON GLOBAL</div><div style="padding:18px 18px 10px">'
-  +'<div style="font-size:20px;font-weight:900;color:#0A5148;line-height:1.4">처음 한 번만 적어 주세요</div>'
+  +(function(){var nb=false;try{nb=!localStorage.getItem('sga_jb_device_v2');}catch(e){}return nb?'<div style="font-size:20px;font-weight:900;color:#0A5148;line-height:1.4">🎁 가입 적립금 <span style="color:#C8102E">5,000P</span> 받기</div><div style="font-size:14px;color:#0A5148;font-weight:800;margin-top:4px">이름·휴대폰 번호만 적으면 바로 들어갑니다 (한 분당 1번)</div>':'<div style="font-size:20px;font-weight:900;color:#0A5148;line-height:1.4">처음 한 번만 적어 주세요</div>';})()
   +'<div style="font-size:14px;color:#5c4a40;margin:6px 0 14px;line-height:1.6">수업 안내와 결제 기록에 쓰입니다. <b>이 기기에 저장</b>되어 다음부터는 결제할 때 <b>자동으로 들어갑니다</b>.</div>'
   +'<label style="display:block;font-weight:800;font-size:14px;margin-bottom:10px">이름<input id="sgPfNm" autocomplete="name" value="'+String(p.nm||dn).replace(/"/g,'')+'" style="display:block;width:100%;box-sizing:border-box;height:50px;border:2px solid #D9C9B0;border-radius:10px;padding:0 12px;font-size:17px;margin:6px 0 0;max-width:100%"></label>'
   +'<label style="display:block;font-weight:800;font-size:14px">휴대폰 번호<input id="sgPfTel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" value="'+String(p.tel||'')+'" style="display:block;width:100%;box-sizing:border-box;height:50px;border:2px solid #D9C9B0;border-radius:10px;padding:0 12px;font-size:17px;margin:6px 0 0;max-width:100%"></label>'
   +'<p id="sgPfErr" style="display:none;color:#C81F2B;font-weight:800;font-size:13.5px;margin:8px 0 0"></p>'
-  +'<button type="button" class="plog-btn" style="margin-top:14px" onclick="sgaProfSubmit()">저장하고 계속하기</button>'
-  +(force?'':'<button type="button" class="plog-btn" style="background:#fff;color:#0F7B6C;border:1.5px solid #d9b9c0;margin-top:8px" onclick="sgaProfClose()">나중에 (결제할 때 적기)</button>')
+  +'<button type="button" class="plog-btn" style="margin-top:14px" onclick="sgaProfSubmit()">'+((function(){try{return !localStorage.getItem('sga_jb_device_v2');}catch(e){return false;}})()?'5,000P 받기':'저장하고 계속하기')+'</button>'
+  +(force?'':'<button type="button" class="plog-btn" style="background:#fff;color:#0F7B6C;border:1.5px solid #d9b9c0;margin-top:8px" onclick="sgaProfClose()">나중에 하기</button>')
   +'</div></div>';
  document.body.appendChild(m);}
 function sgaProfClose(){var m=document.getElementById('sgProf');if(m)m.parentNode.removeChild(m);try{sessionStorage.setItem('sga_prof_skip','1');}catch(e){}}
@@ -8687,7 +8687,8 @@ function sgaProfSubmit(){var nm=((document.getElementById('sgPfNm')||{}).value||
      가입 적립금은 로그인만으로 주지 않고, 휴대폰 번호를 서버(로그인 서버 a=prof)에서 확인한 뒤 「번호당 1번」만 줍니다 */
   var _P=sgaProf(); if(_P) sgaJoinSync(_P.nm,_P.tel);
   else{var _jd=false;try{_jd=!!localStorage.getItem('sga_jb_device_v2')||!!sessionStorage.getItem('sga_jb_hint');sessionStorage.setItem('sga_jb_hint','1');}catch(e){}
-   if(!_jd)setTimeout(function(){try{sgToast('<b>🎁 회원가입 적립금 5,000P</b><br>결제창에서 휴대폰 번호를 적으면 바로 들어갑니다<br><small>한 분당 1번 (번호로 확인)</small>');}catch(e){}},1200);}
+   /* 12/03 대표님 「홈피 가입만 하면 5000포인트가 있어야지」 — 결제창까지 기다리지 않고 가입(첫 로그인) 직후 번호 확인 창을 바로 띄워 그 자리에서 5,000P 적립 (번호당 1번은 유지) */
+   if(!localStorage.getItem('sga_jb_device_v2'))setTimeout(function(){try{sgaProfShow();}catch(e){}},900);}
   try{
    if(false&&/[?&]giftrv=1/.test(location.search)&&sgaReviewBonus()){
     setTimeout(function(){try{sgToast('<b>🎁 네이버 리뷰 적립금 5,000P</b><br>결제할 때 「보유 적립금」에서 바로 쓰실 수 있어요');}catch(e){}},1200);
@@ -23512,6 +23513,7 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
    +'<div style="font-size:13px;opacity:.85">보유 적립금</div>'
    +'<div style="font-size:34px;font-weight:900;margin-top:4px">'+(((window.SGPT&&SGPT.pt)||0).toLocaleString())+'P</div>'
    +'<div style="font-size:12.5px;opacity:.8;margin-top:6px">결제할 때 「보유 적립금」 칸에서 자동으로 쓰실 수 있어요 · 1P = 수강료 1원</div>'
+   +((function(){try{return !localStorage.getItem('sga_jb_device_v2');}catch(e){return false;}})()?'<button type="button" onclick="sgaProfShow(true)" style="margin-top:12px;border:0;border-radius:999px;background:#F6D58A;color:#0A5148;font-weight:900;font-size:16px;padding:12px 22px;cursor:pointer">🎁 가입 적립금 5,000P 받기 ›</button>':'')
    +'</div>'
    +'<div class="np-keep" style="margin:0 0 18px"><h4 style="font-size:15px;margin:0 0 8px">적립 내역</h4>'
    +'<table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="background:#F6F1E8"><th style="padding:8px;text-align:left">날짜</th><th style="padding:8px;text-align:left">내용</th><th style="padding:8px;text-align:right">포인트</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
@@ -24749,7 +24751,7 @@ function show(){try{if(localStorage.getItem('sga_sg2pop_off')===today())return;}
  m.addEventListener('click',function(e){if(e.target===m)sg2PopClose();});
  document.body.appendChild(m);
  try{var r=m.querySelector('.sg2r'),ds=m.querySelectorAll('.sg2dots i');ds[0].className='on';r.addEventListener('scroll',function(){var i=Math.round(r.scrollLeft/(r.scrollWidth/3));for(var k=0;k<ds.length;k++)ds[k].className=k==i?'on':'';},{passive:true});}catch(e){}}
-function wait(){var n=0,t=setInterval(function(){n++;if(n>60){clearInterval(t);return;}if(document.querySelector('.amodal.open')||document.getElementById('admLogin'))return;clearInterval(t);show();},500);}
+function wait(){var n=0,t=setInterval(function(){n++;if(n>60){clearInterval(t);return;}if(document.querySelector('.amodal.open')||document.getElementById('admLogin'))return;if(/회원가입|로그인|마이페이지/.test(decodeURIComponent(location.hash))||document.getElementById('sgProf'))return;clearInterval(t);show();},500);}
 if(document.readyState==='complete')setTimeout(wait,1200);else window.addEventListener('load',function(){setTimeout(wait,1200);});
 })();
 
@@ -24772,6 +24774,27 @@ b.innerHTML='<a href="#" onclick="openPage(\'겨울방학특강\');return false;
 +'<a class="strip" href="#" onclick="try{openPage(\'회원가입\')}catch(e){}return false;"><picture><source media="(max-width:760px)" srcset="img/ad_strip_mo.jpg?v=1203zh"><img src="img/ad_strip.jpg?v=1203zh" alt="교재 2권 증정 · 대학생 할인 · 메가커피 증정 · 회원가입만 해도 AI 토익 1강 무료"></picture></a>';
 h.parentNode.insertBefore(b,h);return true;}
 var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
+})();
+</script>
+<style id="sgFix1203">
+/* 12/03 대표님 「사이드 배너광고 중간 밑으로 내려 · 모바일 피시」 */
+#sgRail{top:auto!important;bottom:190px!important;transform:none!important}#sgRail.off{transform:translateX(118px)!important}@media(max-height:760px){#sgRail{bottom:150px!important}}
+#sgHpTab{top:auto!important;bottom:190px!important}
+/* 모바일 마이페이지 바로가기 */
+.htoplinks .hlMy{color:#C8102E!important;font-weight:900!important}
+</style>
+<script id="sgFix1203js">
+(function(){
+ /* 팝업이 회원가입·로그인·마이페이지를 가리지 않게: 그 화면으로 가면 팝업을 닫는다 */
+ function shut(){try{if(/회원가입|로그인|마이페이지/.test(decodeURIComponent(location.hash))){var p=document.getElementById('sg2Pop');if(p)p.remove();}}catch(e){}}
+ window.addEventListener('hashchange',shut);
+ try{var _op=window.openPage;if(typeof _op==='function'&&!_op._sgw){window.openPage=function(k){if(/회원가입|로그인|마이페이지/.test(String(k))){var p=document.getElementById('sg2Pop');if(p)p.remove();}return _op.apply(this,arguments);};window.openPage._sgw=1;}}catch(e){}
+ /* 로그인 상태면 윗줄 맨 앞에 「🎁 마이페이지」 (모바일에서 오른쪽 아이콘줄이 숨겨져 있어서) */
+ function my(){try{var row=document.querySelector('.htoplinks');if(!row)return;var on=!!localStorage.getItem('sga_token');var a=row.querySelector('.hlMy');
+  if(on&&!a){a=document.createElement('a');a.href='#';a.className='hlMy';a.innerHTML='🎁 마이페이지';a.onclick=function(e){e.preventDefault();openPage('마이페이지');};var sp=document.createElement('span');sp.className='sep';sp.textContent='|';row.insertBefore(sp,row.firstChild);row.insertBefore(a,row.firstChild);
+   row.querySelectorAll('a').forEach(function(x){if(/^\s*(회원가입|로그인)\s*$/.test(x.textContent)){x.style.display='none';if(x.nextElementSibling&&x.nextElementSibling.className==='sep')x.nextElementSibling.style.display='none';}});}
+ }catch(e){}}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',my);else my();setTimeout(my,1500);
 })();
 </script>
 </body>
