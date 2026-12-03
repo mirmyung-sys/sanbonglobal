@@ -22366,7 +22366,8 @@ function sgVid(k,i){
    +'<span class="sgv-nv">'+(i>0?'<button type="button" onclick="sgVid(\''+k+'\','+(i-1)+')">‹ 이전</button>':'')
    +(i<c.L.length-1?'<button type="button" onclick="sgVid(\''+k+'\','+(i+1)+')">다음 ›</button>':'')+'</span></div>';
   /* 2026-11-04 대표님 「영상 다 올려」 — 학원 서버(mp4) 영상도 영상관에서 바로 재생 */
-  var _mp4=/^(media\/|https?:)/.test(String(cur[2])); if(_mp4){ player=player.replace(/<iframe[\s\S]*?<\/iframe>/,'<video src="'+cur[2]+'" controls playsinline autoplay preload="metadata" controlslist="nodownload"></video>'); }
+  /* 12/03 대표님 「왜 누르는 것만 다 곧 공개」 — 거꾸로 저장된 영상 주소(중급·고급·중국어 초급)를 유튜브로 오인해 「곧 공개」가 뜨던 것 수정 */
+  var _raw=String(cur[2]), _mp4=/^(media\/|https?:)/.test(_raw)||/^(media\/|https?:)/.test(vid), _src=/^(media\/|https?:)/.test(_raw)?_raw:vid; if(_mp4){ player=player.replace(/<iframe[\s\S]*?<\/iframe>/,'<video src="'+_src+'" controls playsinline autoplay preload="metadata" controlslist="nodownload"></video>'); }
   _sgvMark(k,cur[0]); try{ sgStreakHit('vid'); }catch(e){}
   /* 2026-10-18 대표님 캡처 「비공개 동영상입니다」 — 예약 공개 전(비공개) 영상이면 플레이어 대신 「곧 공개」 */
   (function(vid,num,kk){ if(_mp4) return; try{ fetch('https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v='+vid).then(function(r){ if(r.status===200) return;
