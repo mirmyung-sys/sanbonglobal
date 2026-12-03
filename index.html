@@ -24771,7 +24771,7 @@ function sgTT12(){var o=document.getElementById('sgTT');if(!o){o=document.create
 <script id="sgWinJs">
 (function(){
 function put(){if(document.getElementById('sgWin'))return true;var h=document.querySelector('.hsh');if(!h)return false;var b=document.createElement('section');b.id='sgWin';
-b.innerHTML='<a href="#" onclick="openPage(\'겨울방학특강\');return false;"><picture><source media="(max-width:760px)" srcset="img/ad_mo.jpg?v=1203zh"><img src="img/ad_pc.jpg?v=1203zh" alt="겨울방학 조기등록 12/16까지 · 본인에게 자녀에게 SGA상품권을 선물하세요 · 2027은 언어해방하는 해 · 송윤정 TOEIC 990 만점 · 엘리 킴"></picture></a>'
+b.innerHTML='<a href="#" onclick="openPage(\'겨울방학특강\');return false;"><picture><source media="(max-width:760px)" srcset="img/ad_mo.jpg?v=1203zj"><img src="img/ad_pc.jpg?v=1203zj" alt="겨울방학 토익 조기등록 이벤트 · 1차 12/1~12/16 · 2차 12/17~12/23 · 3차 12/24~1/2 · 송윤정 TOEIC 990 만점 · YBM 쎈토익 창시자 엘리 킴"></picture></a>'
 +'<a class="strip" href="#" onclick="try{openPage(\'회원가입\')}catch(e){}return false;"><picture><source media="(max-width:760px)" srcset="img/ad_strip_mo.jpg?v=1203zh"><img src="img/ad_strip.jpg?v=1203zh" alt="교재 2권 증정 · 대학생 할인 · 메가커피 증정 · 회원가입만 해도 AI 토익 1강 무료"></picture></a>'
 +'<a class="gift" style="margin-top:10px" href="#" onclick="try{openPage(\'공지사항\');noticeOpen(\'n35\')}catch(e){deskPop(\'SGA 어학상품권 문의\')}return false;"><picture><source media="(max-width:760px)" srcset="img/ad_gift_mo.jpg?v=1203zi"><img src="img/ad_gift_pc.jpg?v=1203zi" alt="본인에게, 자녀에게 SGA 상품권을 선물하세요 · 고급봉투에 정성스럽게 포장되어서 판매합니다."></picture></a>';
 h.parentNode.insertBefore(b,h);return true;}
@@ -24838,5 +24838,23 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
 <style id="sgRailPc1203">/* 12/03 21:00 대표님 「PC에서 우측 광고판 중간 밑으로 내려 모바일처럼」 — 줄이고 화면 아래쪽으로 */
 @media(min-width:761px){#sgRail{bottom:150px!important;transform:scale(.8)!important;transform-origin:right bottom}#sgRail.off{transform:translateX(118px) scale(.8)!important}}
 @media(min-width:761px) and (max-height:760px){#sgRail{bottom:150px!important;transform:scale(.7)!important}#sgRail.off{transform:translateX(118px) scale(.7)!important}}</style>
+<script id="sgOpen1203">
+/* 12/03 21:09 대표님 「학생명부 사람만 아니라 회원가입한 모든 사람에게 전부 제공 · 토익만 1회 모의고사 · 토익 명부에 있는 사람만 토익 전부 오픈 · 전자책까지 · 열어」
+   → 로그인 회원: 영상관·아키 AI 강의실(회화·토스·오픽·토플·JLPT·HSK) 전부 열림. 토익 모의고사는 회원 1회, 토익 전자책·모의고사 전부는 토익 명부(코드) 등록생만. (10/15 「명부 없는 사람 1강만」 대체) */
+(function(){
+ function mem(){try{return sgaIsMember();}catch(e){return false;}}
+ var TO=/^(toeic|toeicB|tc_)/;
+ var _so=window.sgaSubjOpen;
+ if(_so) window.sgaSubjOpen=function(sj){ if(_so(sj)) return true; return mem()&&!TO.test(String(sj||'')); };
+ var _vo=window._sgvOpen;
+ if(_vo) window._sgvOpen=function(c){ if(_vo(c)) return true; return mem(); };
+ var _xo=window.sgxOpen;
+ if(_xo) window.sgxOpen=function(k){
+  try{ if(k==='toeicM'&&mem()&&!(sgxHas(k)||sgaXOk())){ var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),f=localStorage.getItem('sga_xfree1');
+   if(!f||f===d){ localStorage.setItem('sga_xfree1',d); try{sgToast('<b>회원 무료 모의고사 1회</b><br>오늘 한 번 풀어 보실 수 있어요 · 토익 등록하시면 전부 열립니다');}catch(e){} sgxStart('month'); return; } } }catch(e){}
+  return _xo(k);
+ };
+})();
+</script>
 </body>
 </html>
