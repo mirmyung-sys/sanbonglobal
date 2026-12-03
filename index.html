@@ -24782,6 +24782,11 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
 #sgHpTab{top:auto!important;bottom:190px!important}
 /* 모바일 마이페이지 바로가기 */
 .htoplinks .hlMy{color:#C8102E!important;font-weight:900!important}
+/* 12/03 대표님 「모바일은 언어해방 배너로 꽉 차서 로긴 자체가 안 됨」 — 윗줄이 옆으로 넘쳐 로그인이 화면 밖이었음 → 줄바꿈 + 로그인·회원가입을 맨 앞 버튼으로 */
+@media(max-width:760px){.htoplinks{flex-wrap:wrap!important;justify-content:center;row-gap:8px;padding:4px 8px}
+.htoplinks .hlBtn{display:inline-block;padding:7px 14px;border-radius:999px;font-weight:900!important;font-size:13px!important;text-decoration:none}
+.htoplinks .hlIn{background:#0F7B6C;color:#fff!important}.htoplinks .hlJoin{background:#F6D58A;color:#0A5148!important}
+.htoplinks .hlMy{padding:7px 14px;border-radius:999px;background:#FDE8EA}}
 </style>
 <script id="sgFix1203js">
 (function(){
@@ -24791,6 +24796,10 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
  try{var _op=window.openPage;if(typeof _op==='function'&&!_op._sgw){window.openPage=function(k){if(/회원가입|로그인|마이페이지/.test(String(k))){var p=document.getElementById('sg2Pop');if(p)p.remove();}return _op.apply(this,arguments);};window.openPage._sgw=1;}}catch(e){}
  /* 로그인 상태면 윗줄 맨 앞에 「🎁 마이페이지」 (모바일에서 오른쪽 아이콘줄이 숨겨져 있어서) */
  function my(){try{var row=document.querySelector('.htoplinks');if(!row)return;var on=!!localStorage.getItem('sga_token');var a=row.querySelector('.hlMy');
+  if(!on&&!row.querySelector('.hlIn')){var j=document.createElement('a');j.href='#';j.className='hlBtn hlJoin np-keep';j.innerHTML='🎁 회원가입 5,000P';j.onclick=function(e){e.preventDefault();try{agOpen();}catch(x){openPage('회원가입');}};
+   var l=document.createElement('a');l.href='#';l.className='hlBtn hlIn';l.innerHTML='🔑 로그인';l.onclick=function(e){e.preventDefault();openPage('로그인');};
+   row.insertBefore(j,row.firstChild);row.insertBefore(l,row.firstChild);
+   row.querySelectorAll('a').forEach(function(x){if(!x.classList.contains('hlBtn')&&/^\s*(회원가입|로그인)\s*$/.test(x.textContent)){x.style.display='none';if(x.nextElementSibling&&x.nextElementSibling.className==='sep')x.nextElementSibling.style.display='none';}});}
   if(on&&!a){a=document.createElement('a');a.href='#';a.className='hlMy';a.innerHTML='🎁 마이페이지';a.onclick=function(e){e.preventDefault();openPage('마이페이지');};var sp=document.createElement('span');sp.className='sep';sp.textContent='|';row.insertBefore(sp,row.firstChild);row.insertBefore(a,row.firstChild);
    row.querySelectorAll('a').forEach(function(x){if(/^\s*(회원가입|로그인)\s*$/.test(x.textContent)){x.style.display='none';if(x.nextElementSibling&&x.nextElementSibling.className==='sep')x.nextElementSibling.style.display='none';}});}
  }catch(e){}}
