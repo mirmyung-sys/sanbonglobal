@@ -5972,7 +5972,7 @@ function sgVisit(){try{var day=_sgVDay(),k='sga_vday2',last='';try{last=localSto
   if(last!==day){sgaHit('site');sgaHit('site_'+day);try{localStorage.setItem(k,day);}catch(e){}}
   sgaHit('pv_'+day);
   setTimeout(function(){SGA_HITS=null;sgaHitsLoad(function(){var e=document.getElementById('ftVis');if(!e||!SGA_HITS)return;var a=SGA_HITS['site'],b=SGA_HITS['site_'+day];if(!a&&!b)return;
-   var pv=SGA_HITS['pv_'+day]||0;/* 2026-12-03 대표님 「맨 밑 홈피 조회수는 관리자만 보이게」 */var _ad=false;try{_ad=sgaIsAdmin();}catch(x){}if(!_ad){e.innerHTML='';e.style.display='none';return;}e.style.display='';e.innerHTML='오늘 방문 <b>'+(b||0).toLocaleString()+'</b>명 · 오늘 조회 <b>'+pv.toLocaleString()+'</b>회 · 누적 <b>'+(a||0).toLocaleString()+'</b>명';});},2500);}catch(e){}}
+   var pv=SGA_HITS['pv_'+day]||0;/* 2026-12-03 대표님 「맨 밑 홈피 조회수는 관리자만 보이게」 *//* 12/03 20:45 대표님 「홈페이지 조회수 살려내 · 기존 조회수 그냥 두고 새로고침 시 올라가게」 → 다시 모두에게 표시 */e.style.display='';e.innerHTML='오늘 방문 <b>'+(b||0).toLocaleString()+'</b>명 · 오늘 조회 <b>'+pv.toLocaleString()+'</b>회 · 누적 <b>'+(a||0).toLocaleString()+'</b>명';});},2500);}catch(e){}}
 function sgPgHit(k){try{if(k)sgaHit('pg_'+String(k).replace(/\s+/g,'').slice(0,30)+'_'+_sgVDay());}catch(e){}}
 function _hitTxt(id){
  if(!SGA_HITS) return '—';
