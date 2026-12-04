@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>산본글로벌어학원 말하기 레벨테스트</title>
+<style>
+:root{--t:#0F7B6C;--t2:#0B5E53;--g:#B8974F;--y:#FFD43B;--ink:#1F2D2B;--mut:#5E706C;--bg:#F4FAF8;--line:#D6EAE5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif;background:var(--bg);color:var(--ink);word-break:keep-all}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:#fff;border-bottom:4px solid var(--t)}
+.hd img{height:46px}
+.hd b{font-size:24px;font-weight:900;color:var(--t)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 24px 120px}
+h1{font-size:40px;font-weight:900;letter-spacing:-1px;text-align:center;margin:10px 0 6px}
+h1 em{font-style:normal;color:var(--t)}
+.sub{text-align:center;font-size:19px;color:var(--mut);font-weight:700}
+.nm{display:flex;gap:12px;justify-content:center;margin:26px 0 8px}
+.nm input{font-size:24px;padding:14px 18px;border:2px solid var(--line);border-radius:14px;width:360px;text-align:center;font-family:inherit}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{border:0;border-radius:24px;padding:30px 18px 26px;color:#fff;cursor:pointer;text-align:center;font-family:inherit;box-shadow:0 10px 24px -12px rgba(15,60,55,.5);transition:transform .15s}
+.card:active{transform:scale(.97)}
+.card b{display:block;font-size:46px;font-weight:900;letter-spacing:-1px}
+.card span{display:block;font-size:18px;font-weight:700;opacity:.95;margin-top:8px;line-height:1.45}
+.c1{background:linear-gradient(150deg,#8C4FA0,#5E2C70)}
+.c2{background:linear-gradient(150deg,#13907E,#0B5E53)}
+.c3{background:linear-gradient(150deg,#E07B22,#B65611)}
+.log{margin-top:34px;background:#fff;border-radius:18px;padding:18px 22px;border:1px solid var(--line)}
+.log h3{font-size:18px;margin-bottom:8px;color:var(--t2)}
+.log li{list-style:none;font-size:17px;padding:7px 0;border-top:1px dashed var(--line);display:flex;justify-content:space-between}
+.log li:first-of-type{border-top:0}
+.qbox{background:#fff;border-radius:24px;padding:30px 34px;border:1px solid var(--line);box-shadow:0 10px 30px -18px rgba(15,60,55,.45)}
+.qtop{display:flex;justify-content:space-between;align-items:center;font-weight:900;color:var(--t)}
+.qtop .tag{background:var(--t);color:#fff;border-radius:30px;padding:6px 16px;font-size:18px}
+.qtop .no{font-size:20px}
+.bar{height:8px;background:var(--line);border-radius:6px;margin:16px 0 22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--t);width:0}
+.qt{font-size:27px;font-weight:800;line-height:1.5}
+.qt.read{font-size:25px;font-weight:700;background:#FFFBEA;border:2px solid #F3DF95;border-radius:16px;padding:18px 20px}
+.qimg{width:100%;max-height:360px;object-fit:cover;border-radius:16px}
+.ko{font-size:17px;color:var(--mut);font-weight:700;margin-top:10px}
+.st{margin-top:26px;text-align:center}
+.st .ph{font-size:22px;font-weight:900}
+.st .tm{font-size:64px;font-weight:900;color:var(--t);font-variant-numeric:tabular-nums;line-height:1.1;margin:6px 0}
+.st .tm.rec{color:#D6334C}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;background:#D6334C;margin-right:8px;animation:bl 1s infinite;vertical-align:middle}
+@keyframes bl{50%{opacity:.25}}
+.live{min-height:56px;font-size:18px;color:var(--mut);margin-top:10px;font-style:italic}
+.btns{display:flex;gap:12px;justify-content:center;margin-top:18px;flex-wrap:wrap}
+.bt{border:0;border-radius:40px;padding:16px 30px;font-size:21px;font-weight:900;cursor:pointer;font-family:inherit}
+.bt.p{background:var(--t);color:#fff}
+.bt.s{background:#fff;color:var(--t);border:2px solid var(--t)}
+.bt.y{background:var(--y);color:var(--t2)}
+.res{text-align:center}
+.res .gr{font-size:96px;font-weight:900;color:var(--t);letter-spacing:-2px;line-height:1.05;margin:10px 0}
+.res .gl{font-size:22px;font-weight:800}
+.res .note{font-size:16px;color:var(--mut);margin-top:6px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.chips button{border:2px solid var(--line);background:#fff;border-radius:30px;padding:9px 16px;font-size:18px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
+.chips button.on{background:var(--t);border-color:var(--t);color:#fff}
+.ans{text-align:left;margin-top:18px}
+.ans div{border-top:1px solid var(--line);padding:12px 0}
+.ans b{color:var(--t2)}
+.ans p{font-size:16px;color:var(--mut);margin:4px 0}
+.ans audio{width:100%;height:36px}
+.warn{background:#FFF4E0;border:1px solid #F2C98A;border-radius:14px;padding:12px 16px;font-size:17px;margin-top:14px;font-weight:700}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--t);color:#fff;text-align:center;padding:14px;font-size:20px;font-weight:900}
+.foot small{color:var(--y);font-size:16px;margin-left:12px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.card b{font-size:38px}h1{font-size:30px}.qt{font-size:22px}.nm input{width:100%}}
+</style></head><body>
+<div class="hd"><img src="../img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></div>
+<div class="wrap" id="app"></div>
+<div class="foot">☎ 031-466-6969 <small>산본역 3번 출구 · 롯데프라자 7층</small></div>
+<script>
+var OPQ=[{"ko": "자기소개", "q": "Let's start the interview now. Tell me a little bit about yourself.", "resp": 45, "ty": "self"}, {"ko": "음악감상 · 묘사", "q": "In your background survey, you indicated that you enjoy listening to music. What kind of music do you like, and who are your favorite singers or composers? Tell me why you like them.", "resp": 60, "ty": "combo"}, {"ko": "음악감상 · 경험", "q": "Think about a memorable experience you had listening to live music, such as a concert. When was it, who were you with, and what made it so special?", "resp": 60, "ty": "combo"}, {"ko": "롤플레이 · 문제해결", "q": "I'm sorry, but there is a problem I need you to resolve. When you arrive at the theater, you find out that the tickets you booked are for the wrong day. Explain the situation to the staff and suggest two or three alternatives to solve the problem.", "resp": 60, "ty": "rp"}, {"ko": "어드밴스 · 비교", "q": "Compare the way people watched movies when you were young with the way people watch them today. What has changed, and why do you think these changes happened?", "resp": 60, "ty": "adv"}];
+var TSQ=[{"ty": "read", "ko": "문장 읽기", "prep": 20, "resp": 45, "txt": "Attention, shoppers. Central Market will close one hour early this Friday for a special community event. Our bakery, flower shop, and fresh fruit section will offer free samples from three to five in the afternoon. Please visit the information desk near the main entrance to pick up a map of this weekend's activities. Thank you for shopping with us."}, {"ty": "pic", "ko": "사진 묘사", "prep": 20, "resp": 30, "img": "../img/hall_01.jpg?v=1012"}, {"ty": "q", "ko": "질문에 답하기", "prep": 3, "resp": 15, "au": "../audio/tos/tos_q5.mp3", "q": "How often do you go to a coffee shop, and who do you usually go with?"}, {"ty": "q", "ko": "질문에 답하기", "prep": 3, "resp": 15, "au": "../audio/tos/tos_q6.mp3", "q": "When you go to a coffee shop, do you usually stay there or take your drink with you? Why?"}, {"ty": "q", "ko": "질문에 답하기", "prep": 3, "resp": 30, "au": "../audio/tos/tos_q7.mp3", "q": "What would make you visit a new coffee shop in your neighborhood? Explain why."}, {"ty": "op", "ko": "의견 말하기", "prep": 30, "resp": 60, "au": "../audio/tos/tos_q11.mp3", "q": "Do you agree or disagree with the following statement?<br><b>“Learning a foreign language in a classroom is more effective than learning it online.”</b><br>Use specific reasons and examples to support your opinion."}];
+
+var TFQ={rep:["Welcome to the student center.","The library closes at nine on weekdays.","Please bring your student ID to the front desk.","The science lecture has been moved to Room 204.","If you have questions about housing, you can visit the office on the second floor."],
+iv:["Thanks for joining this interview. To start, can you tell me about a place in your town that you like to visit?","Some people prefer to study alone, while others prefer to study in groups. Which do you prefer, and why?","Tell me about a skill you would like to learn in the future. Why is it important to you?","Many schools now offer online classes. Do you think online classes are as effective as classes in a classroom? Explain your opinion."]};
+var SUB={
+ '오픽':{cls:'c1',sc:['NL','NL','NM','IL','IL','IM1','IM2','IM3','IH','IH','AL'],unit:'예상 등급'},
+ '토플':{cls:'c2',sc:['1.0','1.5','2.0','2.5','3.0','3.5','4.0','4.5','5.0','5.5','6.0'],unit:'예상 스피킹 밴드 (1~6)'},
+ '토스':{cls:'c3',sc:['Lv2','Lv3','Lv3','Lv4','Lv4','Lv5','Lv6','Lv6','Lv7','Lv7','Lv8'],unit:'예상 레벨'}};
+function items(sj){
+ if(sj==='오픽') return OPQ.map(function(x){return {k:x.ko,q:x.q,prep:0,resp:x.resp,say:x.q,ty:x.ty}});
+ if(sj==='토스') return TSQ.map(function(x){return {k:x.ko,q:x.q||'',txt:x.txt,img:x.img,au:x.au,prep:x.prep,resp:x.resp,ty:x.ty,say:x.q?x.q.replace(/<[^>]+>/g,' '):''}});
+ var r=TFQ.rep.map(function(s,i){return {k:'Listen and Repeat '+(i+1)+'/5',q:'들은 문장을 그대로 따라 말하세요.',hide:1,prep:0,resp:12,ty:'rep',say:s,ref:s}});
+ return r.concat(TFQ.iv.map(function(s,i){return {k:'Take an Interview '+(i+1)+'/4',q:s,prep:0,resp:45,ty:'iv',say:s}}));
+}
+var A=document.getElementById('app'),S=null,SR=window.SpeechRecognition||window.webkitSpeechRecognition||null,TIM=null;
+function esc(t){return String(t).replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
+function logGet(){try{return JSON.parse(localStorage.getItem('sgaLvLog')||'[]')}catch(e){return []}}
+function logPut(r){try{var l=logGet();l.unshift(r);localStorage.setItem('sgaLvLog',JSON.stringify(l.slice(0,40)))}catch(e){}}
+function home(){
+ stopAll();
+ var today=new Date().toISOString().slice(0,10),L=logGet().filter(function(r){return r.d===today});
+ A.innerHTML='<h1>말하기 <em>레벨테스트</em></h1><p class="sub">시험 보듯이 질문을 듣고 마이크에 대답하세요 · 약 6~8분</p>'+
+ '<div class="nm"><input id="nm" placeholder="이름을 입력하세요" maxlength="12"></div>'+
+ '<div class="cards">'+Object.keys(SUB).map(function(k){var d={'오픽':'OPIc 인터뷰 5문항<br>묘사·경험·롤플레이','토플':'새 TOEFL 방식<br>따라 말하기·인터뷰','토스':'TOEIC Speaking<br>읽기·사진·질문·의견'}[k];return '<button class="card '+SUB[k].cls+'" onclick="go(\''+k+'\')"><b>'+k+'</b><span>'+d+'</span></button>'}).join('')+'</div>'+
+ (SR?'':'<div class="warn">이 기기는 음성 받아쓰기를 지원하지 않습니다. 녹음은 되고, 끝난 뒤 선생님이 녹음을 듣고 등급을 골라 주시면 됩니다. (갤럭시 탭 크롬·삼성인터넷 권장)</div>')+
+ (L.length?'<div class="log"><h3>오늘 본 테스트 '+L.length+'명</h3><ul>'+L.map(function(r){return '<li><span>'+r.t+' · <b>'+esc(r.n)+'</b> · '+r.s+'</span><b>'+r.g+'</b></li>'}).join('')+'</ul></div>':'');
+}
+function go(sj){
+ var n=(document.getElementById('nm').value||'').trim();
+ navigator.mediaDevices&&navigator.mediaDevices.getUserMedia?navigator.mediaDevices.getUserMedia({audio:true}).then(function(st){start(sj,n,st)}).catch(function(){start(sj,n,null)}):start(sj,n,null);
+}
+function start(sj,n,st){S={sj:sj,n:n||'이름 없음',st:st,it:items(sj),i:0,ans:[]};intro()}
+function intro(){
+ A.innerHTML='<div class="qbox" style="text-align:center"><div class="qtop" style="justify-content:center"><span class="tag">'+S.sj+' 레벨테스트</span></div>'+
+ '<p class="qt" style="margin-top:20px">'+esc(S.n)+'님, 준비되셨나요?</p><p class="ko">질문이 영어로 나옵니다. 삐 소리 뒤 화면의 빨간 점이 보이면 말씀하세요.<br>다 말했으면 「답변 끝」을 누르면 다음 문제로 넘어갑니다.</p>'+
+ (S.st?'':'<div class="warn">마이크가 꺼져 있어 녹음이 안 됩니다. 브라우저에서 마이크를 허용해 주세요.</div>')+
+ '<div class="btns"><button class="bt p" onclick="q()">시작하기</button><button class="bt s" onclick="home()">처음으로</button></div></div>';
+}
+function speak(t,cb){
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.95;var v=speechSynthesis.getVoices().filter(function(x){return /^en(-|_)US/i.test(x.lang)})[0];if(v)u.voice=v;var done=false;function f(){if(!done){done=true;cb&&cb()}}u.onend=f;u.onerror=f;speechSynthesis.speak(u);setTimeout(f,Math.max(4000,t.length*95))}catch(e){cb&&cb()}
+}
+function play(it,cb){
+ if(it.au){var a=new Audio(it.au);a.onended=cb;a.onerror=function(){speak(it.say,cb)};a.play().catch(function(){speak(it.say,cb)});S.aud=a;}
+ else if(it.ty==='read'||it.ty==='pic') cb(); else speak(it.say,cb);
+}
+function beep(){try{var c=new (window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.frequency.value=880;o.connect(g);g.connect(c.destination);g.gain.value=.15;o.start();o.stop(c.currentTime+.25)}catch(e){}}
+function q(){
+ stopAll();
+ var it=S.it[S.i],N=S.it.length;
+ var body=it.ty==='read'?'<p class="qt read">'+esc(it.txt)+'</p><p class="ko">화면의 글을 소리 내어 읽으세요.</p>':
+  it.ty==='pic'?'<img class="qimg" src="'+it.img+'"><p class="ko">사진을 최대한 자세히 영어로 설명하세요.</p>':
+  it.hide?'<p class="qt">🎧 '+it.q+'</p>':'<p class="qt">'+it.q+'</p>';
+ A.innerHTML='<div class="qbox"><div class="qtop"><span class="tag">'+S.sj+' · '+esc(it.k)+'</span><span class="no">'+(S.i+1)+' / '+N+'</span></div><div class="bar"><i style="width:'+(S.i/N*100)+'%"></i></div>'+body+
+ '<div class="st"><div class="ph" id="ph">질문을 듣고 있어요…</div><div class="tm" id="tm"></div><div class="live" id="live"></div></div><div class="btns" id="bb"></div></div>';
+ play(it,function(){ if(S&&S.it[S.i]===it){ it.prep>3?prep(it):rec(it) } });
+}
+function prep(it){
+ var t=it.prep,ph=document.getElementById('ph'),tm=document.getElementById('tm');
+ ph.textContent='준비 시간';tm.className='tm';tm.textContent=t;
+ document.getElementById('bb').innerHTML='<button class="bt s" onclick="rec(S.it[S.i])">바로 답하기</button>';
+ TIM=setInterval(function(){t--;tm.textContent=t;if(t<=0){clearInterval(TIM);rec(it)}},1000);
+}
+function rec(it){
+ if(TIM)clearInterval(TIM);beep();
+ var t=it.resp,ph=document.getElementById('ph'),tm=document.getElementById('tm'),lv=document.getElementById('live');
+ ph.innerHTML='<span class="dot"></span>말씀하세요';tm.className='tm rec';tm.textContent=t;
+ document.getElementById('bb').innerHTML='<button class="bt p" onclick="fin()">답변 끝</button>';
+ var R={fin:'',cur:'',t0:Date.now(),chunks:[],url:''};S.R=R;
+ if(S.st){try{var opt={};if(window.MediaRecorder&&MediaRecorder.isTypeSupported){if(MediaRecorder.isTypeSupported('audio/webm;codecs=opus'))opt.mimeType='audio/webm;codecs=opus';else if(MediaRecorder.isTypeSupported('audio/mp4'))opt.mimeType='audio/mp4'}var mr=new MediaRecorder(S.st,opt);mr.ondataavailable=function(e){if(e.data&&e.data.size)R.chunks.push(e.data)};mr.start(250);R.mr=mr}catch(e){}}
+ if(SR){try{var s=new SR();s.lang='en-US';s.continuous=true;s.interimResults=true;s.onresult=function(e){var cur='';for(var i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)R.fin+=e.results[i][0].transcript+' ';else cur+=e.results[i][0].transcript}R.cur=cur;lv.textContent=(R.fin+cur).slice(-160)};s.onend=function(){if(S&&S.R===R&&!R.done){try{s.start()}catch(e){}}};s.start();R.sr=s}catch(e){}}
+ TIM=setInterval(function(){t--;tm.textContent=Math.max(t,0);if(t<=0){clearInterval(TIM);fin()}},1000);
+}
+function fin(){
+ var R=S.R;if(!R||R.done)return;R.done=true;if(TIM)clearInterval(TIM);
+ try{R.sr&&R.sr.stop()}catch(e){}
+ var it=S.it[S.i],txt=(R.fin+' '+(R.cur||'')).trim(),sec=Math.round((Date.now()-R.t0)/1000);
+ var a={k:it.k,ty:it.ty,txt:txt,sec:sec,resp:it.resp,ref:it.ref||it.txt||'',url:''};S.ans.push(a);
+ function nx(){S.i++;if(S.i<S.it.length)q();else result()}
+ if(R.mr&&R.mr.state!=='inactive'){R.mr.onstop=function(){try{a.url=URL.createObjectURL(new Blob(R.chunks,{type:R.mr.mimeType||'audio/webm'}))}catch(e){}nx()};try{R.mr.stop()}catch(e){nx()}}else nx();
+}
+function words(t){return (t.toLowerCase().match(/[a-z']+/g)||[])}
+function scoreOne(a){
+ var w=words(a.txt);if(!w.length)return 0;
+ if(a.ty==='read'||a.ty==='rep'){var ref=words(a.ref),bag={};w.forEach(function(x){bag[x]=(bag[x]||0)+1});var hit=0;ref.forEach(function(x){if(bag[x]){hit++;bag[x]--}});return Math.min(10,hit/ref.length*10.5)}
+ var per=w.length/(a.resp/60);var s=Math.max(0,Math.min(10,(per-8)/11));
+ var con=(a.txt.toLowerCase().match(/\b(because|so|but|however|after that|then|also|actually|for example|first|finally|although|if|when)\b/g)||[]).length;
+ s+=Math.min(1.5,con*.35);
+ var uniq=Object.keys(w.reduce(function(o,x){o[x]=1;return o},{})).length/w.length;if(w.length>15&&uniq>.6)s+=.5;
+ if(/경험/.test(a.k)&&/\b(was|were|went|had|did|\w+ed)\b/.test(a.txt.toLowerCase()))s+=.5;
+ return Math.min(10,s);
+}
+function result(){
+ stopAll();
+ var heard=S.ans.some(function(a){return words(a.txt).length>0});
+ var sc=S.ans.reduce(function(t,a){return t+scoreOne(a)},0)/S.ans.length,si=Math.round(sc),G=SUB[S.sj].sc;
+ var g=heard?G[si]:'',tw=S.ans.reduce(function(t,a){return t+words(a.txt).length},0);
+ S.g=g;
+ A.innerHTML='<div class="qbox res"><div class="qtop" style="justify-content:center"><span class="tag">'+S.sj+' 레벨테스트 결과 · '+esc(S.n)+'</span></div>'+
+ (heard?'<p class="gl" style="margin-top:16px">'+SUB[S.sj].unit+'</p><div class="gr" id="gr">'+g+'</div><p class="note">말한 단어 '+tw+'개 기준 자동 추정입니다. 공식 점수가 아니며, 선생님이 녹음을 듣고 아래에서 조정할 수 있습니다.</p>':
+ '<p class="gl" style="margin-top:16px">자동 받아쓰기가 안 됐습니다</p><div class="gr" id="gr">—</div><p class="note">선생님이 녹음을 듣고 아래에서 등급을 골라 주세요.</p>')+
+ '<div class="chips" id="ch">'+G.filter(function(x,i){return G.indexOf(x)===i}).map(function(x){return '<button'+(x===g?' class="on"':'')+' onclick="pick(this,\''+x+'\')">'+x+'</button>'}).join('')+'</div>'+
+ '<div class="btns"><button class="bt p" onclick="save()">저장하고 처음으로</button><button class="bt s" onclick="home()">저장 안 하고 처음으로</button></div>'+
+ '<div class="ans">'+S.ans.map(function(a,i){return '<div><b>'+(i+1)+'. '+esc(a.k)+'</b> · '+a.sec+'초 · 단어 '+words(a.txt).length+'개<p>'+(a.txt?esc(a.txt):'(받아쓰기 없음)')+'</p>'+(a.url?'<audio controls src="'+a.url+'"></audio>':'')+'</div>'}).join('')+'</div></div>';
+}
+function pick(b,x){S.g=x;document.getElementById('gr').textContent=x;[].forEach.call(document.querySelectorAll('#ch button'),function(e){e.className=''});b.className='on'}
+function save(){var d=new Date();logPut({d:d.toISOString().slice(0,10),t:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2),n:S.n,s:S.sj,g:S.g||'미정'});home()}
+function stopAll(){if(TIM)clearInterval(TIM);try{speechSynthesis.cancel()}catch(e){}try{S&&S.aud&&S.aud.pause()}catch(e){}if(S&&S.R&&!S.R.done){S.R.done=true;try{S.R.sr&&S.R.sr.stop()}catch(e){}try{S.R.mr&&S.R.mr.stop()}catch(e){}}}
+try{speechSynthesis.getVoices()}catch(e){}
+home();
+</script></body></html>
