@@ -80,7 +80,7 @@ iv:["Thanks for joining this interview. To start, can you tell me about a place 
 var SUB={
  '오픽':{cls:'c1',sc:['NL','NL','NM','IL','IL','IM1','IM2','IM3','IH','IH','AL'],unit:'예상 등급'},
  '토플':{cls:'c2',sc:['1.0','1.5','2.0','2.5','3.0','3.5','4.0','4.5','5.0','5.5','6.0'],unit:'예상 스피킹 밴드 (1~6)'},
- '토스':{cls:'c3',sc:['Lv2','Lv3','Lv3','Lv4','Lv4','Lv5','Lv6','Lv6','Lv7','Lv7','Lv8'],unit:'예상 레벨'}};
+ '토스':{cls:'c3',sc:['NM','NH','NH','IL','IM1','IM2','IM3','IH','IH','AL','AM'],unit:'예상 등급 (NL~AH · 200점 만점)'}};
 function items(sj){
  if(sj==='오픽') return OPQ.map(function(x){return {k:x.ko,q:x.q,prep:0,resp:x.resp,say:x.q,ty:x.ty}});
  if(sj==='토스') return TSQ.map(function(x){return {k:x.ko,q:x.q||'',txt:x.txt,img:x.img,au:x.au,prep:x.prep,resp:x.resp,ty:x.ty,say:x.q?x.q.replace(/<[^>]+>/g,' '):''}});
