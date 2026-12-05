@@ -2341,12 +2341,12 @@ li:first-child > .pgh{margin-top:2px}
 .rsv-head{background:linear-gradient(135deg,#0F7B6C,#13917F);color:#fff;padding:22px 24px 20px;position:sticky;top:0;z-index:2}
 .rsv-head h3{margin:0;font-size:20px;font-weight:900;letter-spacing:-.02em}
 .rsv-head p{margin:6px 0 0;font-size:13px;color:#b9c4dc}
-.rsv-x{position:absolute;top:16px;right:18px;font-size:22px;color:#fff;cursor:pointer;opacity:.75;line-height:1}
-.rsv-x:hover{opacity:1}
+.rsv-x{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:60px;height:60px;border-radius:50%;z-index:2147483000;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFD75E,#E8A912);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:26px;font-weight:900;color:#3a2a00;cursor:pointer;line-height:1}
+.rsv-x:hover{filter:brightness(1.05)}
 .rsv-steps{display:flex;gap:6px;margin-top:16px}
 .rsv-steps i{flex:1;height:4px;border-radius:99px;background:rgba(255,255,255,.22)}
 .rsv-steps i.on{background:#F7CF5B}
-.rsv-body{padding:22px 24px 26px}
+.rsv-body{padding:22px 24px 100px}
 .rsv-q{font-size:15px;font-weight:900;color:#1A1A18;margin:0 0 14px}
 .rsv-ways{display:grid;gap:10px}
 .rsv-way{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid #e3e6ee;background:#fff;border-radius:14px;padding:15px 16px;cursor:pointer;font-family:inherit;transition:.15s}
