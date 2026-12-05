@@ -5847,7 +5847,7 @@ const COURSES={
  ],
  '오픽':[
   {n:'김현정',img:'eng_15',rows:[['오픽 정규','토요일','10:00~13:00']]},
-  {n:'켈리 (KELLY)',img:'kelly',rows:[['오픽 정규','토요일','10:00~13:00']]}
+  {n:'켈리 (KELLY)',img:'kelly',rows:[['오픽 정규','월·수','19:00~20:30'],['오픽 주말반','토요일','10:00~13:00']]}
  ],
  'JLPT':[
   {n:'김민정',img:'jpn_2',rows:[['입문','월·수','20:00~21:30']]}
@@ -16023,7 +16023,7 @@ var TSTAFF=[
   ['Jerollyn','eng_11','회화 STEP 2~4','프리토킹까지 끌어올리는 원어민 수업','현재 담당 — STEP2·3·4 (월·수 / 화·목)'],
   ['코디 (Cody Schuman)','../../t_cody','원어민 회화 · 1:1 · 임원','블리자드 엔터테인먼트 매니저 회화 레슨 · 강남 BCM 스피킹웍스 ESL 강사','현재 담당 — 원어민 회화 일대일 개인레슨 · 임원 1:1'],
   ['Kate','eng_9','회화 BASIC · STEP 1','왕초보도 편하게 입을 떼는 수업','현재 담당 — BASIC(화·목), STEP1(월·수)'],
-  ['KELLY','kelly','회화 BASIC · 오픽','기초 발음과 문장 만들기부터','현재 담당 — BASIC(화·목 저녁), 토요 오픽반(김현정 강사와 함께)'],
+  ['KELLY','kelly','회화 BASIC · 오픽','기초 발음과 문장 만들기부터','현재 담당 — 오픽 정규(월·수 19:00~20:30) · 오픽 토요 주말반(10:00~13:00) · BASIC(화·목 저녁)'],
   ['권미화 (May)','eng_1','회화 STEP 1','기초부터 초급까지 차근차근','현재 담당 — STEP1(화·목 저녁)'],
   ['공미영 (Olive)','eng_3','영어 기초 집중','기초 문법과 회화를 함께','영어회화 담당'],
   ['Apple','eng_5','원어민 회화 · 기업 출강','실무 영어와 프리토킹','기업체 출강 담당'],
@@ -24636,7 +24636,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1204x';
+var V='?v=1205k';
 function IM(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(10,81,72,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 10px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타나이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
@@ -24672,7 +24672,7 @@ function WP(k){var x=WSUB[k];if(!x)return '';
  var o='<h2 style="text-align:center;color:#0A5148;font-size:26px;margin:16px 0 12px">겨울방학 '+x[0]+'</h2>';
  o+='<h3 style="text-align:center;color:#0F7B6C;font-size:22px;margin:4px 0 10px">'+x[0]+' 강사진</h3>';
  o+='<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px 14px;margin:6px 0 16px">'+x[2].map(function(t){return '<a href="#" onclick="var e=document.getElementById(\'w6_'+t[0]+'\');if(e)e.scrollIntoView({behavior:\'smooth\'});return false;" style="text-decoration:none;text-align:center;color:#0A5148;width:84px"><img src="'+WFACE(t[2])+'" alt="'+t[1]+'" loading="lazy" style="width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #E9CDA8;display:block;margin:0 auto 5px;background:#fff"><b style="font-size:13.5px">'+t[1]+'</b></a>';}).join('')+'</div>';
- o+=x[2].filter(function(t){return W6[t[0]];}).map(function(t){return '<div id="w6_'+t[0]+'">'+IM('t6_'+t[0],TN[t[0]]+' 강사 소개')+'</div>';}).join('');
+ o+=x[2].filter(function(t){return W6[t[0]];}).map(function(t){return '<div id="w6_'+t[0]+'">'+IM('t6_'+(k==='opic'&&t[0]==='kelly'?'kelly_opic':t[0]),TN[t[0]]+(k==='opic'?' 오픽':'')+' 강사 소개')+'</div>';}).join('');
  o+='<h3 style="text-align:center;color:#0F7B6C;font-size:22px;margin:22px 0 12px">'+x[5]+'</h3>';
  if(k==='english')o+=ENGW;
  o+=x[3].map(function(c){return IM(c,x[5]);}).join('');
@@ -24697,7 +24697,7 @@ window.sgaSubjPage=function(k){var x=S[k];if(!x)return '';
  if(x[4])h+=x[4].map(function(c){return IMT(c,x[0]+' 강좌 안내');}).join('');
  h+=x[2].map(function(c){return IM(c,x[0]+' 강좌 6장');}).join('');
  h+='<h3 style="text-align:center;color:#0F7B6C;font-size:22px;margin:26px 0 12px">'+(k==='toss'?'토익스피킹 강사진':'담당 강사')+'</h3>';
- h+=x[3].map(function(t){return '<div id="s6_'+t+'">'+IM('t6_'+t,TN[t]+' 강사 소개')+'</div>';}).join('');
+ h+=x[3].map(function(t){return '<div id="s6_'+t+'">'+IM('t6_'+(k==='opic'&&t==='kelly'?'kelly_opic':t),TN[t]+' 강사 소개')+'</div>';}).join('');
  /* 2026-12-03 모여랏 6장 내림(대표님 12/03 09:37) */
  h+='<div style="text-align:center;margin:10px 0 24px"><a class="pgcta" href="#" onclick="try{closePage()}catch(e){}try{openTT()}catch(e){}return false;">전체 강의시간표 열기 ›</a></div><div class="pgnote" style="text-align:center">상담 031-466-6969 · 산본역 3번 출구 롯데프라자 7층</div>';
  h+='<div style="text-align:center;margin:18px auto 6px;max-width:640px;padding:16px;border-radius:14px;background:#0F7B6C;color:#FFF8EC;font-weight:900;font-size:18px">'+x[0]+' 안내는 여기까지입니다<div style="margin-top:6px;color:#FFE9A8;font-size:14px;font-weight:700">레벨 테스트 후 맞는 반으로 안내해 드립니다 · ☎ 031-466-6969</div></div>';
@@ -24726,7 +24726,7 @@ function hook(){
     o+=x[2].map(function(c){return IM(c,x[1]+' 개설 강좌');}).join('');
     if(x[3])o+=x[3].map(function(c){return IMT(c,x[1]+' 강좌 안내');}).join('');
     o+='<h3 style="text-align:center;color:#0F7B6C;font-size:21px;margin:22px 0 12px">커리큘럼 · 교재</h3>'+x[4].map(function(c){return IM(c,x[1]+' 커리큘럼·교재');}).join('');
-    o+='<h3 style="text-align:center;color:#0F7B6C;font-size:21px;margin:22px 0 12px">담당 강사</h3>'+x[5].map(function(t){return IM('t6_'+t,TN[t]+' 강사 소개');}).join('');
+    o+='<h3 style="text-align:center;color:#0F7B6C;font-size:21px;margin:22px 0 12px">담당 강사</h3>'+x[5].map(function(t){return IM('t6_'+(x[0]==='opic'&&t==='kelly'?'kelly_opic':t),TN[t]+' 강사 소개');}).join('');
     return o+end(x[1])+'</div>';}).join('');
    return '<div style="text-align:center;padding:18px 10px 6px"><div style="color:#B08A5A;font-weight:800;letter-spacing:.08em;font-size:13px">NEW · 12월 · 겨울방학</div><h2 style="color:#0A5148;font-size:28px;margin:6px 0">12월 신규강좌</h2><p style="color:#6B4A52;margin:0 0 12px">과목을 누르면 그 과목만 보입니다</p></div>'+tabs+home+panels+'<div class="pgnote" style="text-align:center;margin-top:16px">상담 031-466-6969 · 산본역 3번 출구 롯데프라자 7층</div>';};
   window.sgNwTab=function(k){document.querySelectorAll('.nwP').forEach(function(e){e.style.display=e.getAttribute('data-k')===k?'':'none';});document.querySelectorAll('#nwTabs button').forEach(function(b){var on=b.getAttribute('data-k')===k;b.style.background=on?'#0F7B6C':'#fff';b.style.color=on?'#FFF8EC':'#0F7B6C';});sgTabTop('nwTabs','.nwP');};
