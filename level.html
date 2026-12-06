@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="robots" content="noindex,nofollow">
+<title>SGA 태블릿 레벨테스트</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--tl:#0F7A6E;--tl2:#0A5C53;--gd:#C9A24A;--gd2:#B08A33;--cr:#FBF7EF;--ink:#1E2A2A;--sub:#5D6B6B;--ln:#E7DFCF;--red:#C2410C}
+html,body{min-height:100%}
+body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--cr);color:var(--ink);word-break:keep-all;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+.nw{white-space:nowrap}
+.scr{display:none;min-height:100vh;padding:26px 40px 150px}
+.scr.on{display:block}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+.top img{height:42px}
+.top .tt{font-size:20px;font-weight:800;color:var(--tl2);text-align:right}
+.hero{background:linear-gradient(135deg,#0F7A6E 0%,#2E8C6A 55%,#C9A24A 100%);border-radius:30px;padding:38px 44px;color:#fff;margin-bottom:24px}
+.hero h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1.25}
+.hero h1 em{font-style:normal;color:#FFE7A3}
+.hero p{font-size:21px;color:#F2FBF8;margin-top:12px;line-height:1.5}
+.grp{font-size:24px;font-weight:900;margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.grp span{font-size:16px;font-weight:800;color:#fff;background:var(--tl);padding:5px 12px;border-radius:99px}
+.grp span.g{background:var(--gd2)}
+.subj{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.sc{background:#fff;border:2px solid var(--ln);border-radius:24px;padding:20px 20px 18px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;font-family:inherit;color:var(--ink)}
+.sc:active{transform:scale(.98);border-color:var(--tl)}
+.sc .ph{display:flex;gap:6px;min-height:64px;align-items:center}
+.sc .ph img{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:top;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.12);background:#EEF4F2}
+.sc .ph .fl{font-size:44px;line-height:64px}
+.sc b{font-size:30px;font-weight:900}
+.sc small{font-size:17px;color:var(--sub);line-height:1.45;font-weight:600}
+.sc .go{margin-top:6px;background:var(--tl);color:#fff;border-radius:14px;padding:12px;text-align:center;font-size:19px;font-weight:800}
+.sc.ex .go{background:var(--gd2)}
+.name{margin:22px 0 0;background:#fff;border:2px solid var(--ln);border-radius:20px;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.name label{font-size:20px;font-weight:800;white-space:nowrap}
+.name input{flex:1;font-size:23px;border:0;outline:0;font-family:inherit;padding:6px 4px;background:transparent;-webkit-user-select:text;user-select:text}
+.note{font-size:16px;color:var(--sub);margin-top:12px}
+.tlink{position:fixed;right:14px;bottom:10px;font-size:14px;color:#A7B2B2;background:none;border:0;font-family:inherit;padding:10px}
+/* 공통 문제 */
+.bar{height:12px;background:#EADFCB;border-radius:99px;overflow:hidden;margin:6px 0 20px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--tl),var(--gd));width:0;transition:width .25s}
+.meta{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;color:var(--sub);flex-wrap:wrap}
+.pt{padding:6px 14px;border-radius:99px;color:#fff;font-size:16px}
+.pA{background:#2E8C6A}.pB{background:#B08A33}.pC{background:#C2410C}.pL{background:#0F7A6E}
+.qbox{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:26px 30px;margin:14px 0 18px}
+.qtag{font-size:18px;font-weight:800;color:var(--tl);margin-bottom:8px}
+.qt{font-size:32px;font-weight:800;line-height:1.5}
+.qt u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px solid var(--gd);margin:0 4px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.op{background:#fff;border:3px solid var(--ln);border-radius:20px;padding:18px 22px;font-size:25px;font-weight:700;text-align:left;display:flex;align-items:center;gap:14px;cursor:pointer;font-family:inherit;color:var(--ink);line-height:1.35;min-height:88px}
+.op i{flex:none;width:44px;height:44px;border-radius:50%;background:#EEF4F2;color:var(--tl2);font-style:normal;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.op.sel{border-color:var(--tl);background:#E8F5F2}.op.sel i{background:var(--tl);color:#fff}
+.dock{position:fixed;left:0;right:0;bottom:0;padding:14px 40px 22px;background:linear-gradient(180deg,rgba(251,247,239,0),var(--cr) 28%);display:flex;gap:12px;justify-content:center;z-index:5}
+.btn{border:0;border-radius:18px;padding:18px 30px;font-size:23px;font-weight:800;font-family:inherit;cursor:pointer}
+.b1{background:var(--tl);color:#fff;min-width:280px}.b1:disabled{background:#A9C7C1}
+.b2{background:#fff;color:var(--sub);border:2px solid var(--ln)}
+.b3{background:#FFE08A;color:#4A3A10}
+.bR{background:var(--red);color:#fff;min-width:280px}
+/* LC */
+.lcw{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.photo{width:100%;border-radius:22px;border:2px solid var(--ln);display:block}
+.lab{display:grid;gap:12px}
+.ab{background:#fff;border:3px solid var(--ln);border-radius:20px;padding:18px;font-size:34px;font-weight:900;font-family:inherit;color:var(--tl2);cursor:pointer;display:flex;align-items:center;gap:14px}
+.ab small{font-size:20px;color:var(--sub);font-weight:700}
+.ab.sel{border-color:var(--tl);background:#E8F5F2}
+.wave{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:var(--tl)}
+.wave i{width:12px;height:12px;border-radius:50%;background:var(--tl);animation:pl 1s infinite}
+@keyframes pl{0%,100%{opacity:.25}50%{opacity:1}}
+.p34 .qq{background:#fff;border:2px solid var(--ln);border-radius:20px;padding:16px 20px;margin-bottom:12px}
+.p34 .qq .qh{font-size:22px;font-weight:900;margin-bottom:10px}
+.p34 .oo{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p34 .oo button{background:#FAF7F0;border:2px solid var(--ln);border-radius:14px;padding:12px 14px;font-size:19px;font-weight:700;text-align:left;font-family:inherit;color:var(--ink);cursor:pointer}
+.p34 .oo button.sel{border-color:var(--tl);background:#E8F5F2}
+/* RC */
+.rcw{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.psg{background:#fff;border:2px solid var(--ln);border-radius:22px;padding:22px 24px;font-size:20px;line-height:1.6;white-space:pre-line;font-family:"Pretendard","Noto Sans CJK KR",sans-serif}
+.psg b{color:var(--tl2)}
+.omr{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.omr button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ln);background:#fff;font-size:17px;font-weight:800;font-family:inherit;color:var(--sub);cursor:pointer}
+.omr button.dn{background:#DDEFEB;border-color:#9FCFC5;color:var(--tl2)}
+.omr button.cu{border-color:var(--tl);border-width:3px;color:var(--ink)}
+.tmr{font-size:24px;font-weight:900;color:var(--red);background:#FFF0E8;padding:6px 16px;border-radius:12px}
+/* 말하기 */
+.spk{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:start}
+.ring{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:28px;text-align:center}
+.ring .st{font-size:24px;font-weight:900;color:var(--sub)}
+.ring .num{font-size:96px;font-weight:900;line-height:1.1;color:var(--tl)}
+.ring .num.rec{color:var(--red)}
+.ring .rd{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:800;color:var(--red);margin-top:6px}
+.ring .rd i{width:14px;height:14px;border-radius:50%;background:var(--red);animation:pl 1s infinite}
+.read{background:#fff;border:2px solid var(--ln);border-radius:22px;padding:26px;font-size:27px;line-height:1.65;font-weight:600}
+.sa{display:grid;gap:10px}
+.sa button{display:flex;gap:14px;align-items:flex-start;text-align:left;background:#fff;border:3px solid var(--ln);border-radius:18px;padding:16px 18px;font-size:20px;font-weight:600;line-height:1.45;font-family:inherit;color:var(--ink);cursor:pointer}
+.sa button b{flex:none;width:40px;height:40px;border-radius:50%;background:#EEF4F2;color:var(--tl2);display:flex;align-items:center;justify-content:center;font-size:20px}
+.sa button.sel{border-color:var(--tl);background:#E8F5F2}
+/* 결과 */
+.res{display:grid;grid-template-columns:1.05fr 1fr;gap:20px}
+.card{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:26px}
+.big{font-size:78px;font-weight:900;color:var(--tl);line-height:1}
+.big small{font-size:28px;color:var(--sub);font-weight:800}
+.lv{display:inline-block;margin-top:12px;padding:10px 22px;border-radius:999px;font-size:28px;font-weight:900;color:#fff;background:linear-gradient(90deg,var(--tl),var(--gd2))}
+.parts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.parts.two{grid-template-columns:1fr 1fr}
+.parts div{background:#F6F1E6;border-radius:16px;padding:12px;text-align:center;font-size:17px;font-weight:700;color:var(--sub)}
+.parts div b{display:block;font-size:28px;color:var(--ink)}
+.rows{margin-top:18px;display:grid;gap:10px}
+.rw{display:flex;gap:12px;font-size:20px;line-height:1.45}
+.rw b{flex:none;width:80px;color:var(--tl2);font-weight:900}
+.cls{display:flex;gap:14px;align-items:center;background:#F3F9F7;border:2px solid #CFE6E0;border-radius:20px;padding:14px 16px;margin-top:12px}
+.cls img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:top;background:#fff;flex:none}
+.cls .t1{font-size:22px;font-weight:900}
+.cls .t2{font-size:18px;color:var(--sub);font-weight:600;margin-top:3px;line-height:1.4}
+.hand{margin-top:18px;background:#FFF6DA;border:2px dashed var(--gd);border-radius:20px;padding:16px 20px;font-size:21px;font-weight:800;color:#5A4712;text-align:center}
+.foot{font-size:15px;color:var(--sub);margin-top:14px;text-align:center}
+.tch{margin-top:18px;background:#F6F1E6;border-radius:20px;padding:18px}
+.tch h3{font-size:21px;font-weight:900;margin-bottom:10px}
+.recs{display:grid;gap:8px}
+.recs button{display:flex;justify-content:space-between;align-items:center;background:#fff;border:2px solid var(--ln);border-radius:14px;padding:12px 16px;font-size:18px;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer}
+.rate{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.rate button{padding:12px 16px;border-radius:12px;border:2px solid var(--ln);background:#fff;font-size:19px;font-weight:900;font-family:inherit;color:var(--tl2);cursor:pointer}
+.rate button.sel{background:var(--tl);color:#fff;border-color:var(--tl)}
+.log{width:100%;border-collapse:collapse;background:#fff;border-radius:16px;overflow:hidden;font-size:18px}
+.log th,.log td{padding:12px 10px;border-bottom:1px solid var(--ln);text-align:left}
+.log th{background:#EEF4F2;color:var(--tl2)}
+.intro{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:28px 32px;font-size:22px;line-height:1.7}
+.intro b{color:var(--tl2)}
+@media (max-width:760px){
+ .scr{padding:20px 18px 130px}.subj,.opts,.res,.lcw,.rcw,.spk,.p34 .oo{grid-template-columns:1fr}
+ .hero h1{font-size:34px}.qt{font-size:26px}.op{font-size:22px;min-height:76px}.dock{padding:12px 18px 18px}.b1,.bR{min-width:0;flex:1}
+}
+</style></head><body>
+
+<!-- 시작 -->
+<section class="scr on" id="s0">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">산본글로벌어학원 · 태블릿 레벨테스트</div></div>
+ <div class="hero"><h1>종이 대신 <em>태블릿으로</em>, 바로 결과까지</h1>
+  <p>보고 싶은 시험을 고르세요. 답은 손가락으로 누르면 됩니다.<br>모르는 문제는 찍지 말고 「모르겠어요」를 눌러 주세요.</p></div>
+ <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요" maxlength="12"></div>
+ <div class="grp">회화 레벨테스트 <span>12문항 · 10분</span></div>
+ <div class="subj">
+  <button class="sc" onclick="startConv('en')"><div class="ph"><span class="fl">🇺🇸</span></div><b>영어회화</b><small>입문 · 중급 · 고급 판정</small><div class="go">시작 →</div></button>
+  <button class="sc" onclick="startConv('jp')"><div class="ph"><span class="fl">🇯🇵</span></div><b>일본어회화</b><small>입문 · 중급 · 고급 판정</small><div class="go">시작 →</div></button>
+  <button class="sc" onclick="startConv('cn')"><div class="ph"><span class="fl">🇨🇳</span></div><b>중국어회화</b><small>입문 · 중급 · 고급 판정</small><div class="go">시작 →</div></button>
+ </div>
+ <div class="grp">시험 레벨테스트 <span class="g">실제 시험처럼</span></div>
+ <div class="subj">
+  <button class="sc ex" onclick="startToeic()"><div class="ph"><img src="img/teachers/eng_13.png" alt=""><img src="img/teachers/elly.png" alt=""></div><b>토익</b><small>LC 12문항(듣기 4분) + RC 12문항(12분)<br>초급 · 중급 · 실전 판정</small><div class="go">토익 시작 →</div></button>
+  <button class="sc ex" onclick="startTos()"><div class="ph"><img src="img/teachers/eng_15.png" alt=""><img src="img/teachers/eng_6.png" alt=""></div><b>토스</b><small>문장 감각 12문항 + 실제 말하기 6문항(녹음)<br>목표 레벨 판정</small><div class="go">토스 시작 →</div></button>
+  <button class="sc ex" onclick="startOpic()"><div class="ph"><img src="img/teachers/kelly.png" alt=""><img src="img/teachers/eng_15.png" alt=""></div><b>오픽</b><small>자기평가 + 문장 12문항 + 실제 말하기 4문항<br>목표 등급 판정</small><div class="go">오픽 시작 →</div></button>
+ </div>
+ <div class="note">결과는 참고용이며, 첫 수업 후 반을 다시 맞춰 드립니다.</div>
+ <button class="tlink" onclick="showLog()">선생님 기록</button>
+</section>
+
+<!-- 객관식 공통 (회화·토스·오픽 1부·토익 RC 제외) -->
+<section class="scr" id="sQ">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="qsub"></div></div>
+ <div class="meta"><span id="qno"></span><span class="pt" id="qpt"></span></div>
+ <div class="bar"><i id="qbar"></i></div>
+ <div class="qbox"><div class="qtag" id="qtag"></div><div class="qt" id="qt"></div></div>
+ <div class="opts" id="opts"></div>
+ <div class="dock"><button class="btn b2" onclick="qPrev()">‹ 이전</button><button class="btn b3" onclick="qSkip()">모르겠어요</button><button class="btn b1" id="qnx" onclick="qNext()" disabled>다음 →</button></div>
+</section>
+
+<!-- 안내 화면 -->
+<section class="scr" id="sI">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="isub"></div></div>
+ <div class="intro" id="itx"></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="ibtn">시작 →</button></div>
+</section>
+
+<!-- 토익 LC -->
+<section class="scr" id="sL">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">토익 레벨테스트 · LISTENING</div></div>
+ <div class="meta"><span class="pt pL" id="lpart">Part 1</span><span class="wave" id="lwave"><i></i>듣는 중 — 한 번만 나옵니다</span></div>
+ <div class="bar"><i id="lbar"></i></div>
+ <div id="lbody"></div>
+</section>
+
+<!-- 토익 RC -->
+<section class="scr" id="sR">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">토익 레벨테스트 · READING</div></div>
+ <div class="meta"><span class="pt pB" id="rpart">Part 5</span><span class="tmr" id="rtm">12:00</span><span>남은 시간 안에 자유롭게 넘나들며 푸세요</span></div>
+ <div class="omr" id="omr"></div>
+ <div id="rbody"></div>
+ <div class="dock"><button class="btn b2" onclick="rcGo(rcI-1)">‹ 이전</button><button class="btn b1" id="rnx" onclick="rcNextBtn()">다음 →</button></div>
+</section>
+
+<!-- 말하기 -->
+<section class="scr" id="sS">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="ssub"></div></div>
+ <div class="meta"><span class="pt pC" id="sq">Question 1</span><span id="sinfo"></span></div>
+ <div class="bar"><i id="sbar"></i></div>
+ <div class="spk"><div id="sleft"></div><div class="ring"><div class="st" id="sst">준비</div><div class="num" id="snum">45</div><div id="srd"></div></div></div>
+ <div class="dock" id="sdock"></div>
+</section>
+
+<!-- 오픽 자기평가 -->
+<section class="scr" id="sA">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">오픽 레벨테스트 · 자기평가</div></div>
+ <div class="qbox" style="margin-top:0"><div class="qtag">실제 오픽 시작 전에도 고르는 단계입니다</div><div class="qt" style="font-size:28px">지금 내 영어 말하기에 가장 가까운 것을 고르세요</div></div>
+ <div class="sa" id="sab"></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="sanx" disabled onclick="opicTap()">다음 →</button></div>
+</section>
+
+<!-- 결과 -->
+<section class="scr" id="sZ">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="zsub">결과</div></div>
+ <div class="res">
+  <div class="card">
+   <div style="font-size:21px;font-weight:800;color:var(--sub)" id="zname"></div>
+   <div class="big" id="zscore"></div>
+   <div class="lv" id="zlv"></div>
+   <div class="parts" id="zparts"></div>
+   <div class="rows" id="zrows"></div>
+  </div>
+  <div class="card">
+   <div style="font-size:23px;font-weight:900">추천 시작 반</div>
+   <div id="zcls"></div>
+   <div id="ztch"></div>
+   <div class="hand">태블릿을 상담 선생님께 건네주세요 🙌</div>
+  </div>
+ </div>
+ <div class="foot">결과는 참고용입니다. 경계 점수는 선생님이 30초 말하기를 들어 보고 한 칸 올리거나 내립니다. · 031-466-6969</div>
+ <div class="dock"><button class="btn b2" onclick="review()">틀린 문제 보기</button><button class="btn b1" onclick="home()">처음으로</button></div>
+</section>
+
+<section class="scr" id="sV">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">문제 다시 보기 (선생님과 함께)</div></div>
+ <div id="rv"></div>
+ <div class="dock"><button class="btn b1" onclick="show('sZ')">결과로 돌아가기</button></div>
+</section>
+
+<section class="scr" id="sG">
+ <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">이 태블릿에서 본 레벨테스트</div></div>
+ <table class="log"><thead><tr><th>날짜·시간</th><th>이름</th><th>시험</th><th>점수</th><th>판정</th><th>선생님 판정</th></tr></thead><tbody id="lg"></tbody></table>
+ <div class="dock"><button class="btn b1" onclick="home()">처음으로</button></div>
+</section>
+
+<audio id="au" preload="auto"></audio>
+<script>
+/* ============ 문제 데이터 ============ */
+/* [구분 A1·B2·C3점, 문제, 보기, 정답(0~3)] */
+var CONV={
+en:{name:'영어회화',tag:'알맞은 답을 고르세요',q:[
+['A','A: "Nice to meet you."  B: "____"',['Nice to meet you, too.','Yes, I am.','Thank you, bye.','I\'m fine meet.'],0],
+['A','A: "What do you do?"  B: "____"',['I\'m doing fine.','I\'m an office worker.','I do it tomorrow.','Yes, I do.'],1],
+['A','I ____ coffee every morning.',['drink','am drink','drinking','drinks'],0],
+['A','A: "How much is this?"  B: "____"',['I have two.','It\'s on Monday.','It\'s 5,000 won.','It\'s very much.'],2],
+['B','I ____ to Japan three times.',['went already','was be','have been','am going'],2],
+['B','A: "Would you mind closing the window?"  B: "____"',['I minded.','Yes, I close.','No, I will.','Not at all.'],3],
+['B','If I ____ more time, I would travel more.',['have','had','will have','having'],1],
+['B','A: "Sorry I\'m late."  B: "____"',['Yes, you\'re late sorry.','You welcome.','I\'m late too sorry.','No worries. We just started.'],3],
+['C','I wish I ____ harder when I was in school.',['studied','have studied','would study','had studied'],3],
+['C','She\'s used to ____ up early.',['be getting','getting','got','get'],1],
+['C','"Let\'s call it a day." means ____',['Let\'s stop working for today.','Let\'s name the day.','Let\'s make a phone call.','Let\'s start early.'],0],
+['C','A: "I heard you got promoted!"  B: "____"',['Yes, it sank yesterday.','Thanks! It hasn\'t really sunk in yet.','Thanks, I am promoting.','Yes, I got promote.'],1]]},
+jp:{name:'일본어회화',tag:'알맞은 답을 고르세요',q:[
+['A','「はじめまして。」への へんじは？',['いただきます。','ごちそうさまでした。','はじめまして。よろしく おねがいします。','おやすみなさい。'],2],
+['A','これは わたし____ ほんです。',['の','が','を','に'],0],
+['A','「これは いくらですか。」',['3時です。','月曜日です。','500円です。','2つです。'],2],
+['A','あした ともだち____ あいます。',['の','に','を','へ'],1],
+['B','日本へ ____ ことが ありますか。',['行った','行き','行って','行く'],0],
+['B','雨が ふって ____ ので、かさを 持って いきます。',['ある','おく','しまう','いる'],3],
+['B','すみません、ちょっと 手伝って ____ か。',['やりません','もらえません','あげません','さしあげません'],1],
+['B','A「週末 何を しましたか。」 B「____」',['映画が 好きですか。','友だちと 映画を 見ました。','友だちと 映画を 見ます。','はい、しました。'],1],
+['C','先生が 私の 作文を ____ くださいました。',['直させて','直されて','直して','直し'],2],
+['C','忙しい ____、手伝って くれて ありがとう。',['ために','のに','ので','から'],1],
+['C','「お先に 失礼します。」への へんじは？',['お疲れさまでした。','いただきます。','おかえりなさい。','いってきます。'],0],
+['C','社長は もう お帰りに ____。',['なりました','しました','まいりました','いたしました'],0]]},
+cn:{name:'중국어회화',tag:'알맞은 답을 고르세요',q:[
+['A','A：你好！  B：____',['谢谢！','没关系！','对不起！','你好！'],3],
+['A','我 ____ 韩国人。',['叫','是','有','在'],1],
+['A','A：这个多少钱？  B：____',['五十块。','三点。','两个人。','星期一。'],0],
+['A','你 ____ 什么名字？',['叫','是','有','在'],0],
+['B','我去过中国两 ____。',['个','本','次','张'],2],
+['B','他汉语说 ____ 很好。',['地','了','的','得'],3],
+['B','我们 ____ 去看电影吧。',['一起','一下','一样','一点儿'],0],
+['B','A：周末你做什么了？  B：____',['我明天去爬山。','我跟朋友去爬山了。','是的，做了。','我喜欢爬山吗？'],1],
+['C','虽然今天很累，____ 我还是去了健身房。',['但是','而且','所以','因为'],0],
+['C','这件事 ____ 他来说太难了。',['给','跟','为','对'],3],
+['C','他把钥匙 ____ 在家里了。',['看','走','忘','说'],2],
+['C','「马马虎虎」的意思是 ____',['很快','很生气','非常好','还可以，一般'],3]]}
+};
+var CONVLV={ /* 판정표(18번 서류) 그대로 */
+en:[['입문','기초 · STEP BASIC','인사·숫자·기초 문장부터 한국인 강사와 시작'],['중급','STEP 1 ~ STEP 2','일상 대화를 길게 이어 말하기'],['고급','STEP 3 ~ STEP 4','원어민 수업 · 토론 · 비즈니스 표현']],
+jp:[['입문','입문 (다이스키 1) · 초급 (다이스키 2)','히라가나부터 · 인사와 기본 문형'],['중급','초중급 (다이스키 3) · 중급 (아리가또 B)','경험·이유·부탁 표현으로 대화 넓히기'],['고급','원어민 2단계 · 원어민 프리토킹 중고급','존경어·겸양어 · 자유 대화']],
+cn:[['입문','스피킹중국어 입문 · 초중급','발음(성조)과 기초 회화부터'],['중급','신공략 중급 · 맛있는중국어 중급','보어·경험 표현으로 대화 넓히기'],['고급','신공략6 중고급 · 스피킹 고급(上)','복문·관용 표현 · 자유 대화']]};
+
+var TOS_Q=[
+['A','Q. What do you usually do on weekends?',['I usually go hiking with my family.','Yes, I do on weekends.','It was last weekend.','I\'m weekend.'],0],
+['A','[사진 묘사] A woman ____ a document.',['is reading','reads it','read','is read'],0],
+['A','Q. How often do you use public transportation?',['By subway.','About three times a week.','For two hours.','Yes, often.'],1],
+['A','There ____ many people in the park.',['is','are','be','being'],1],
+['B','[의견 말하기] 첫 문장으로 가장 알맞은 것은?',['I think so.','In my opinion, working from home is more efficient.','Opinion is home.','Because yes.'],1],
+['B','Q. I\'d like to change my reservation.',['Sure, what date would you prefer?','Yes, I changed.','No, it\'s reserve.','Reservation is good.'],0],
+['B','I prefer small classes ____ I can ask more questions.',['but','so that','although','unless'],1],
+['B','[사진 묘사] In the background, some people ____ on a bench.',['are sitting','sits','is sat','sitting are'],0],
+['C','If I were the manager, I ____ more flexible working hours.',['offer','will offer','would offer','offered'],2],
+['C','Not only does it save time, ____ it also reduces costs.',['and','but','so','or'],1],
+['C','[해결책 제안] 가장 자연스러운 문장은?',['You\'d better to call.','Why don\'t you contact the supplier directly?','How about call them?','You should calling.'],1],
+['C','The meeting was ____ due to the manager\'s illness.',['put off','put on','put up','put away'],0]];
+var OPIC_Q=[
+['A','Q. Tell me about your house.',['I live in an apartment with my family.','My house is tell.','Yes, house.','I go house.'],0],
+['A','I ____ to the gym twice a week.',['go','goes','going','gone'],0],
+['A','Q. What did you do last weekend?',['I watch a movie.','I watched a movie with friends.','I will watch.','I\'m watching.'],1],
+['A','It was so ____ that we stayed inside.',['cold','colder','coldly','coldness'],0],
+['B','I have never ____ abroad alone.',['travel','traveled','traveling','travels'],1],
+['B','[롤플레이] 가게에 전화해 영업시간을 물을 때',['Give me the price.','Hi, I\'m calling to ask about your opening hours.','Price what?','I want, open?'],1],
+['B','When I was young, I ____ play soccer every day.',['use to','used to','was used','am used to'],1],
+['B','Compared to ten years ago, people ____ more time on their phones now.',['spend','spent','spends','spending'],0],
+['C','____ I got to the station, the train had already left.',['By the time','Until','During','Since'],0],
+['C','I\'d rather ____ at home than go out tonight.',['stay','to stay','staying','stayed'],0],
+['C','[롤플레이] 친구에게 약속을 미루자고 할 때',['Sorry, I cancel.','I\'m so sorry, but something came up. Could we reschedule?','I can\'t, bye.','Cancel is sorry.'],1],
+['C','It\'s been ages since I ____ my old friends.',['see','have seen','saw','am seeing'],2]];
+
+/* 토익 LC: 오디오 한 줄(lc.mp3) + 시간표 */
+var LC_CUE=[[0,'intro'],[8.62,'q1'],[28.14,'q2'],[49.19,'p2'],[56.57,'q3'],[72.88,'q4'],[88.1,'q5'],[105.06,'q6'],[121.07,'p3'],[182.35,'p4'],[237.71,'end']];
+var LC_END=244.5;
+var LC={ /* 정답 */ 1:1,2:2,3:0,4:1,5:0,6:1,7:0,8:2,9:3,10:1,11:2,12:1 };
+var P3Q=[[7,'What does the woman want to do?',['Reserve a room','Buy a projector','Cancel a meeting','Hire new staff']],[8,'How many people will attend the meeting?',['Five','Ten','Twelve','Twenty']],[9,'What will the man send?',['A menu','An invoice','A floor plan','A confirmation e-mail']]];
+var P4Q=[[10,'Where is the announcement being made?',['At an airport','In a store','At a train station','In a library']],[11,'What time will the store close tonight?',['8 p.m.','8:30 p.m.','9 p.m.','9:30 p.m.']],[12,'What will happen tomorrow?',['New staff will start','A sale will begin','The store will be closed','Prices will go up']]];
+/* 토익 RC */
+var PS6='To: All Staff\nSubject: Office Renovation\n\nPlease note that the third floor will be closed next week <b>(19)</b> ________ renovation work. During this time, employees on that floor will work from the conference rooms on the second floor. We <b>(20)</b> ________ any inconvenience this may cause.\n\n— Facilities Team';
+var PS7='<b>Sunrise Café — Now Hiring</b>\nPart-time baristas wanted for our new downtown location, opening March 3.\n\n• Weekend shifts (Saturday and Sunday, 7 a.m. – 1 p.m.)\n• No experience necessary — training provided\n• Free drink during every shift\n\nTo apply, send your résumé to jobs@sunrisecafe.com by February 20.';
+var RC=[
+[13,'5','Ms. Kim ____ the report to the client yesterday.',['send','sends','sent','sending'],2],
+[14,'5','All employees must wear ____ ID cards in the building.',['they','their','them','theirs'],1],
+[15,'5','____ the heavy rain, the outdoor event was held as planned.',['Although','Despite','Because','Unless'],1],
+[16,'5','The package ____ to your office by Friday.',['will deliver','will be delivered','delivering','has delivering'],1],
+[17,'5','Had we known about the delay, we ____ a later flight.',['book','would book','would have booked','had booked'],2],
+[18,'5','The contract will remain in ____ until December 31.',['effect','affect','effective','effecting'],0],
+[19,'6','(19)에 들어갈 말은?',['due to','in spite of','instead of','according to'],0],
+[20,'6','(20)에 들어갈 말은?',['apology','apologize for','are apologizing','apologetic'],1],
+[21,'7','What is being advertised?',['A cooking class','A job opening','A new menu','A grand opening sale'],1],
+[22,'7','When are the shifts?',['On weekday mornings','On weekday evenings','On weekend mornings','On weekend evenings'],2],
+[23,'7','What is NOT mentioned as a benefit?',['Training','A free drink','A bonus payment','No experience needed'],2],
+[24,'7','By when should applicants send a résumé?',['February 20','March 3','March 20','February 3'],0]];
+var TOEICLV=[
+ {lv:'초급',who:'토익을 처음 보거나 300~400점대',goal:'550~600점 이상',how:'문법 기본기 + 문제 적용 훈련, 어휘 암기',cls:[['eng_13','스파르타 초급 · 송윤정','월~금 12:10~14:10 · 한 달 완성'],['elly','정규 초급 · 엘리 킴','월·수 · 두 달 과정 (직장인)']]},
+ {lv:'중급',who:'500~600점대',goal:'700점 이상',how:'유형별 문제풀이 · 시간 배분 · 실전 요령',cls:[['eng_13','스파르타 중급 · 송윤정','월~금 10:00~12:00 · 한 달 완성'],['elly','정규 중급 · 엘리 킴','화·목 · 두 달 과정 (직장인)']]},
+ {lv:'실전',who:'700점대 이상',goal:'800점 이상',how:'유형별 공략 반복 · Part 7 시간 단축',cls:[['eng_13','스파르타 실전 · 송윤정','월~금 14:20~16:20'],['eng_13','토요 실전반','토 10:00~13:00']]}];
+var TOSLV=[
+ {lv:'입문',goal:'Lv.5',how:'문항별 답변 틀(템플릿) 외우기부터',cls:[['eng_6','토스 정규반 · 최자운','월·수 20:00~21:30 · 두 달 한 과정']]},
+ {lv:'중급',goal:'Lv.6',how:'템플릿 + 이유·예시 붙여 길게 말하기',cls:[['eng_6','토스 정규반 · 최자운','월·수 20:00~21:30 · 두 달 한 과정'],['eng_15','토요 실전반 · 김현정·최자운','토 10:00~13:00']]},
+ {lv:'실전',goal:'Lv.7 이상',how:'기출 실전 반복 · 의견·해결책 문항 집중',cls:[['eng_15','토요 실전반 · 김현정·최자운','토 10:00~13:00 · ETS 토스 기출']]}];
+var OPICLV=[
+ {lv:'입문',goal:'IM1~IM2',how:'묘사·자기 이야기 기본 문장부터',cls:[['kelly','오픽 토요 실전반 · 켈리·김현정','토 10:00~13:00 · 두 달 한 과정']]},
+ {lv:'중급',goal:'IM2~IH',how:'경험 이야기 · 롤플레이 길게 끌고 가기',cls:[['kelly','오픽 토요 실전반 · 켈리·김현정','토 10:00~13:00'],['','오픽 정규반 (신규 개강)','월·수 20:00~21:30 · 강사 배정 중']]},
+ {lv:'실전',goal:'IH~AL',how:'비교·문제해결·돌발 질문 대응',cls:[['kelly','오픽 토요 실전반 · 켈리·김현정','토 10:00~13:00 · 파고다 오픽의 신']]}];
+/* 말하기 문항: 실제 토익스피킹 시간 */
+var TOS_SP=[
+ {q:'Question 1',info:'Read a text aloud · 준비 45초 · 말하기 45초',au:'tos1',prep:45,sp:45,left:'<div class="read">Welcome to Sunrise Fitness Center. We are open from six a.m. to eleven p.m. every day. Members can use the swimming pool, the sauna, and the yoga studio free of charge. For personal training sessions, please visit the front desk.</div>'},
+ {q:'Question 3',info:'Describe a picture · 준비 45초 · 말하기 30초',au:'tos3',prep:45,sp:30,left:'<img class="photo" src="lt/tos3.jpg" alt="">'},
+ {q:'Question 5',info:'Respond to questions · 준비 3초 · 말하기 15초',au:'tos5',prep:3,sp:15,left:'<div class="read" style="font-size:23px">Imagine that a British marketing firm is doing research in your country. You have agreed to participate in a telephone interview about <b>coffee shops</b>.<br><br>Q5. How often do you go to coffee shops, and who do you usually go with?</div>'},
+ {q:'Question 6',info:'Respond to questions · 준비 3초 · 말하기 15초',au:'tos6',prep:3,sp:15,left:'<div class="read" style="font-size:23px">Q6. What time of day do you usually visit coffee shops, and why?</div>'},
+ {q:'Question 7',info:'Respond to questions · 준비 3초 · 말하기 30초',au:'tos7',prep:3,sp:30,left:'<div class="read" style="font-size:23px">Q7. Would you prefer to go to a coffee shop near your home or near your workplace? Why?</div>'},
+ {q:'Question 11',info:'Express an opinion · 준비 45초 · 말하기 60초',au:'tos11',prep:45,sp:60,left:'<div class="read" style="font-size:23px">Do you agree or disagree with the following statement?<br><br><b>It is better to work at a large company than at a small company.</b><br><br>Use specific reasons and examples to support your answer.</div>'}];
+var OPIC_SP=[
+ {q:'Question 1',info:'자기소개 · 최대 2분',au:'opic1'},
+ {q:'Question 2',info:'묘사 · 최대 2분',au:'opic2'},
+ {q:'Question 3',info:'경험 · 최대 2분',au:'opic3'},
+ {q:'Question 4',info:'롤플레이 · 최대 2분',au:'opic4'}];
+var SA=['영어로 말하는 것은 아직 거의 못 합니다. 단어 몇 개 정도만 말할 수 있습니다.','아는 단어와 짧은 문장으로 나를 소개하거나 간단한 것을 말할 수 있습니다.','익숙한 주제(나·가족·집·취미)는 짧은 문장을 이어서 말할 수 있습니다.','익숙한 주제와 경험은 자신 있게 말하고, 모르는 질문에도 어느 정도 답할 수 있습니다.','개인적인 주제와 사회 이슈까지 길게 말하고, 이야기 흐름을 이어 갈 수 있습니다.','어떤 주제든 실수가 적고, 자세하게 설명·비교·설득할 수 있습니다.'];
+
+/* ============ 공통 ============ */
+var M={}; /* 현재 시험 상태 */
+function $(i){return document.getElementById(i);}
+function show(id){document.querySelectorAll('.scr').forEach(function(e){e.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function nm(){return ($('nm').value||'').trim();}
+function home(){stopAll();$('nm').value='';show('s0');}
+function stopAll(){try{$('au').pause();}catch(e){}clearInterval(M.tk);clearInterval(M.rt);if(M.rec&&M.rec.state==='recording'){try{M.rec.stop();}catch(e){}}}
+var PTN={A:['pA','쉬운 문제 · 1점'],B:['pB','조금 어려운 문제 · 2점'],C:['pC','어려운 문제 · 3점']};
+
+/* ---- 객관식 엔진 (회화·토스 1부·오픽 1부) ---- */
+function quiz(title,tag,qs,after){M.qt=title;M.tag=tag;M.qs=qs;M.qa=new Array(qs.length).fill(null);M.qi=0;M.after=after;$('qsub').textContent=title;show('sQ');qDraw();}
+function qDraw(){var q=M.qs[M.qi],P=PTN[q[0]];$('qno').textContent=(M.qi+1)+' / '+M.qs.length;$('qpt').className='pt '+P[0];$('qpt').textContent=P[1];
+ $('qbar').style.width=(M.qi/M.qs.length*100)+'%';$('qtag').textContent=M.tag;$('qt').innerHTML=esc(q[1]).replace('____','<u>&nbsp;</u>');
+ $('opts').innerHTML=q[2].map(function(o,i){return '<button class="op'+(M.qa[M.qi]===i?' sel':'')+'" onclick="qSel('+i+')"><i>'+'①②③④'[i]+'</i><span>'+esc(o)+'</span></button>';}).join('');
+ $('qnx').disabled=(M.qa[M.qi]===null);$('qnx').textContent=M.qi===M.qs.length-1?'끝 →':'다음 →';}
+function qSel(i){M.qa[M.qi]=i;qDraw();setTimeout(function(){if(M.qa[M.qi]===i)qNext();},280);}
+function qNext(){if(M.qa[M.qi]===null)return;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
+function qSkip(){M.qa[M.qi]=-1;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
+function qPrev(){if(M.qi>0){M.qi--;qDraw();}else home();}
+function qScore(qs,ans){var s=0,p={A:0,B:0,C:0},w={A:1,B:2,C:3};qs.forEach(function(x,i){if(ans[i]===x[3]){s+=w[x[0]];p[x[0]]++;}});return {s:s,p:p};}
+function band(s){return s<=9?0:(s<=17?1:2);}
+
+/* ---- 결과 화면 ---- */
+function result(o){M.res=o;$('zsub').textContent=o.title+' 결과';$('zname').textContent=(nm()?nm()+' 님 · ':'')+o.title;
+ $('zscore').innerHTML=o.score;$('zlv').textContent=o.lv;$('zparts').className='parts'+(o.parts.length===2?' two':'');
+ $('zparts').innerHTML=o.parts.map(function(p){return '<div>'+p[0]+'<b>'+p[1]+'</b></div>';}).join('');
+ $('zrows').innerHTML=o.rows.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
+ $('zcls').innerHTML=o.cls.map(function(c){return '<div class="cls">'+(c[0]?'<img src="img/teachers/'+c[0]+'.png" alt="">':'')+'<div><div class="t1">'+c[1]+'</div><div class="t2">'+c[2]+'</div></div></div>';}).join('');
+ $('ztch').innerHTML=o.tch||'';
+ logSave({n:nm()||'(이름 없음)',s:o.title,sc:o.scoreTxt,lv:o.lv,tr:''});show('sZ');}
+function logSave(r){try{var lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');r.t=new Date().toISOString();lg.unshift(r);M.logT=r.t;localStorage.setItem('sgaLT',JSON.stringify(lg.slice(0,300)));}catch(e){}}
+function logRate(v){try{var lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');lg.forEach(function(r){if(r.t===M.logT)r.tr=v;});localStorage.setItem('sgaLT',JSON.stringify(lg));}catch(e){}}
+function showLog(){var lg=[];try{lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');}catch(e){}
+ $('lg').innerHTML=lg.length?lg.map(function(r){var d=new Date(r.t);return '<tr><td>'+(d.getMonth()+1)+'/'+d.getDate()+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'</td><td>'+esc(r.n)+'</td><td>'+r.s+'</td><td>'+r.sc+'</td><td>'+r.lv+'</td><td>'+(r.tr||'—')+'</td></tr>';}).join(''):'<tr><td colspan="6">아직 기록이 없습니다</td></tr>';show('sG');}
+function review(){var h='';(M.rv||[]).forEach(function(x){h+='<div class="qbox" style="margin:0 0 12px;padding:18px 24px"><div class="qtag">'+x[0]+'</div><div class="qt" style="font-size:24px">'+x[1]+'</div></div>';});
+ $('rv').innerHTML=h||'<div class="qbox"><div class="qt">모두 맞혔습니다 👏</div></div>';show('sV');}
+function rvFrom(qs,ans,pre){var o=[];qs.forEach(function(x,i){if(ans[i]===x[3])return;o.push([(pre?pre(i):(i+1)+'번')+' · '+(ans[i]===-1||ans[i]===null||ans[i]===undefined?'모르겠어요':'고른 답 '+'①②③④'[ans[i]]),esc(x[1]).replace('____','<u style="color:var(--tl)">'+esc(x[2][x[3]])+'</u>')+(x[1].indexOf('____')<0?'<br><span style="color:var(--tl)">정답: '+esc(x[2][x[3]])+'</span>':'')]);});return o;}
+
+/* ============ 회화 ============ */
+function startConv(k){var C=CONV[k];M.k=k;quiz(C.name+' 레벨테스트',C.tag,C.q,function(){var r=qScore(C.q,M.qa),b=band(r.s),L=CONVLV[k][b];M.rv=rvFrom(C.q,M.qa);
+ result({title:C.name+' 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:r.s+'점',lv:L[0],parts:[['쉬운 문제',r.p.A+'/4'],['조금 어려운',r.p.B+'/4'],['어려운 문제',r.p.C+'/4']],
+  rows:[['판정',L[0]+' (0~9 입문 · 10~17 중급 · 18~24 고급)'],['수업',L[2]]],cls:[['',L[1],L[2]]]});});}
+
+/* ============ 토익 ============ */
+function startToeic(){M={lc:{},rc:{}};$('isub').textContent='토익 레벨테스트';
+ $('itx').innerHTML='<b>실제 토익 순서 그대로</b> 봅니다.<br><br>① <b>LISTENING</b> — Part 1 사진 2 · Part 2 질문·응답 4 · Part 3 대화 3 · Part 4 담화 3 (약 4분)<br>&nbsp;&nbsp;&nbsp;&nbsp;음성은 <b>한 번만</b> 나오고 저절로 넘어갑니다. 다시 듣기는 없습니다.<br>② <b>READING</b> — Part 5 문법·어휘 6 · Part 6 빈칸 2 · Part 7 독해 4 (<b>12분</b>)<br><br>소리가 들리도록 태블릿 소리를 켜 주세요. 이어폰이 있으면 더 좋습니다.';
+ $('ibtn').textContent='LC 시작 →';$('ibtn').onclick=lcStart;show('sI');}
+function lcStart(){var au=$('au');au.src='lt/lc.mp3';au.currentTime=0;M.cue='';au.play().catch(function(){});show('sL');lcDraw('intro');
+ clearInterval(M.tk);M.tk=setInterval(function(){var t=au.currentTime,c='intro';LC_CUE.forEach(function(x){if(t>=x[0])c=x[1];});$('lbar').style.width=Math.min(100,t/LC_END*100)+'%';if(c!==M.cue)lcDraw(c);if(au.ended||t>=LC_END-0.2){clearInterval(M.tk);rcStart();}},250);}
+function lcPick(n,i){M.lc[n]=i;lcDraw(M.cue,true);}
+function lcDraw(c,keep){M.cue=c;var h='',part='Part 1';
+ if(c==='intro'){h='<div class="intro">LISTENING을 시작합니다. 안내 음성을 들어 주세요.</div>';}
+ else if(c==='q1'||c==='q2'){var n=c==='q1'?1:2;h='<div class="lcw"><img class="photo" src="lt/p1'+(n===1?'a':'b')+'.jpg" alt=""><div><div class="qtag" style="font-size:22px">'+n+'번 · 사진을 가장 잘 묘사한 문장</div><div class="lab">'+'ABCD'.split('').map(function(L,i){return '<button class="ab'+(M.lc[n]===i?' sel':'')+'" onclick="lcPick('+n+','+i+')">('+L+')</button>';}).join('')+'</div></div></div>';}
+ else if(c==='p2'){part='Part 2';h='<div class="intro">Part 2 — 질문을 듣고 가장 알맞은 응답을 (A)(B)(C) 중에서 고르세요.</div>';}
+ else if(/^q[3-6]$/.test(c)){part='Part 2';var n=+c.slice(1);h='<div class="qbox"><div class="qt">'+n+'번 · Mark your answer.</div></div><div class="lab" style="grid-template-columns:repeat(3,1fr)">'+'ABC'.split('').map(function(L,i){return '<button class="ab'+(M.lc[n]===i?' sel':'')+'" onclick="lcPick('+n+','+i+')" style="justify-content:center">('+L+')</button>';}).join('')+'</div>';}
+ else if(c==='p3'||c==='p4'){part=c==='p3'?'Part 3':'Part 4';var Q=c==='p3'?P3Q:P4Q;h='<div class="p34">'+Q.map(function(q){return '<div class="qq"><div class="qh">'+q[0]+'. '+esc(q[1])+'</div><div class="oo">'+q[2].map(function(o,i){return '<button class="'+(M.lc[q[0]]===i?'sel':'')+'" onclick="lcPick('+q[0]+','+i+')">('+'ABCD'[i]+') '+esc(o)+'</button>';}).join('')+'</div></div>';}).join('')+'</div>';}
+ else if(c==='end'){part='끝';h='<div class="intro">LISTENING이 끝났습니다. 곧 READING으로 넘어갑니다.</div>';}
+ $('lpart').textContent=part;$('lbody').innerHTML=h;}
+function rcStart(){$('au').pause();M.rcI=0;rcI=0;M.rem=12*60;show('sR');rcDraw();clearInterval(M.rt);M.rt=setInterval(function(){M.rem--;var m=Math.max(0,M.rem);$('rtm').textContent=Math.floor(m/60)+':'+('0'+m%60).slice(-2);if(M.rem<=0){clearInterval(M.rt);toeicDone();}},1000);}
+var rcI=0;
+function rcGo(i){if(i<0)return;if(i>=RC.length)i=RC.length-1;rcI=i;rcDraw();}
+function rcNextBtn(){if(rcI<RC.length-1)rcGo(rcI+1);else{if(confirmSubmit())toeicDone();}}
+function confirmSubmit(){var left=RC.filter(function(x){return M.rc[x[0]]===undefined;}).length;if(!left)return true;$('rnx').textContent='안 푼 '+left+'문제 — 그래도 제출';if(M.cf){M.cf=0;return true;}M.cf=1;return false;}
+function rcPick(i){M.rc[RC[rcI][0]]=i;rcDraw();}
+function rcDraw(){var q=RC[rcI],h='',pp={'5':'Part 5','6':'Part 6','7':'Part 7'}[q[1]];$('rpart').textContent=pp;
+ $('omr').innerHTML=RC.map(function(x,i){return '<button class="'+(M.rc[x[0]]!==undefined?'dn ':'')+(i===rcI?'cu':'')+'" onclick="rcGo('+i+')">'+x[0]+'</button>';}).join('');
+ var qs='<div class="qbox" style="margin-top:0"><div class="qtag">'+q[0]+'번</div><div class="qt" style="font-size:28px">'+esc(q[2]).replace('____','<u>&nbsp;</u>')+'</div></div><div class="opts" style="grid-template-columns:'+(q[1]==='5'?'1fr 1fr':'1fr')+';gap:10px">'+q[3].map(function(o,i){return '<button class="op'+(M.rc[q[0]]===i?' sel':'')+'" onclick="rcPick('+i+')" style="min-height:58px;font-size:21px;padding:12px 16px"><i>'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>';}).join('')+'</div>';
+ if(q[1]==='5')h=qs;else h='<div class="rcw"><div class="psg">'+(q[1]==='6'?PS6:PS7)+'</div><div>'+qs+'</div></div>';
+ $('rbody').innerHTML=h;M.cf=0;$('rnx').textContent=rcI===RC.length-1?'제출하기 ✓':'다음 →';}
+function toeicDone(){clearInterval(M.rt);var lc=0,rc=0;for(var n=1;n<=12;n++)if(M.lc[n]===LC[n])lc++;RC.forEach(function(x){if(M.rc[x[0]]===x[4])rc++;});
+ var t=lc+rc,b=t<=9?0:(t<=17?1:2),L=TOEICLV[b];
+ var rv=[];var LCQ={1:['1번 (Part 1 사진)','(B) He\'s typing on a laptop.'],2:['2번 (Part 1 사진)','(C) Some people are waiting at a bus stop.'],3:['3번 Where is the nearest post office?','(A) It\'s next to the bank.'],4:['4번 When does the meeting start?','(B) At ten thirty.'],5:['5번 Would you like some help with those boxes?','(A) Thanks, that would be great.'],6:['6번 Why was the delivery delayed?','(B) Because of the snowstorm.']};
+ P3Q.concat(P4Q).forEach(function(q){LCQ[q[0]]=[q[0]+'번 '+q[1],'('+'ABCD'[LC[q[0]]]+') '+q[2][LC[q[0]]]];});
+ for(var n=1;n<=12;n++)if(M.lc[n]!==LC[n])rv.push(['LC '+LCQ[n][0],'정답 '+esc(LCQ[n][1])]);
+ RC.forEach(function(x){if(M.rc[x[0]]!==x[4])rv.push(['RC '+x[0]+'번',esc(x[2]).replace('____','<u style="color:var(--tl)">'+esc(x[3][x[4]])+'</u>')+(x[2].indexOf('____')<0?'<br><span style="color:var(--tl)">정답: '+esc(x[3][x[4]])+'</span>':'')]);});
+ M.rv=rv;
+ result({title:'토익 레벨테스트',score:t+'<small> / 24문항</small>',scoreTxt:'LC '+lc+' · RC '+rc,lv:L.lv,parts:[['LISTENING',lc+'/12'],['READING',rc+'/12']],
+  rows:[['지금',L.who],['목표',L.goal],['수업',L.how]],cls:L.cls});}
+
+/* ============ 말하기 엔진 ============ */
+function micInit(cb){if(M.stream){cb(true);return;}if(!navigator.mediaDevices||!window.MediaRecorder){cb(false);return;}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){M.stream=s;cb(true);}).catch(function(){cb(false);});}
+function spRun(list,title,mode,done){M.sp=list;M.si=0;M.recs=[];M.spTitle=title;M.mode=mode;M.spDone=done;$('ssub').textContent=title;
+ micInit(function(ok){M.mic=ok;spTask();});}
+function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo').textContent=T.info;$('sbar').style.width=(M.si/M.sp.length*100)+'%';
+ $('sleft').innerHTML=T.left||'<div class="read" style="font-size:24px">질문을 잘 들어 주세요.<br><br><span style="color:var(--sub);font-size:20px">실제 오픽처럼 질문은 글로 나오지 않습니다. 처음 5초 안에 한 번 더 들을 수 있습니다.</span></div>';
+ $('srd').innerHTML=M.mic?'':'<div class="rd" style="color:var(--sub)">마이크 허용이 안 되어 녹음 없이 진행합니다</div>';
+ $('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';$('snum').className='num';
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>';
+ var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){au.onended();});}
+function beepThen(f){var au=$('au');au.onended=function(){au.onended=null;f();};au.src='lt/beep.mp3';au.play().catch(function(){f();});}
+function prep(p,s){var n=p;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
+ M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0){clearInterval(M.tk);beepThen(function(){speak(s);});}},1000);}
+function speak(s){var n=s;$('sst').textContent='말하기 — 지금 말하세요';$('snum').className='num rec';$('snum').textContent=n;
+ if(M.mic){$('srd').innerHTML='<div class="rd"><i></i>녹음 중</div>';recStart();}
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button><button class="btn bR" onclick="speakEnd()">답변 끝 ✓</button>';
+ clearInterval(M.tk);M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0)speakEnd();},1000);}
+function speakEnd(){clearInterval(M.tk);recStop(function(){M.si++;if(M.si<M.sp.length)spTask();else M.spDone();});}
+function recStart(){M.chunks=[];try{M.rec=new MediaRecorder(M.stream);M.rec.ondataavailable=function(e){if(e.data.size)M.chunks.push(e.data);};M.rec.start();}catch(e){M.rec=null;}}
+function recStop(cb){var T=M.sp[M.si];if(M.rec&&M.rec.state==='recording'){M.rec.onstop=function(){var b=new Blob(M.chunks,{type:M.rec.mimeType||'audio/webm'});M.recs.push([T.q,URL.createObjectURL(b)]);cb();};M.rec.stop();}else{M.recs.push([T.q,null]);cb();}}
+/* 오픽: 5초 안에 다시 듣기 1회 → 최대 2분 */
+function opicWait(){var n=5,T=M.sp[M.si];M.replayed=M.replayed||{};$('sst').textContent='다시 듣기 가능';$('snum').textContent=n;
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>'+(M.replayed[M.si]?'':'<button class="btn b3" onclick="opicReplay()">🔁 한 번 더 듣기</button>')+'<button class="btn b1" onclick="opicGo()">바로 답하기 →</button>';
+ clearInterval(M.tk);M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0)opicGo();},1000);}
+function opicReplay(){clearInterval(M.tk);M.replayed[M.si]=1;var au=$('au');$('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';au.currentTime=0;au.onended=function(){au.onended=null;opicGo();};au.play().catch(function(){opicGo();});}
+function opicGo(){clearInterval(M.tk);speak(120);}
+function rateBox(label,opts){return '<div class="tch"><h3>선생님 판정 — 녹음을 듣고 누르세요</h3><div class="recs">'+M.recs.map(function(r,i){return '<button onclick="playRec('+i+')"><span>▶ '+r[0]+'</span><span style="color:var(--sub);font-size:16px">'+(r[1]?'듣기':'녹음 없음')+'</span></button>';}).join('')+'</div><div class="rate">'+opts.map(function(o){return '<button onclick="rateSel(this,\''+o+'\')">'+o+'</button>';}).join('')+'</div></div>';}
+function playRec(i){var r=M.recs[i];if(!r[1])return;var au=$('au');au.onended=null;au.src=r[1];au.play();}
+function rateSel(b,v){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');logRate(v);}
+
+/* ============ 토스 ============ */
+function startTos(){M={};$('isub').textContent='토스 레벨테스트';
+ $('itx').innerHTML='<b>1부 · 문장 감각 12문항</b> — 손가락으로 답을 고릅니다 (자동 채점)<br><b>2부 · 실제 말하기 6문항</b> — 실제 토익스피킹과 같은 순서·시간입니다<br>&nbsp;&nbsp;&nbsp;&nbsp;Q1 문장 읽기 · Q3 사진 묘사 · Q5~7 질문에 답하기 · Q11 의견 말하기<br>&nbsp;&nbsp;&nbsp;&nbsp;「삐」 소리 뒤에 준비 → 다시 「삐」 소리 뒤에 말하기. 답은 녹음되어 선생님이 듣고 판정합니다.<br><br>2부를 시작할 때 마이크 사용을 <b>허용</b>해 주세요.';
+ $('ibtn').textContent='1부 시작 →';$('ibtn').onclick=function(){quiz('토스 레벨테스트 · 1부','가장 자연스러운 답을 고르세요',TOS_Q,function(){M.r1=qScore(TOS_Q,M.qa);M.rv=rvFrom(TOS_Q,M.qa);M.a1=M.qa.slice();
+  $('itx').innerHTML='<b>2부 · 실제 말하기</b>를 시작합니다.<br><br>안내 음성 → 「삐」 → 준비 시간 → 「삐」 → 말하기<br>시간이 끝나면 자동으로 다음 문제로 넘어갑니다. 일찍 끝나면 「답변 끝」을 누르세요.';
+  $('ibtn').textContent='2부 시작 →';$('ibtn').onclick=function(){spRun(TOS_SP,'토스 레벨테스트 · 2부 말하기','tos',tosDone);};show('sI');});};show('sI');}
+function tosDone(){var r=M.r1,b=band(r.s),L=TOSLV[b];
+ result({title:'토스 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:'1부 '+r.s+'점',lv:L.lv+' · 목표 '+L.goal,parts:[['쉬운 문제',r.p.A+'/4'],['조금 어려운',r.p.B+'/4'],['어려운 문제',r.p.C+'/4']],
+  rows:[['1부','문장 감각 '+r.s+'점 (자동)'],['2부','말하기 6문항 — 선생님이 듣고 판정'],['수업',L.how]],cls:L.cls,tch:rateBox('토스',['Lv.4','Lv.5','Lv.6','Lv.7','Lv.8'])});}
+
+/* ============ 오픽 ============ */
+function startOpic(){M={};$('sab').innerHTML=SA.map(function(t,i){return '<button onclick="saSel('+i+')"><b>'+(i+1)+'</b><span>'+t+'</span></button>';}).join('');$('sanx').disabled=true;show('sA');}
+function saSel(i){M.sa=i;document.querySelectorAll('#sab button').forEach(function(b,j){b.classList.toggle('sel',j===i)});$('sanx').disabled=false;}
+function opicTap(){quiz('오픽 레벨테스트 · 문장','가장 자연스러운 문장을 고르세요',OPIC_Q,function(){M.r1=qScore(OPIC_Q,M.qa);M.rv=rvFrom(OPIC_Q,M.qa);
+ $('isub').textContent='오픽 레벨테스트';$('itx').innerHTML='<b>실제 말하기 4문항</b>을 시작합니다.<br><br>실제 오픽처럼 질문은 <b>음성으로만</b> 나옵니다. 처음 5초 안에 <b>한 번 더 듣기</b>가 됩니다.<br>질문마다 최대 2분, 다 말했으면 「답변 끝」을 누르세요. 답은 녹음되어 선생님이 듣고 판정합니다.<br><br>마이크 사용을 <b>허용</b>해 주세요.';
+ $('ibtn').textContent='말하기 시작 →';$('ibtn').onclick=function(){spRun(OPIC_SP,'오픽 레벨테스트 · 말하기','opic',opicDone);};show('sI');});}
+function opicDone(){var r=M.r1,b=band(r.s);if(M.sa!==undefined){if(M.sa<=1&&b>0)b--;}var L=OPICLV[b];
+ result({title:'오픽 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:'문장 '+r.s+'점 · 자기평가 '+(M.sa+1),lv:L.lv+' · 목표 '+L.goal,parts:[['자기평가',(M.sa+1)+'단계'],['문장 12문항',r.s+'점'],['말하기','4문항']],
+  rows:[['자기평가',(M.sa+1)+'단계 — '+SA[M.sa||0]],['수업',L.how]],cls:L.cls,tch:rateBox('오픽',['NH','IL','IM1','IM2','IM3','IH','AL'])});}
+</script>
+</body></html>
