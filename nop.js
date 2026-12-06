@@ -19,6 +19,7 @@ function fix(node){
   var tail=/([0-9]{1,3}(,[0-9]{3})+|[0-9]+\s*만)\s*$/;if(tail.test(v)){var nx=node.nextSibling,pn=null;if(!nx&&node.parentNode&&node.parentNode!==document.body){pn=node.parentNode.nextSibling}var tg=nx||pn;if(tg&&/^\s*원/.test(tg.textContent||'')){v=v.replace(tail,MSG);if(tg.nodeType===3)tg.nodeValue=tg.nodeValue.replace(/^\s*원(대|꼴)?/,'');else if(tg.firstChild&&tg.firstChild.nodeType===3)tg.firstChild.nodeValue=tg.firstChild.nodeValue.replace(/^\s*원(대|꼴)?/,'');else tg.textContent=tg.textContent.replace(/^\s*원(대|꼴)?/,'')}}
   v=v.replace(new RegExp('('+MSG+')(\\s*(→|->|~|/|·|,|\\||와|과)?\\s*'+MSG+')+','g'),MSG);v=tidy(v);if(v!==o)node.nodeValue=v;return}
  if(node.nodeType!==1||SKIP[node.tagName])return;
+ if(node.closest&&node.closest('[data-nop-keep]'))return; /* 2026-12-06 대표님 「왕기초 영어·일본어 시간·금액 넣어줘」 — data-nop-keep 칸은 금액을 가리지 않음 */
  if((node.tagName==='A'||node.tagName==='BUTTON')){var oc=node.getAttribute('onclick')||'';if(/openTT\(|전체시간표/.test(oc)||TTLINK.test(node.textContent)){node.style.display='none';return}}
  if((node.tagName==='S'||node.tagName==='DEL'||node.tagName==='STRIKE')&&/[0-9],[0-9]{3}|만/.test(node.textContent)){node.style.display='none';return}
  for(var c=node.firstChild;c;c=c.nextSibling)fix(c);
