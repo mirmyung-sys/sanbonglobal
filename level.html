@@ -393,7 +393,8 @@ function result(o){M.res=o;$('zsub').textContent=o.title+' 결과';$('zname').te
  $('zrows').innerHTML=o.rows.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
  $('zcls').innerHTML=o.cls.map(function(c){return '<div class="cls">'+(c[0]?'<img src="img/teachers/'+c[0]+'.png" alt="">':'')+'<div><div class="t1">'+c[1]+'</div><div class="t2">'+c[2]+'</div></div></div>';}).join('');
  $('ztch').innerHTML=o.tch||'';
- logSave({n:nm()||'(이름 없음)',s:o.title,sc:o.scoreTxt,lv:o.lv,tr:''});show('sZ');}
+ logSave({n:nm()||'(이름 없음)',s:o.title,sc:o.scoreTxt,lv:o.lv,tr:''});show('sZ');
+ sheetSave(o);if(o.ai)aiGrade(o.ai);}
 function logSave(r){try{var lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');r.t=new Date().toISOString();lg.unshift(r);M.logT=r.t;localStorage.setItem('sgaLT',JSON.stringify(lg.slice(0,300)));}catch(e){}}
 function logRate(v){try{var lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');lg.forEach(function(r){if(r.t===M.logT)r.tr=v;});localStorage.setItem('sgaLT',JSON.stringify(lg));}catch(e){}}
 function showLog(){var lg=[];try{lg=JSON.parse(localStorage.getItem('sgaLT')||'[]');}catch(e){}
@@ -401,6 +402,38 @@ function showLog(){var lg=[];try{lg=JSON.parse(localStorage.getItem('sgaLT')||'[
 function review(){var h='';(M.rv||[]).forEach(function(x){h+='<div class="qbox" style="margin:0 0 12px;padding:18px 24px"><div class="qtag">'+x[0]+'</div><div class="qt" style="font-size:24px">'+x[1]+'</div></div>';});
  $('rv').innerHTML=h||'<div class="qbox"><div class="qt">모두 맞혔습니다 👏</div></div>';show('sV');}
 function rvFrom(qs,ans,pre){var o=[];qs.forEach(function(x,i){if(ans[i]===x[3])return;o.push([(pre?pre(i):(i+1)+'번')+' · '+(ans[i]===-1||ans[i]===null||ans[i]===undefined?'모르겠어요':'고른 답 '+'①②③④'[ans[i]]),esc(x[1]).replace('____','<u style="color:var(--tl)">'+esc(x[2][x[3]])+'</u>')+(x[1].indexOf('____')<0?'<br><span style="color:var(--tl)">정답: '+esc(x[2][x[3]])+'</span>':'')]);});return o;}
+
+/* ============ 결과 저장 · AI 말하기 채점 (Apps Script) ============ */
+var LT_API='https://script.google.com/macros/s/AKfycbyeJ11phcZfUQsIfluB322z9Tas9N4P-hTDG0e-IwFW0avbAsiI5m9-NFbf9BrYJHNt/exec';/* 배포 후 웹앱 주소를 넣는다. 비어 있으면 저장·채점 모두 건너뜀 */
+function api(o){if(!LT_API)return Promise.resolve(null);return fetch(LT_API,{method:'POST',body:JSON.stringify(o)}).then(function(r){return r.json();}).catch(function(){return null;});}
+function sheetSave(o){var wr=(M.rv||[]).map(function(x){return String(x[0]).split(' · ')[0];}).join(', ');
+ api({act:'save',r:{id:M.logT,t:M.logT,n:nm()||'(이름 없음)',s:o.title,sc:o.scoreTxt,lv:o.lv,wr:wr||'없음'}});}
+function b64(buf){var b='',u=new Uint8Array(buf),i,c=0x8000;for(i=0;i<u.length;i+=c)b+=String.fromCharCode.apply(null,u.subarray(i,i+c));return btoa(b);}
+function toWav(blob){/* 녹음(webm·mp4)을 16kHz 모노 WAV로 — 제미나이가 확실히 읽는 형식 */
+ return blob.arrayBuffer().then(function(ab){var AC=window.AudioContext||window.webkitAudioContext,ac=new AC();
+  return new Promise(function(ok,no){ac.decodeAudioData(ab,ok,no);}).then(function(buf){ac.close&&ac.close();
+   var n=Math.max(1,Math.ceil(buf.duration*16000)),oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,16000),src=oc.createBufferSource();
+   src.buffer=buf;src.connect(oc.destination);src.start(0);return oc.startRendering();});}).then(function(r){
+  var d=r.getChannelData(0),L=d.length,v=new DataView(new ArrayBuffer(44+L*2)),w=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');v.setUint32(4,36+L*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,L*2,true);
+  for(var i=0;i<L;i++){var x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*0x8000:x*0x7FFF,true);}return b64(v.buffer);});}
+function taskOf(T){var t=document.createElement('div');t.innerHTML=T.left||'';var x=(t.textContent||'').replace(/\s+/g,' ').trim();return T.info+(x?' — '+x:'');}
+function aiBox(h){var e=$('zai');if(!e){e=document.createElement('div');e.id='zai';e.className='tch';$('ztch').parentNode.insertBefore(e,$('ztch'));}e.innerHTML=h;}
+function aiGrade(test){if(!LT_API||!M.recs||!M.recs.some(function(r){return r[2];})){var e=$('zai');if(e)e.remove();return;}
+ var id=M.logT,sp=M.sp.slice(),recs=M.recs.slice(),items=[],done=0;
+ aiBox('<h3>🤖 AI 말하기 채점 중… <span style="color:var(--sub);font-size:17px;font-weight:700">약 30초~1분</span></h3><div id="zaip" style="font-size:18px;color:var(--sub)">녹음 듣는 중 0 / '+recs.length+'</div>');
+ var chain=Promise.resolve();
+ recs.forEach(function(r,i){chain=chain.then(function(){var T=sp[i]||{},it={q:r[0],task:taskOf(T),sec:T.sp||120,transcript:'',delivery:''};items.push(it);
+  if(!r[2])return;return toWav(r[2]).then(function(a){return api({act:'hear',audio:a,mime:'audio/wav',task:it.task});}).then(function(h){if(h&&h.ok){it.transcript=h.transcript;it.delivery=h.delivery;}}).catch(function(){})
+  .then(function(){done++;var p=$('zaip');if(p&&M.logT===id)p.textContent='녹음 듣는 중 '+done+' / '+recs.length;});});});
+ chain.then(function(){var p=$('zaip');if(p&&M.logT===id)p.textContent='채점 중…';
+  return api({act:'grade',test:test,items:items,selfLevel:M.sa!==undefined?(M.sa+1)+'단계':''});}).then(function(g){
+  if(M.logT!==id)return;
+  if(!g||!g.ok){aiBox('<h3>🤖 AI 채점을 하지 못했습니다</h3><div style="font-size:18px;color:var(--sub)">선생님이 녹음을 듣고 판정해 주세요.</div>');return;}
+  var rows=(g.items||[]).map(function(x,i){var it=items[i]||{};return '<div class="rw" style="display:block;padding:10px 0;border-top:1px solid #E6DCC8"><b style="font-size:19px">'+esc(x.q)+' · '+x.score+' / '+x.max+'</b><div style="font-size:18px;margin-top:4px">'+esc(x.fb||'')+'</div>'+(it.transcript?'<div style="font-size:16px;color:var(--sub);margin-top:4px">들린 말: '+esc(it.transcript)+'</div>':'')+'</div>';}).join('');
+  aiBox('<h3>🤖 AI 말하기 참고 판정 — <span style="color:var(--tl)">'+esc(g.level||'')+'</span></h3><div style="font-size:19px;line-height:1.5;margin-bottom:6px">'+esc(g.summary||'')+'</div>'+rows+'<div style="font-size:15px;color:var(--sub);margin-top:10px">AI 참고 점수입니다. 반 배정은 아래 선생님 판정으로 확정합니다.</div>');
+  api({act:'patch',id:id,f:{ai:g.level||'',sum:g.summary||'',items:(g.items||[]).map(function(x){return x.q+' '+x.score+'/'+x.max;}).join(' · ')}});});}
 
 /* ============ 회화 ============ */
 function startConv(k){var C=CONV[k];M.k=k;quiz(C.name+' 레벨테스트',C.tag,C.q,function(){var r=qScore(C.q,M.qa),b=band(r.s),L=CONVLV[k][b];M.rv=rvFrom(C.q,M.qa);
@@ -463,7 +496,7 @@ function speak(s){var n=s;$('sst').textContent='말하기 — 지금 말하세�
  clearInterval(M.tk);M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0)speakEnd();},1000);}
 function speakEnd(){clearInterval(M.tk);recStop(function(){M.si++;if(M.si<M.sp.length)spTask();else M.spDone();});}
 function recStart(){M.chunks=[];try{M.rec=new MediaRecorder(M.stream);M.rec.ondataavailable=function(e){if(e.data.size)M.chunks.push(e.data);};M.rec.start();}catch(e){M.rec=null;}}
-function recStop(cb){var T=M.sp[M.si];if(M.rec&&M.rec.state==='recording'){M.rec.onstop=function(){var b=new Blob(M.chunks,{type:M.rec.mimeType||'audio/webm'});M.recs.push([T.q,URL.createObjectURL(b)]);cb();};M.rec.stop();}else{M.recs.push([T.q,null]);cb();}}
+function recStop(cb){var T=M.sp[M.si];if(M.rec&&M.rec.state==='recording'){M.rec.onstop=function(){var b=new Blob(M.chunks,{type:M.rec.mimeType||'audio/webm'});M.recs.push([T.q,URL.createObjectURL(b),b]);cb();};M.rec.stop();}else{M.recs.push([T.q,null]);cb();}}
 /* 오픽: 5초 안에 다시 듣기 1회 → 최대 2분 */
 function opicWait(){var n=5,T=M.sp[M.si];M.replayed=M.replayed||{};$('sst').textContent='다시 듣기 가능';$('snum').textContent=n;
  $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>'+(M.replayed[M.si]?'':'<button class="btn b3" onclick="opicReplay()">🔁 한 번 더 듣기</button>')+'<button class="btn b1" onclick="opicGo()">바로 답하기 →</button>';
@@ -472,7 +505,7 @@ function opicReplay(){clearInterval(M.tk);M.replayed[M.si]=1;var au=$('au');$('s
 function opicGo(){clearInterval(M.tk);speak(120);}
 function rateBox(label,opts){return '<div class="tch"><h3>선생님 판정 — 녹음을 듣고 누르세요</h3><div class="recs">'+M.recs.map(function(r,i){return '<button onclick="playRec('+i+')"><span>▶ '+r[0]+'</span><span style="color:var(--sub);font-size:16px">'+(r[1]?'듣기':'녹음 없음')+'</span></button>';}).join('')+'</div><div class="rate">'+opts.map(function(o){return '<button onclick="rateSel(this,\''+o+'\')">'+o+'</button>';}).join('')+'</div></div>';}
 function playRec(i){var r=M.recs[i];if(!r[1])return;var au=$('au');au.onended=null;au.src=r[1];au.play();}
-function rateSel(b,v){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');logRate(v);}
+function rateSel(b,v){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');logRate(v);api({act:'patch',id:M.logT,f:{tr:v}});}
 
 /* ============ 토스 ============ */
 function startTos(){M={};$('isub').textContent='토스 레벨테스트';
@@ -482,7 +515,7 @@ function startTos(){M={};$('isub').textContent='토스 레벨테스트';
   $('ibtn').textContent='2부 시작 →';$('ibtn').onclick=function(){spRun(TOS_SP,'토스 레벨테스트 · 2부 말하기','tos',tosDone);};show('sI');});};show('sI');}
 function tosDone(){var r=M.r1,b=band(r.s),L=TOSLV[b];
  result({title:'토스 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:'1부 '+r.s+'점',lv:L.lv+' · 목표 '+L.goal,parts:[['쉬운 문제',r.p.A+'/4'],['조금 어려운',r.p.B+'/4'],['어려운 문제',r.p.C+'/4']],
-  rows:[['1부','문장 감각 '+r.s+'점 (자동)'],['2부','말하기 6문항 — 선생님이 듣고 판정'],['수업',L.how]],cls:L.cls,tch:rateBox('토스',['Lv.4','Lv.5','Lv.6','Lv.7','Lv.8'])});}
+  rows:[['1부','문장 감각 '+r.s+'점 (자동)'],['2부','말하기 6문항 — AI 참고 채점 + 선생님 최종 판정'],['수업',L.how]],cls:L.cls,ai:'tos',tch:rateBox('토스',['Lv.4','Lv.5','Lv.6','Lv.7','Lv.8'])});}
 
 /* ============ 오픽 ============ */
 function startOpic(){M={};$('sab').innerHTML=SA.map(function(t,i){return '<button onclick="saSel('+i+')"><b>'+(i+1)+'</b><span>'+t+'</span></button>';}).join('');$('sanx').disabled=true;show('sA');}
@@ -492,6 +525,6 @@ function opicTap(){quiz('오픽 레벨테스트 · 문장','가장 자연스러�
  $('ibtn').textContent='말하기 시작 →';$('ibtn').onclick=function(){spRun(OPIC_SP,'오픽 레벨테스트 · 말하기','opic',opicDone);};show('sI');});}
 function opicDone(){var r=M.r1,b=band(r.s);if(M.sa!==undefined){if(M.sa<=1&&b>0)b--;}var L=OPICLV[b];
  result({title:'오픽 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:'문장 '+r.s+'점 · 자기평가 '+(M.sa+1),lv:L.lv+' · 목표 '+L.goal,parts:[['자기평가',(M.sa+1)+'단계'],['문장 12문항',r.s+'점'],['말하기','4문항']],
-  rows:[['자기평가',(M.sa+1)+'단계 — '+SA[M.sa||0]],['수업',L.how]],cls:L.cls,tch:rateBox('오픽',['NH','IL','IM1','IM2','IM3','IH','AL'])});}
+  rows:[['자기평가',(M.sa+1)+'단계 — '+SA[M.sa||0]],['수업',L.how]],cls:L.cls,ai:'opic',tch:rateBox('오픽',['NH','IL','IM1','IM2','IM3','IH','AL'])});}
 </script>
 </body></html>
