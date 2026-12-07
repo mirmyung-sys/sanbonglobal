@@ -8923,6 +8923,11 @@ function rvSvPick(k,v,el){window._rvSv=window._rvSv||{};window._rvSv[k]=v;[].for
 function rvChips(){var A=rvAll().filter(function(r){return !r.mine;}).concat(rvLinesAll()),cnt={'전체':A.length};A.forEach(function(r){cnt[r.c]=(cnt[r.c]||0)+1;});
  return ['전체'].concat(RV_CATS).filter(function(k){return k==='전체'||cnt[k];}).map(function(k){return '<span role="button" tabindex="0" class="'+(k===_RVS.f?'on':'')+'" onclick="rvSetF(\''+k+'\')">'+k+' <b>'+(cnt[k]||0)+'</b></span>';}).join('');}
 function rvStarStr(s){return '<span class="rc-st">'+new Array(s+1).join('★')+'<i>'+new Array(6-s).join('★')+'</i></span>';}
+/* 2026-12-07 대표님 「홈페이지 후기에 우리가 댓글 달 수 있게」 — 학원 답글. 원본 = 드라이브 「SGA_수강후기_학원답글」 시트 → reviews_reply.json(마홈이 반영). 후기번호 = 제목+본문 앞 40자 해시. 주소 끝에 ?rvadmin 붙이면 후기마다 번호가 보임 */
+var RV_RP=null,RV_ADM=/[?&#]rvadmin/.test(location.href);
+function rvKey(r){var s=String(r.ti||'')+'|'+String(r.p||'').slice(0,40),h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36);}
+function rvRpLoad(cb){if(RV_RP){cb&&cb();return;}RV_RP={};fetch('reviews_reply.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){RV_RP=j||{};cb&&cb();}).catch(function(){cb&&cb();});}
+function rvRpHtml(r){var k=rvKey(r),x=RV_RP&&RV_RP[k];var h='';if(x&&x.a)h+='<div class="rc-rp"><div class="rc-rph"><img src="img/sga_logo.png" alt=""><b>산본글로벌어학원</b><em>학원 답글</em>'+(x.d?'<span>'+_rvEsc(x.d)+'</span>':'')+'</div><p>'+_rvEsc(x.a).replace(/\n+/g,'<br>')+'</p></div>';if(RV_ADM)h+='<div class="rc-key">후기번호 <b>'+k+'</b> <button type="button" onclick="event.stopPropagation();try{navigator.clipboard.writeText(\''+k+'\');sgToast(\'후기번호 복사됨\');}catch(e){}">복사</button></div>';return h;}
 function rvCard(r,i){
  var _e=r.mine||r.live||r.o,p=_e?_rvEsc(r.p).replace(/\n+/g,'<br>'):r.p, ti=_e?_rvEsc(r.ti):r.ti, b=_e?_rvEsc(r.b):r.b, m=_e?_rvEsc(r.m||''):r.m;
  var im=r.ph?'<img class="rc-ph" src="'+_rvEsc(r.ph)+'" alt="수강생 사진" loading="lazy">':(r.img?'<img class="rc-th" src="'+r.img+'" alt="" loading="lazy">':'');
@@ -8930,10 +8935,10 @@ function rvCard(r,i){
  return '<article class="rc'+(r.mine?' rv-mine':'')+'" id="rc'+i+'"><div class="rc-hd"><span class="rc-c">'+r.c+'</span>'+(r.best?'<span class="rc-best">BEST</span>':'')+(r.mine?'<span class="rc-pend">내 후기</span>':'')+(r.s?rvStarStr(r.s):'')+'</div>'
   +'<div class="rc-bd'+(r.img&&!r.ph?' th':'')+'">'+(r.img&&!r.ph?im:'')+'<div class="rc-tx"><h4>'+ti+'</h4><div class="rc-who">'+b+'</div></div></div>'
   +(r.ph?im:'')+'<p class="rc-p'+(long?' cl':'')+'">'+p+'</p>'+(long?'<button type="button" class="rc-more" onclick="rvMore(this)">더보기 ▾</button>':'')
-  +'<div class="rc-ft">'+m+(r.d?' · '+_rvEsc(r.d):'')+(r.ev?' · <span class="rvw-evl">후기 이벤트 참여</span>':'')+'</div></article>';}
+  +'<div class="rc-ft">'+m+(r.d?' · '+_rvEsc(r.d):'')+(r.ev?' · <span class="rvw-evl">후기 이벤트 참여</span>':'')+'</div>'+rvRpHtml(r)+'</article>';}
 function rvMore(b){var p=b.previousElementSibling;var o=p.classList.toggle('cl');b.textContent=o?'더보기 ▾':'접기 ▴';}
 function rvRender(){
- var S=document.getElementById('rvSum');if(!S)return;S.innerHTML=rvSumHtml();
+ var S=document.getElementById('rvSum');if(!S)return;if(!RV_RP){rvRpLoad(rvRender);}S.innerHTML=rvSumHtml();
  document.getElementById('rvFilt').innerHTML=rvChips();try{var _fo=document.querySelector('#rvFilt .on'),_fb=document.getElementById('rvFilt');if(_fo)_fb.scrollLeft=Math.max(0,_fo.offsetLeft-_fb.offsetLeft-16);}catch(e){}
  var f=_RVS.f,tf=_RVS.t,A=rvAll().filter(function(r){return (f==='전체'||r.c===f)&&(!tf||r.t===tf);});
  if(_RVS.sort==='old')A=A.slice().reverse();
@@ -8958,13 +8963,13 @@ var _HV={f:'전체'};
 function hvLoad(){if(!document.getElementById('hvList'))return;_RVS.mine=rvMine();var n=0,done=function(){if(++n>=2)hvRender();};
  if(_RVS.old)done();else fetch('reviews_old.json?v=1205j').then(function(r){return r.json();}).then(function(j){_RVS.old=j||[];done();}).catch(done);
  fetch(SGA_PAY_SERVER+'?action=reviews',{credentials:'omit'}).then(function(r){return r.json();}).then(function(j){_RVS.live=(j&&j.list)||[];done();}).catch(done);}
-function hvRender(){var L=document.getElementById('hvList');if(!L)return;var A=rvAll().filter(function(r){return !r.mine;}),cnt={'전체':A.length};
+function hvRender(){var L=document.getElementById('hvList');if(!L)return;if(!RV_RP){rvRpLoad(hvRender);}var A=rvAll().filter(function(r){return !r.mine;}),cnt={'전체':A.length};
  A.forEach(function(r){cnt[r.c]=(cnt[r.c]||0)+1;});
  var NV=RV_NAVER.v+RV_NAVER.b;document.getElementById('hvTit').innerHTML='수강생이 직접 남긴 후기 <b>'+(A.length+NV)+'</b>개';document.getElementById('hvSub').innerHTML=NV?'홈페이지 후기 '+A.length+' · 네이버 리뷰 '+NV:'2019년부터 쌓인 실제 수강생 후기입니다';var _nv=document.getElementById('hvNv');if(_nv)_nv.innerHTML=rvNvHtml();
  document.getElementById('hvAll').innerHTML='전체 후기 <b>'+(_HV.f==='전체'?A.length:(cnt[_HV.f]||0))+'</b>개 보기 ›';
  document.getElementById('hvChips').innerHTML=['전체'].concat(RV_CATS.filter(function(k){return cnt[k];})).map(function(k){return '<button type="button" class="'+(k===_HV.f?'on':'')+'" onclick="_HV.f=\''+k+'\';hvRender()">'+k+' <small>'+cnt[k]+'</small></button>';}).join('');try{var _o=document.querySelector('#hvChips .on'),_b=document.getElementById('hvChips');if(_o)_b.scrollLeft=Math.max(0,_o.offsetLeft-_b.offsetLeft-16);}catch(e){}
  var B=A.filter(function(r){return _HV.f==='전체'||r.c===_HV.f;}),pick=B.filter(function(r){return r.best;}).concat(B.filter(function(r){return !r.best;})).slice(0,3);
- L.innerHTML=pick.map(function(r){return '<article class="rc hv-c" onclick="hvGo()"><div class="rc-hd"><span class="rc-c">'+r.c+'</span>'+(r.best?'<span class="rc-best">BEST</span>':'')+(r.s?rvStarStr(r.s):'')+'</div><h4>'+_rvEsc(r.ti)+'</h4><p class="rc-p cl">'+_rvEsc(String(r.p||'').replace(/\s+/g,' '))+'</p><div class="rc-ft">'+_rvEsc(r.m||'산본 수강생')+(r.d?' · '+_rvEsc(r.d):'')+(r.t?' · '+_rvEsc(r.t)+' 선생님':'')+'</div></article>';}).join('')||'<p class="hv-ld">이 과정 후기는 아직 없어요</p>';}
+ L.innerHTML=pick.map(function(r){return '<article class="rc hv-c" onclick="hvGo()"><div class="rc-hd"><span class="rc-c">'+r.c+'</span>'+(r.best?'<span class="rc-best">BEST</span>':'')+(r.s?rvStarStr(r.s):'')+'</div><h4>'+_rvEsc(r.ti)+(RV_RP&&RV_RP[rvKey(r)]&&RV_RP[rvKey(r)].a?' <span class="rc-rpb">💬 학원 답글</span>':'')+'</h4><p class="rc-p cl">'+_rvEsc(String(r.p||'').replace(/\s+/g,' '))+'</p><div class="rc-ft">'+_rvEsc(r.m||'산본 수강생')+(r.d?' · '+_rvEsc(r.d):'')+(r.t?' · '+_rvEsc(r.t)+' 선생님':'')+'</div></article>';}).join('')||'<p class="hv-ld">이 과정 후기는 아직 없어요</p>';}
 function hvGo(){_RVS.f=_HV.f;_RVS.n=6;openPage('수강후기');}
 (function(){var go=function(){setTimeout(hvLoad,400);};if(document.readyState==='complete')go();else window.addEventListener('load',go);})();
 function rvGoPh(t){_RVS.f='전체';_RVS.sort='photo';_RVS.n=99;rvRender();var a=document.querySelectorAll('#rvList .rc h4');for(var i=0;i<a.length;i++)if(a[i].textContent.replace(/[\'"\\<>]/g,'')===t){var c=a[i].closest('.rc');c.classList.add('hl');try{c.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}setTimeout(function(){c.classList.remove('hl');},1600);break;}}
@@ -23343,6 +23348,7 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
 .rc-p.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rc-more{border:0;background:none;color:#0F7B6C;font-weight:900;font-size:13.5px;padding:6px 0 0;cursor:pointer}
 .rc-ft{font-size:12.5px;color:#9a8878;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px dashed #EFE6D6}
+.rc-rp{margin-top:10px;background:#EEF7F4;border-radius:12px;padding:10px 12px;border-left:4px solid #0f8a7d}.rc-rph{display:flex;align-items:center;gap:6px;font-size:12.5px;color:#0f6b62;flex-wrap:wrap}.rc-rph img{width:20px;height:20px;border-radius:50%}.rc-rph em{font-style:normal;background:#0f8a7d;color:#fff;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}.rc-rph span{margin-left:auto;color:#8a9a95;font-size:11.5px}.rc-rp p{margin:6px 0 0;font-size:14px;line-height:1.6;color:#2b3a37}.rc-rpb{display:inline-block;font-size:11px;font-weight:800;color:#0f6b62;background:#EEF7F4;border-radius:999px;padding:1px 7px;vertical-align:middle}.rc-key{margin-top:8px;font-size:12px;color:#6a5a40;background:#FFF6DA;border-radius:8px;padding:5px 8px}.rc-key button{margin-left:6px;font-size:11px;padding:1px 8px;border-radius:6px;border:1px solid #d9c38a;background:#fff;cursor:pointer}
 .rv-moreall{display:block;width:100%;border:1.5px solid #0F7B6C;background:#fff;color:#0F7B6C;font-weight:900;font-size:15px;border-radius:12px;padding:13px;cursor:pointer;margin-top:2px}
 .rv-moreall b{font-weight:800;color:#C81F2B;margin-left:4px}
 .rv-lns{display:grid;gap:8px;margin-bottom:10px}
