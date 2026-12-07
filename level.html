@@ -12,7 +12,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 .scr{display:none;min-height:100vh;padding:26px 40px 150px}
 .scr.on{display:block}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.top img{height:42px}
+.top img{height:42px}.top .brand{display:flex;align-items:center;gap:10px;flex:none}.top .brand b{font-size:22px;font-weight:800;color:#0F6E5E;letter-spacing:-0.5px;white-space:nowrap}
 .top .tt{font-size:20px;font-weight:800;color:var(--tl2);text-align:right}
 .hero{background:linear-gradient(135deg,#0F7A6E 0%,#2E8C6A 55%,#C9A24A 100%);border-radius:30px;padding:38px 44px;color:#fff;margin-bottom:24px}
 .hero h1{font-size:44px;font-weight:900;letter-spacing:-1px;line-height:1.25}
@@ -132,7 +132,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 시작 -->
 <section class="scr on" id="s0">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">산본글로벌어학원 · 태블릿 레벨테스트</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">태블릿 레벨테스트</div></div>
  <div class="hero"><h1>종이 대신 <em>태블릿으로</em>, 바로 결과까지</h1>
   <p>보고 싶은 시험을 고르세요. 답은 손가락으로 누르면 됩니다.<br>모르는 문제는 찍지 말고 「모르겠어요」를 눌러 주세요.</p></div>
  <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요" maxlength="12"></div>
@@ -154,7 +154,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 객관식 공통 (회화·토스·오픽 1부·토익 RC 제외) -->
 <section class="scr" id="sQ">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="qsub"></div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="qsub"></div></div>
  <div class="meta"><span id="qno"></span><span class="pt" id="qpt"></span></div>
  <div class="bar"><i id="qbar"></i></div>
  <div class="qbox"><div class="qtag" id="qtag"></div><div class="qt" id="qt"></div></div>
@@ -164,14 +164,14 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 안내 화면 -->
 <section class="scr" id="sI">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="isub"></div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="isub"></div></div>
  <div class="intro" id="itx"></div>
  <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="ibtn">시작 →</button></div>
 </section>
 
 <!-- 토익 LC -->
 <section class="scr" id="sL">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">토익 레벨테스트 · LISTENING</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">토익 레벨테스트 · LISTENING</div></div>
  <div class="meta"><span class="pt pL" id="lpart">Part 1</span><span class="wave" id="lwave"><i></i>듣는 중 — 한 번만 나옵니다</span></div>
  <div class="bar"><i id="lbar"></i></div>
  <div id="lbody"></div>
@@ -180,7 +180,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 토익 RC -->
 <section class="scr" id="sR">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">토익 레벨테스트 · READING</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">토익 레벨테스트 · READING</div></div>
  <div class="meta"><span class="pt pB" id="rpart">Part 5</span><span class="tmr" id="rtm">12:00</span><span>남은 시간 안에 자유롭게 넘나들며 푸세요</span></div>
  <div class="omr" id="omr"></div>
  <div id="rbody"></div>
@@ -189,7 +189,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 말하기 -->
 <section class="scr" id="sS">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="ssub"></div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="ssub"></div></div>
  <div class="meta"><span class="pt pC" id="sq">Question 1</span><span id="sinfo"></span></div>
  <div class="bar"><i id="sbar"></i></div>
  <div class="spk"><div id="sleft"></div><div class="ring"><div class="st" id="sst">준비</div><div class="num" id="snum">45</div><div id="srd"></div></div></div>
@@ -198,7 +198,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 오픽 자기평가 -->
 <section class="scr" id="sA">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">오픽 레벨테스트 · 자기평가</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">오픽 레벨테스트 · 자기평가</div></div>
  <div class="qbox" style="margin-top:0"><div class="qtag">실제 오픽 시작 전에도 고르는 단계입니다</div><div class="qt" style="font-size:28px">지금 내 영어 말하기에 가장 가까운 것을 고르세요</div></div>
  <div class="sa" id="sab"></div>
  <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="sanx" disabled onclick="opicTap()">다음 →</button></div>
@@ -206,7 +206,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 결과 -->
 <section class="scr" id="sZ">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt" id="zsub">결과</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="zsub">결과</div></div>
  <div class="res">
   <div class="card">
    <div style="font-size:21px;font-weight:800;color:var(--sub)" id="zname"></div>
@@ -227,13 +227,13 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 </section>
 
 <section class="scr" id="sV">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">문제 다시 보기 (선생님과 함께)</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">문제 다시 보기 (선생님과 함께)</div></div>
  <div id="rv"></div>
  <div class="dock"><button class="btn b1" onclick="show('sZ')">결과로 돌아가기</button></div>
 </section>
 
 <section class="scr" id="sG">
- <div class="top"><img src="img/sga_logo.png" alt="SGA"><div class="tt">이 태블릿에서 본 레벨테스트</div></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">이 태블릿에서 본 레벨테스트</div></div>
  <table class="log"><thead><tr><th>날짜·시간</th><th>이름</th><th>시험</th><th>점수</th><th>판정</th><th>선생님 판정</th></tr></thead><tbody id="lg"></tbody></table>
  <div class="dock"><button class="btn b1" onclick="home()">처음으로</button></div>
 </section>
