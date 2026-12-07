@@ -425,6 +425,7 @@ function aiBox(h){var e=$('zai');if(!e){e=document.createElement('div');e.id='za
    토스는 2022년 6월부터 오픽과 같은 ACTFL 등급(NL~AH)과 0~200점 */
 var AI_OPIC=[[0.6,'NL'],[1.1,'NM'],[1.6,'NH'],[2.1,'IL'],[2.5,'IM1'],[2.9,'IM2'],[3.3,'IM3'],[3.8,'IH'],[99,'AL']];
 var AI_TOS=[[0.5,'NL',20],[1.0,'NM',50],[1.5,'NH',70],[2.0,'IL',90],[2.4,'IM1',110],[2.8,'IM2',120],[3.2,'IM3',130],[3.45,'IH',140],[3.7,'IH',150],[3.95,'AL',160],[4.2,'AL',170],[4.45,'AM',180],[4.7,'AM',190],[99,'AH',200]];
+var AI_CAL=' [Rater calibration: score like a strict certified ETS/ACTFL rater. Full marks ONLY for near-native, error-free, well-developed answers with rich vocabulary and natural intonation. Simple correct sentences with basic vocabulary = middle score. Typical Korean learner answers are not full marks.]';
 var AI_ORD=['NL','NM','NH','IL','IM1','IM2','IM3','IH','AL','AM','AH'];
 function wcount(t){t=String(t||'').replace(/\[inaudible\]/g,'').trim();return t?t.split(/\s+/).length:0;}
 function med(a){a=a.slice().sort(function(x,y){return x-y;});var n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):0;}
@@ -445,7 +446,7 @@ function aiGrade(test){if(!LT_API||!M.recs||!M.recs.some(function(r){return r[2]
  var id=M.logT,sp=M.sp.slice(),recs=M.recs.slice(),items=[],done=0;
  aiBox('<h3>🤖 AI 말하기 채점 중… <span style="color:var(--sub);font-size:17px;font-weight:700">약 30초~1분</span></h3><div id="zaip" style="font-size:18px;color:var(--sub)">녹음 듣는 중 0 / '+recs.length+'</div>');
  var chain=Promise.resolve();
- recs.forEach(function(r,i){chain=chain.then(function(){var T=sp[i]||{},it={q:r[0],task:taskOf(T),sec:T.sp||120,transcript:'',delivery:''};items.push(it);
+ recs.forEach(function(r,i){chain=chain.then(function(){var T=sp[i]||{},it={q:r[0],task:taskOf(T)+AI_CAL,sec:T.sp||120,transcript:'',delivery:''};items.push(it);
   if(!r[2])return;return toWav(r[2]).then(function(a){return api({act:'hear',audio:a,mime:'audio/wav',task:it.task});}).then(function(h){if(h&&h.ok){it.transcript=h.transcript;it.delivery=h.delivery;}}).catch(function(){})
   .then(function(){done++;var p=$('zaip');if(p&&M.logT===id)p.textContent='녹음 듣는 중 '+done+' / '+recs.length;});});});
  chain.then(function(){var p=$('zaip');if(p&&M.logT===id)p.textContent='채점 중…';
