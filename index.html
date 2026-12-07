@@ -16325,7 +16325,8 @@ function mapPage(){return _pgHero('img/hall_01.jpg?v=1012','LOCATION · 오시�
   +'</ul>')
  +SEC('차로 오실 때',''
   +CT(['구분','안내'],[['주차','데스크에서 상담']]))
- +'<div class="pgnote">📍 길 안내 031-466-6969</div>'
+ +'<div class="rtmapbtns" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px"><a href="https://map.naver.com/p/search/%EC%82%B0%EB%B3%B8%EA%B8%80%EB%A1%9C%EB%B2%8C%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener" style="flex:1;min-width:150px;text-align:center;padding:14px 10px;border-radius:12px;background:#03C75A;color:#fff;font-weight:800;text-decoration:none">네이버지도로 길찾기</a><a href="https://map.kakao.com/link/search/%EC%82%B0%EB%B3%B8%EA%B8%80%EB%A1%9C%EB%B2%8C%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener" style="flex:1;min-width:150px;text-align:center;padding:14px 10px;border-radius:12px;background:#FEE500;color:#3A1D1D;font-weight:800;text-decoration:none">카카오맵으로 길찾기</a></div>'
++'<div class="pgnote">📍 길 안내 031-466-6969</div>'
  +'<div class="one-cta" style="cursor:pointer" onclick="openPage(\'갤러리\')">학원 내부 사진 보기 ›</div>'
  +SGCTA('오시기 전에 미리 반을 정해두시면 상담이 훨씬 빨라집니다.');}
 
@@ -24948,5 +24949,7 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
 #wsTop>div:first-child{font-size:12px!important;margin-bottom:5px!important;line-height:1.2!important}
 #wsTop>div:last-child{gap:4px!important}
 #wsTop .wsTab{padding:6px 2px!important;font-size:13.5px!important;border-radius:9px!important;border-width:1.5px!important;line-height:1.2!important}
-</style></body>
+</style><script>/* 2026-12-07 대표님 「해 바로」 — 상담 문자용 바로가기: sanbonglobal.com/?go=map 이면 오시는 길 페이지가 바로 열림 */
+(function(){try{var g=new URLSearchParams(location.search).get('go');if(!g)return;var M={map:'오시는길'};var p=M[g]||decodeURIComponent(g);var n=0,t=setInterval(function(){n++;if(typeof openPage==='function'&&typeof PAGES!=='undefined'){clearInterval(t);try{openPage(p);}catch(e){}}else if(n>40)clearInterval(t);},150);}catch(e){}})();</script>
+</body>
 </html>
