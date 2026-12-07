@@ -9,7 +9,7 @@
 html,body{min-height:100%}
 body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--cr);color:var(--ink);word-break:keep-all;-webkit-user-select:none;user-select:none;overflow-x:hidden}
 .nw{white-space:nowrap}
-.scr{display:none;min-height:100vh;padding:26px 40px 150px}
+.scr{display:none;min-height:100vh;padding:26px 96px 150px 40px}
 .scr.on{display:block}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
 .top img{height:42px}.top .brand{display:flex;align-items:center;gap:10px;flex:none}.top .brand b{font-size:22px;font-weight:800;color:#0F6E5E;letter-spacing:-0.5px;white-space:nowrap}
@@ -45,6 +45,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 .qbox{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:26px 30px;margin:14px 0 18px}
 .qtag{font-size:18px;font-weight:800;color:var(--tl);margin-bottom:8px}
 .qt{font-size:32px;font-weight:800;line-height:1.5}
+.lsn{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:24px;color:var(--sub)}.lsn .lsi{font-size:44px}.lsn .btn{font-size:20px;padding:12px 22px;min-height:0}
 .qt u{text-decoration:none;display:inline-block;min-width:110px;border-bottom:4px solid var(--gd);margin:0 4px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .op{background:#fff;border:3px solid var(--ln);border-radius:20px;padding:18px 22px;font-size:25px;font-weight:700;text-align:left;display:flex;align-items:center;gap:14px;cursor:pointer;font-family:inherit;color:var(--ink);line-height:1.35;min-height:88px}
@@ -125,7 +126,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 .intro{background:#fff;border:2px solid var(--ln);border-radius:26px;padding:28px 32px;font-size:22px;line-height:1.7}
 .intro b{color:var(--tl2)}
 @media (max-width:760px){
- .scr{padding:20px 18px 130px}.subj,.opts,.res,.lcw,.rcw,.spk,.p34 .oo{grid-template-columns:1fr}
+ .scr{padding:20px 74px 130px 18px}.subj,.opts,.res,.lcw,.rcw,.spk,.p34 .oo{grid-template-columns:1fr}
  .hero h1{font-size:34px}.qt{font-size:26px}.op{font-size:22px;min-height:76px}.dock{padding:12px 18px 18px}.b1,.bR{min-width:0;flex:1}
 }
 </style></head><body>
@@ -136,7 +137,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="hero"><h1>종이 대신 <em>태블릿으로</em>, 바로 결과까지</h1>
   <p>보고 싶은 시험을 고르세요. 답은 손가락으로 누르면 됩니다.<br>모르는 문제는 찍지 말고 「모르겠어요」를 눌러 주세요.</p></div>
  <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요" maxlength="12"></div>
- <div class="grp">회화 레벨테스트 <span>12문항 · 10분</span></div>
+ <div class="grp">회화 레벨테스트 <span>문장 12 + 🎧 듣기 6 · 약 8분</span></div>
  <div class="subj">
   <button class="sc" onclick="startConv('en')"><div class="ph"><span class="fl">🇺🇸</span></div><b>영어회화</b><small>입문 · 중급 · 고급 판정</small><div class="go">시작 →</div></button>
   <button class="sc" onclick="startConv('jp')"><div class="ph"><span class="fl">🇯🇵</span></div><b>일본어회화</b><small>입문 · 중급 · 고급 판정</small><div class="go">시작 →</div></button>
@@ -222,7 +223,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
    <div class="hand">태블릿을 상담 선생님께 건네주세요 🙌</div>
   </div>
  </div>
- <div class="foot">말하기 등급은 AI가 녹음을 끝까지 받아쓰고 3번 채점한 가운데 값으로 정한 근사치입니다. · 031-466-6969</div>
+ <div class="foot" id="zfoot">말하기 등급은 AI가 녹음을 끝까지 받아쓰고 3번 채점한 가운데 값으로 정한 근사치입니다. · 031-466-6969</div>
  <div class="dock"><button class="btn b2" onclick="review()">틀린 문제 보기</button><button class="btn b1" onclick="home()">처음으로</button></div>
 </section>
 
@@ -301,6 +302,34 @@ cn:{name:'중국어회화',tag:'알맞은 답을 고르세요',q:[
 ['C','他把钥匙 ____ 在家里了。',['看','走','忘','说'],2],
 ['C','「马马虎虎」的意思是 ____',['很快','很生气','非常好','还可以，一般'],3]]}
 };
+var CONV_L={ /* 듣기 6문항: [구분, 들려줄 말, 보기, 정답, 언어] */
+en:[
+['A',"Where are you from?",["I'm fine, thanks.","I'm from Korea.","At seven o'clock.","Yes, I am."],1,'en-US'],
+['A',"What time is it now?",["It's Tuesday.","For two hours.","It's three thirty.","It's my watch."],2,'en-US'],
+['B',"How long have you been learning English?",["About two years.","Next month.","It's very long.","By bus."],0,'en-US'],
+['B',"Do you want to grab lunch together?",["I grabbed it yesterday.","No, it's not lunch.","Yes, together is a good name.","Sure. What do you feel like eating?"],3,'en-US'],
+['C',"I can't believe how expensive everything has gotten lately.",["Yes, I believe you got it.","Tell me about it. My grocery bill has almost doubled.","It's not expensive, I can't.","Lately I will buy it."],1,'en-US'],
+['C',"Would you mind if I moved our meeting to Thursday?",["Yes, I'd love to mind.","The meeting was on Thursday.","Not at all. Thursday works for me.","I don't move meetings."],2,'en-US']],
+jp:[
+['A',"お名前は 何ですか。",["キムです。","二十歳です。","韓国です。","元気です。"],0,'ja-JP'],
+['A',"今日は 何曜日ですか。",["三時です。","五日です。","晴れです。","金曜日です。"],3,'ja-JP'],
+['B',"日本語を 勉強して どのくらいですか。",["来週からです。","一年ぐらいです。","本で 勉強します。","とても 長いです。"],1,'ja-JP'],
+['B',"週末、一緒に 映画を 見に 行きませんか。",["映画が 見ました。","はい、行きませんでした。","いいですね。何時に しましょうか。","週末は 映画です。"],2,'ja-JP'],
+['C',"すみません、この席、空いていますか。",["ええ、どうぞ。","いいえ、空きました。","席は すみません。","はい、座りません。"],0,'ja-JP'],
+['C',"明日の 会議の 資料を 準備して おいて いただけますか。",["資料は いただきました。","会議が 準備です。","かしこまりました。午前中に 用意して おきます。","いいえ、おいて おきます。"],2,'ja-JP']],
+cn:[
+['A',"你叫什么名字？",["我二十岁。","我叫金民。","我是韩国人。","我很好。"],1,'zh-CN'],
+['A',"你今天几点下班？",["星期六。","在公司。","六点。","坐地铁。"],2,'zh-CN'],
+['B',"你学汉语学了多长时间了？",["一年多了。","明年学。","在学校学。","汉语很难吗？"],0,'zh-CN'],
+['B',"周末我们一起去吃火锅，怎么样？",["火锅吃了吗？","不是周末。","我们怎么样？","好啊，几点见？"],3,'zh-CN'],
+['C',"不好意思，我能借用一下你的充电器吗？",["充电器不好意思。","当然可以，你拿去用吧。","我借了你。","可以不用。"],1,'zh-CN'],
+['C',"这个项目能不能推迟到下个月再交？",["项目下个月交了。","能推迟不推迟。","恐怕不行，客户要求这周必须完成。","我推迟你。"],2,'zh-CN']]};
+/* 듣기 음성: 기기 내장 음성(무료). 문항마다 자동 1번 + 다시 듣기 1번 */
+function sayIt(q){try{var u=new SpeechSynthesisUtterance(q[1]);u.lang=q[4];u.rate=q[4]==='en-US'?0.92:0.85;u.volume=Math.min(1,(typeof VOL!=='undefined'?VOL.v:1));
+ var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-').toLowerCase().indexOf(q[4].toLowerCase().slice(0,2))===0;});
+ var pick=vs.filter(function(v){return v.lang.replace('_','-')===q[4];})[0]||vs[0];if(pick)u.voice=pick;
+ speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
+function lsnAgain(){if(M.rep[M.qi])return;M.rep[M.qi]=1;sayIt(M.qs[M.qi]);qDraw(true);}
 var CONVLV={ /* 판정표(18번 서류) 그대로 */
 en:[['입문','기초 · STEP BASIC','인사·숫자·기초 문장부터 한국인 강사와 시작'],['중급','STEP 1 ~ STEP 2','일상 대화를 길게 이어 말하기'],['고급','STEP 3 ~ STEP 4','원어민 수업 · 토론 · 비즈니스 표현']],
 jp:[['입문','입문 (다이스키 1) · 초급 (다이스키 2)','히라가나부터 · 인사와 기본 문형'],['중급','초중급 (다이스키 3) · 중급 (아리가또 B)','경험·이유·부탁 표현으로 대화 넓히기'],['고급','원어민 2단계 · 원어민 프리토킹 중고급','존경어·겸양어 · 자유 대화']],
@@ -389,13 +418,14 @@ function show(id){document.querySelectorAll('.scr').forEach(function(e){e.classL
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function nm(){return ($('nm').value||'').trim();}
 function home(){stopAll();$('nm').value='';show('s0');}
-function stopAll(){try{$('au').pause();}catch(e){}clearInterval(M.tk);clearInterval(M.rt);if(M.rec&&M.rec.state==='recording'){try{M.rec.stop();}catch(e){}}}
+function stopAll(){try{$('au').pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}clearInterval(M.tk);clearInterval(M.rt);if(M.rec&&M.rec.state==='recording'){try{M.rec.stop();}catch(e){}}}
 var PTN={A:['pA','쉬운 문제 · 1점'],B:['pB','조금 어려운 문제 · 2점'],C:['pC','어려운 문제 · 3점']};
 
 /* ---- 객관식 엔진 (회화·토스 1부·오픽 1부) ---- */
-function quiz(title,tag,qs,after){M.qt=title;M.tag=tag;M.qs=qs;M.qa=new Array(qs.length).fill(null);M.qi=0;M.after=after;$('qsub').textContent=title;show('sQ');qDraw();}
-function qDraw(){var q=M.qs[M.qi],P=PTN[q[0]];$('qno').textContent=(M.qi+1)+' / '+M.qs.length;$('qpt').className='pt '+P[0];$('qpt').textContent=P[1];
- $('qbar').style.width=(M.qi/M.qs.length*100)+'%';$('qtag').textContent=M.tag;$('qt').innerHTML=esc(q[1]).replace('____','<u>&nbsp;</u>');
+function quiz(title,tag,qs,after){M.rep={};M.said=-1;M.qt=title;M.tag=tag;M.qs=qs;M.qa=new Array(qs.length).fill(null);M.qi=0;M.after=after;$('qsub').textContent=title;show('sQ');qDraw();}
+function qDraw(keep){var q=M.qs[M.qi],P=PTN[q[0]];$('qno').textContent=(M.qi+1)+' / '+M.qs.length;$('qpt').className='pt '+P[0];$('qpt').textContent=P[1];
+ $('qbar').style.width=(M.qi/M.qs.length*100)+'%';if(q[4]){M.rep=M.rep||{};$('qtag').textContent='🎧 듣기 — 잘 듣고 알맞은 대답을 고르세요';$('qt').innerHTML='<div class="lsn"><span class="lsi">🔊</span><span>음성을 듣고 대답을 고르세요</span>'+(M.rep[M.qi]?'':'<button class="btn b3" onclick="lsnAgain()">🔁 한 번 더 듣기</button>')+'</div>';if(!keep&&M.said!==M.qi){M.said=M.qi;setTimeout(function(){sayIt(q);},350);}}
+ else{$('qtag').textContent=M.tag;$('qt').innerHTML=esc(q[1]).replace('____','<u>&nbsp;</u>');}
  $('opts').innerHTML=q[2].map(function(o,i){return '<button class="op'+(M.qa[M.qi]===i?' sel':'')+'" onclick="qSel('+i+')"><i>'+'①②③④'[i]+'</i><span>'+esc(o)+'</span></button>';}).join('');
  $('qnx').disabled=(M.qa[M.qi]===null);$('qnx').textContent=M.qi===M.qs.length-1?'끝 →':'다음 →';}
 function qSel(i){M.qa[M.qi]=i;qDraw();setTimeout(function(){if(M.qa[M.qi]===i)qNext();},280);}
@@ -406,7 +436,7 @@ function qScore(qs,ans){var s=0,p={A:0,B:0,C:0},w={A:1,B:2,C:3};qs.forEach(funct
 function band(s){return s<=9?0:(s<=17?1:2);}
 
 /* ---- 결과 화면 ---- */
-function result(o){M.res=o;$('zsub').textContent=o.title+' 결과';$('zname').textContent=(nm()?nm()+' 님 · ':'')+o.title;
+function result(o){M.res=o;$('zfoot').textContent=(/토스|오픽/.test(o.title)?'말하기 등급은 AI가 녹음을 끝까지 받아쓰고 3번 채점한 가운데 값으로 정한 근사치입니다.':'결과는 참고용이며, 첫 수업 후 반을 다시 맞춰 드립니다.')+' · 031-466-6969';$('zsub').textContent=o.title+' 결과';$('zname').textContent=(nm()?nm()+' 님 · ':'')+o.title;
  $('zscore').innerHTML=o.score;$('zlv').textContent=o.lv;$('zparts').className='parts'+(o.parts.length===2?' two':'');
  $('zparts').innerHTML=o.parts.map(function(p){return '<div>'+p[0]+'<b>'+p[1]+'</b></div>';}).join('');
  $('zrows').innerHTML=o.rows.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
@@ -479,9 +509,11 @@ function aiGrade(test){if(!LT_API||!M.recs||!M.recs.some(function(r){return r[2]
   api({act:'patch',id:id,f:{ai:(g.level||'')+(g.score?' ('+g.score+'점)':''),sum:g.summary||'',items:(g.items||[]).map(function(x){return x.q+' '+x.score+'/'+x.max;}).join(' · ')}});});}
 
 /* ============ 회화 ============ */
-function startConv(k){var C=CONV[k];M.k=k;quiz(C.name+' 레벨테스트',C.tag,C.q,function(){var r=qScore(C.q,M.qa),b=band(r.s),L=CONVLV[k][b];M.rv=rvFrom(C.q,M.qa);
- result({title:C.name+' 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:r.s+'점',lv:L[0],parts:[['쉬운 문제',r.p.A+'/4'],['조금 어려운',r.p.B+'/4'],['어려운 문제',r.p.C+'/4']],
-  rows:[['판정',L[0]+' (0~9 입문 · 10~17 중급 · 18~24 고급)'],['수업',L[2]]],cls:[['',L[1],L[2]]]});});}
+function startConv(k){var C=CONV[k];M.k=k;var Q=C.q.concat(CONV_L[k]);try{speechSynthesis.getVoices();}catch(e){}
+ quiz(C.name+' 레벨테스트',C.tag,Q,function(){try{speechSynthesis.cancel();}catch(e){}var g=qScore(C.q,M.qa.slice(0,12)),l=qScore(CONV_L[k],M.qa.slice(12)),t=g.s+l.s,b=t<=13?0:(t<=26?1:2),L=CONVLV[k][b];
+ M.rv=rvFrom(Q,M.qa,function(i){return i<12?(i+1)+'번':'듣기 '+(i-11)+'번';});
+ result({title:C.name+' 레벨테스트',score:t+'<small> / 36점</small>',scoreTxt:t+'점 (문장 '+g.s+' · 듣기 '+l.s+')',lv:L[0],parts:[['문장',g.s+'/24'],['듣기',l.s+'/12']],
+  rows:[['판정',L[0]+' (0~13 입문 · 14~26 중급 · 27~36 고급)'],['수업',L[2]]],cls:[['',L[1],L[2]]]});});}
 
 /* ============ 토익 ============ */
 function startToeic(){M={lc:{},rc:{}};$('isub').textContent='토익 레벨테스트';
