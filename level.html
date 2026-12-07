@@ -348,7 +348,7 @@ cn:[
 {q:'말하기 3',info:'내 생각 말하기 · 준비 10초 · 말하기 45초',say:"你更喜欢住在大城市还是小城市？为什么？",prep:10,sp:45}]};
 var CONV_KO=['자기소개 — 하는 일(학교)과 좋아하는 것','지난 주말에 한 일 — 어디서, 누구와','큰 도시 vs 작은 동네 — 어디가 좋은지, 이유'];
 /* 일본어·중국어는 기기 음성이 없는 태블릿이 있어 원어민 녹음 파일(lt/cv_*.mp3)로 재생 */
-(function(){['jp','cn'].forEach(function(k){CONV_L[k].forEach(function(q,i){q[5]='lt/cv_'+k+'_l'+(i+1)+'.mp3';});CONV_SP[k].forEach(function(T,i){T.au='cv_'+k+'_s'+(i+1);T.mp3=1;});});})();
+(function(){['en','jp','cn'].forEach(function(k){CONV_L[k].forEach(function(q,i){q[5]='lt/cv_'+k+'_l'+(i+1)+'.mp3';});CONV_SP[k].forEach(function(T,i){T.au='cv_'+k+'_s'+(i+1);T.mp3=1;});});})();
 (function(){for(var k in CONV_SP)CONV_SP[k].forEach(function(T,i){T.lang=CONV_LANG[k][0];T.left=cvL(T.say,'(한국어 뜻) '+CONV_KO[i]+'<br>한국어로 말해도 되지만, 아는 만큼 '+({en:'영어',jp:'일본어',cn:'중국어'})[k]+'로 말할수록 점수가 올라갑니다.');});})();
 var CONVLV={ /* 판정표(18번 서류) 그대로 */
 en:[['입문','기초 · STEP BASIC','인사·숫자·기초 문장부터 한국인 강사와 시작'],['중급','STEP 1 ~ STEP 2','일상 대화를 길게 이어 말하기'],['고급','STEP 3 ~ STEP 4','원어민 수업 · 토론 · 비즈니스 표현']],
