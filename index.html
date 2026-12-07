@@ -5073,6 +5073,20 @@ html.sg-nov .ev-oct{display:none!important}html:not(.sg-nov) .ev-nov{display:non
 <style id="lvCloseY">/* 2026-12-02 레벨테스트 닫기 = 노란 원형 · 아래 가운데 (지침서) */.lvrun-box{padding-bottom:96px!important}.lvrun .lvrun-x{position:fixed!important;top:auto!important;right:auto!important;left:50%!important;bottom:22px!important;transform:translateX(-50%);width:auto!important;height:auto!important;padding:14px 26px!important;border-radius:999px!important;background:linear-gradient(180deg,#FFD54F,#F2B51F)!important;color:#3A2200!important;font-size:17px!important;font-weight:900!important;line-height:1!important;box-shadow:0 6px 18px rgba(120,80,0,.35),0 0 0 3px #fff!important;z-index:9999;opacity:1!important;cursor:pointer}</style>
 </head>
 <body>
+<!-- ══ 겨울방학 조기등록 D-day 띠 (2026-12-07 대표님 「올려」) — 날짜 따라 D-숫자 자동, 12/17 0시부터 자동으로 숨김 ══ -->
+<style>
+#sgDday{background:#0F6B60;color:#fff;font-family:Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;position:relative;z-index:61}
+#sgDday a.dd-in{display:flex;align-items:center;gap:14px;max-width:1200px;margin:0 auto;padding:10px 16px;color:#fff;text-decoration:none}
+#sgDday .dd-n{flex:none;background:#C9302C;color:#fff;font-weight:900;font-size:22px;line-height:1;padding:9px 13px;border-radius:10px;letter-spacing:-.02em}
+#sgDday .dd-t{flex:1;min-width:0;display:flex;align-items:center;flex-wrap:wrap;gap:4px 18px}
+#sgDday .dd-h{font-weight:900;font-size:18px;letter-spacing:-.02em;word-break:keep-all}
+#sgDday .dd-b{font-weight:700;font-size:15px;color:#F6C445;word-break:keep-all}
+#sgDday .nw{white-space:nowrap}
+#sgDday .dd-c{flex:none;background:#F6C445;color:#2B211C;font-weight:900;font-size:15px;padding:9px 16px;border-radius:999px;border:0;cursor:pointer;white-space:nowrap}
+@media(max-width:760px){#sgDday a.dd-in{gap:10px;padding:9px 10px;flex-wrap:wrap}#sgDday .dd-n{font-size:19px;padding:8px 10px}#sgDday .dd-h{font-size:16px}#sgDday .dd-b{font-size:13px}#sgDday .dd-t{gap:2px 10px}#sgDday .dd-c{font-size:13.5px;padding:8px 13px}}
+</style>
+<div id="sgDday" style="display:none"><a class="dd-in" href="#" onclick="openPage('겨울방학특강');return false;"><span class="dd-n" id="sgDdayN">D-9</span><span class="dd-t"><span class="dd-h" id="sgDdayH"><span class="nw">겨울방학 조기등록</span> <span class="nw">1차 마감 12/16(수)</span></span><span class="dd-b"><span class="nw">토익 교재 2권 ·</span> <span class="nw">대학생 할인 ·</span> <span class="nw">메가커피 쿠폰</span></span></span><button class="dd-c" type="button" onclick="event.preventDefault();event.stopPropagation();try{rsvOpen();}catch(e){openPage('1대1상담');}">상담 예약</button></a></div>
+<script>(function(){try{var n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),end=new Date(2026,11,16),d=Math.round((end-t)/864e5);if(d<0)return;document.getElementById('sgDdayN').textContent=d===0?'D-DAY':'D-'+d;if(d===0)document.getElementById('sgDdayH').textContent='오늘 마감 · 겨울방학 조기등록 1차 12/16(수)';document.getElementById('sgDday').style.display='';}catch(e){}})();</script>
 <!-- ══ 상호 변경 안내 맨 위 띠 (2026-11-15 대표님 「맨 위에 크게」) ══ -->
 <div id="sgRename" style="background:#F3E9DC;border-bottom:2px solid #0F7B6C;text-align:center;padding:14px 12px 13px;font-family:Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;position:relative;z-index:60">
 <div style="font-size:clamp(16px,2.3vw,24px);font-weight:900;color:#0F7B6C;letter-spacing:-.02em;line-height:1.4;word-break:keep-all"><span style="white-space:nowrap">산본글로벌어학원</span>(구:산본이지어학원)으로 <span style="white-space:nowrap">새롭게 바뀌었습니다</span></div>
