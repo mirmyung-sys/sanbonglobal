@@ -325,7 +325,7 @@ cn:[
 ['C',"不好意思，我能借用一下你的充电器吗？",["充电器不好意思。","当然可以，你拿去用吧。","我借了你。","可以不用。"],1,'zh-CN'],
 ['C',"这个项目能不能推迟到下个月再交？",["项目下个月交了。","能推迟不推迟。","恐怕不行，客户要求这周必须完成。","我推迟你。"],2,'zh-CN']]};
 /* 듣기 음성: 기기 내장 음성(무료). 문항마다 자동 1번 + 다시 듣기 1번 */
-function sayIt(q){try{var u=new SpeechSynthesisUtterance(q[1]);u.lang=q[4];u.rate=q[4]==='en-US'?0.92:0.85;u.volume=Math.min(1,(typeof VOL!=='undefined'?VOL.v:1));
+function sayIt(q){if(q[5]){try{speechSynthesis.cancel();}catch(e){}var au=$('au');au.onended=null;au.src=q[5];au.currentTime=0;au.play().catch(function(){});return;}try{var u=new SpeechSynthesisUtterance(q[1]);u.lang=q[4];u.rate=q[4]==='en-US'?0.92:0.85;u.volume=Math.min(1,(typeof VOL!=='undefined'?VOL.v:1));
  var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-').toLowerCase().indexOf(q[4].toLowerCase().slice(0,2))===0;});
  var pick=vs.filter(function(v){return v.lang.replace('_','-')===q[4];})[0]||vs[0];if(pick)u.voice=pick;
  speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){}}
@@ -347,6 +347,8 @@ cn:[
 {q:'말하기 2',info:'지난 경험 · 준비 5초 · 말하기 45초',say:"上个周末你做了什么？去了哪儿？和谁一起？",prep:5,sp:45},
 {q:'말하기 3',info:'내 생각 말하기 · 준비 10초 · 말하기 45초',say:"你更喜欢住在大城市还是小城市？为什么？",prep:10,sp:45}]};
 var CONV_KO=['자기소개 — 하는 일(학교)과 좋아하는 것','지난 주말에 한 일 — 어디서, 누구와','큰 도시 vs 작은 동네 — 어디가 좋은지, 이유'];
+/* 일본어·중국어는 기기 음성이 없는 태블릿이 있어 원어민 녹음 파일(lt/cv_*.mp3)로 재생 */
+(function(){['jp','cn'].forEach(function(k){CONV_L[k].forEach(function(q,i){q[5]='lt/cv_'+k+'_l'+(i+1)+'.mp3';});CONV_SP[k].forEach(function(T,i){T.au='cv_'+k+'_s'+(i+1);T.mp3=1;});});})();
 (function(){for(var k in CONV_SP)CONV_SP[k].forEach(function(T,i){T.lang=CONV_LANG[k][0];T.left=cvL(T.say,'(한국어 뜻) '+CONV_KO[i]+'<br>한국어로 말해도 되지만, 아는 만큼 '+({en:'영어',jp:'일본어',cn:'중국어'})[k]+'로 말할수록 점수가 올라갑니다.');});})();
 var CONVLV={ /* 판정표(18번 서류) 그대로 */
 en:[['입문','기초 · STEP BASIC','인사·숫자·기초 문장부터 한국인 강사와 시작'],['중급','STEP 1 ~ STEP 2','일상 대화를 길게 이어 말하기'],['고급','STEP 3 ~ STEP 4','원어민 수업 · 토론 · 비즈니스 표현']],
@@ -587,7 +589,7 @@ function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo')
  $('srd').innerHTML=M.mic?'':'<div class="rd" style="color:var(--sub)">마이크 허용이 안 되어 녹음 없이 진행합니다</div>';
  $('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';$('snum').className='num';
  $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>';
- if(T.say){var go=false,nx=function(){if(go)return;go=true;beepThen(function(){prep(T.prep,T.sp);});};try{var u=new SpeechSynthesisUtterance(T.say);u.lang=T.lang;u.rate=T.lang==='en-US'?0.92:0.85;u.volume=Math.min(1,VOL.v);var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-')===T.lang;});if(vs[0])u.voice=vs[0];u.onend=nx;u.onerror=nx;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(nx,Math.max(6000,T.say.length*(T.lang==='en-US'?90:260)));}catch(e){nx();}return;}
+ if(T.say&&!T.mp3){var go=false,nx=function(){if(go)return;go=true;beepThen(function(){prep(T.prep,T.sp);});};try{var u=new SpeechSynthesisUtterance(T.say);u.lang=T.lang;u.rate=T.lang==='en-US'?0.92:0.85;u.volume=Math.min(1,VOL.v);var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-')===T.lang;});if(vs[0])u.voice=vs[0];u.onend=nx;u.onerror=nx;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(nx,Math.max(6000,T.say.length*(T.lang==='en-US'?90:260)));}catch(e){nx();}return;}
  var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){au.onended();});}
 function beepThen(f){var au=$('au');au.onended=function(){au.onended=null;f();};au.src='lt/beep.mp3';au.play().catch(function(){f();});}
 function prep(p,s){var n=p;M.prepS=s;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
