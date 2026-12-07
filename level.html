@@ -239,6 +239,24 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 </section>
 
 <audio id="au" preload="auto"></audio>
+<!-- 2026-12-07 대표님 「소리가 조절이 안되」 — 화면 음량 조절(0~200%) -->
+<div id="vol" style="position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fff;border:2px solid #E6DCC8;border-radius:18px;padding:8px 6px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
+<button onclick="volStep(1)" style="width:52px;height:52px;border-radius:14px;border:0;background:#0F6E5E;color:#fff;font-size:28px;font-weight:800">＋</button>
+<div style="font-size:13px;font-weight:800;color:#0F6E5E;text-align:center;line-height:1.2">🔊<br><span id="volv">100%</span></div>
+<button onclick="volStep(-1)" style="width:52px;height:52px;border-radius:14px;border:0;background:#F3EDE0;color:#0F6E5E;font-size:28px;font-weight:800">－</button>
+</div>
+<script>
+var VOL={v:1,ctx:null,g:null};
+try{var sv=parseFloat(localStorage.getItem('sgaVol'));if(sv>=0&&sv<=2)VOL.v=sv;}catch(e){}
+function volApply(){var au=document.getElementById('au');document.getElementById('volv').textContent=Math.round(VOL.v*100)+'%';
+ if(VOL.v>1&&!VOL.g){try{var C=window.AudioContext||window.webkitAudioContext;VOL.ctx=new C();var src=VOL.ctx.createMediaElementSource(au);VOL.g=VOL.ctx.createGain();src.connect(VOL.g);VOL.g.connect(VOL.ctx.destination);}catch(e){VOL.g=null;}}
+ if(VOL.ctx&&VOL.ctx.state==='suspended'){try{VOL.ctx.resume();}catch(e){}}
+ if(VOL.g){au.volume=1;VOL.g.gain.value=VOL.v;}else{au.volume=Math.min(1,VOL.v);}
+ try{localStorage.setItem('sgaVol',VOL.v);}catch(e){}}
+function volStep(d){VOL.v=Math.max(0,Math.min(2,Math.round((VOL.v+d*0.2)*10)/10));volApply();}
+document.addEventListener('DOMContentLoaded',volApply);
+document.addEventListener('click',function(){if(VOL.ctx&&VOL.ctx.state==='suspended'){try{VOL.ctx.resume();}catch(e){}}},true);
+</script>
 <script>
 /* ============ 문제 데이터 ============ */
 /* [구분 A1·B2·C3점, 문제, 보기, 정답(0~3)] */
