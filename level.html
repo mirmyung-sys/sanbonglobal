@@ -532,8 +532,10 @@ function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo')
  $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>';
  var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){au.onended();});}
 function beepThen(f){var au=$('au');au.onended=function(){au.onended=null;f();};au.src='lt/beep.mp3';au.play().catch(function(){f();});}
-function prep(p,s){var n=p;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
+function prep(p,s){var n=p;M.prepS=s;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button><button class="btn b1" onclick="prepSkip()">준비 끝 · 바로 말하기 →</button>';
  M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0){clearInterval(M.tk);beepThen(function(){speak(s);});}},1000);}
+function prepSkip(){clearInterval(M.tk);beepThen(function(){speak(M.prepS);});}
 function speak(s){var n=s;$('sst').textContent='말하기 — 지금 말하세요';$('snum').className='num rec';$('snum').textContent=n;
  if(M.mic){$('srd').innerHTML='<div class="rd"><i></i>녹음 중</div>';recStart();}
  $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button><button class="btn bR" onclick="speakEnd()">답변 끝 ✓</button>';
@@ -555,7 +557,7 @@ function rateSel(b,v){b.parentNode.querySelectorAll('button').forEach(function(x
 function startTos(){M={};$('isub').textContent='토스 레벨테스트';
  $('itx').innerHTML='<b>1부 · 문장 감각 12문항</b> — 손가락으로 답을 고릅니다 (자동 채점)<br><b>2부 · 실제 말하기 6문항</b> — 실제 토익스피킹과 같은 순서·시간입니다<br>&nbsp;&nbsp;&nbsp;&nbsp;Q1 문장 읽기 · Q3 사진 묘사 · Q5~7 질문에 답하기 · Q11 의견 말하기<br>&nbsp;&nbsp;&nbsp;&nbsp;「삐」 소리 뒤에 준비 → 다시 「삐」 소리 뒤에 말하기. 답은 AI가 끝까지 듣고 실제 시험 기준(IM·IH·AL)으로 채점합니다. 녹음은 저장하지 않습니다.<br><br>2부를 시작할 때 마이크 사용을 <b>허용</b>해 주세요.';
  $('ibtn').textContent='1부 시작 →';$('ibtn').onclick=function(){quiz('토스 레벨테스트 · 1부','가장 자연스러운 답을 고르세요',TOS_Q,function(){M.r1=qScore(TOS_Q,M.qa);M.rv=rvFrom(TOS_Q,M.qa);M.a1=M.qa.slice();
-  $('itx').innerHTML='<b>2부 · 실제 말하기</b>를 시작합니다.<br><br>안내 음성 → 「삐」 → 준비 시간 → 「삐」 → 말하기<br>시간이 끝나면 자동으로 다음 문제로 넘어갑니다. 일찍 끝나면 「답변 끝」을 누르세요.';
+  $('itx').innerHTML='<b>2부 · 실제 말하기</b>를 시작합니다.<br><br>안내 음성 → 「삐」 → 준비 시간 → 「삐」 → 말하기<br>준비가 일찍 끝나면 「준비 끝 · 바로 말하기」, 말이 일찍 끝나면 「답변 끝」을 누르세요. 시간이 끝나면 자동으로 넘어갑니다.';
   $('ibtn').textContent='2부 시작 →';$('ibtn').onclick=function(){spRun(TOS_SP,'토스 레벨테스트 · 2부 말하기','tos',tosDone);};show('sI');});};show('sI');}
 function tosDone(){var r=M.r1,b=band(r.s),L=TOSLV[b];
  result({title:'토스 레벨테스트',score:r.s+'<small> / 24점</small>',scoreTxt:'1부 '+r.s+'점',lv:L.lv+' · 목표 '+L.goal,parts:[['쉬운 문제',r.p.A+'/4'],['조금 어려운',r.p.B+'/4'],['어려운 문제',r.p.C+'/4']],
