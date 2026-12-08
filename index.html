@@ -8878,7 +8878,7 @@ function rvLoad(){
  if(!document.getElementById('rvSum'))return;
  _RVS.mine=rvMine();
  /* 2026-11-01 대표님 「산본글로벌어학원때부터 썻던것 다 올려」 — 옛 학원 수강후기 게시판 143건(2019.10~) 원문을 reviews_old.json으로 옮김. 학원명은 현 상호로 표기 */
- if(!_RVS.old)fetch('reviews_old.json?v=1208c').then(function(r){return r.json();}).then(function(j){_RVS.old=j||[];rvRender();}).catch(function(){});
+ if(!_RVS.old)fetch('reviews_old.json?v=1208d').then(function(r){return r.json();}).then(function(j){_RVS.old=j||[];rvRender();}).catch(function(){});
  fetch(SGA_PAY_SERVER+'?action=reviews',{credentials:'omit'}).then(function(r){return r.json();}).then(function(j){
   var L=(j&&j.list)||[];_RVS.live=L;_RVS.mine=rvMine().filter(function(m){return !L.some(function(r){return r.t===m.t&&String(r.b||'').slice(0,20)===String(m.b||'').slice(0,20);});});rvRender();
  }).catch(function(){rvRender();});
@@ -8915,7 +8915,7 @@ function rvSvOf(r){var m=String(r.p||'').match(/\n*#난이도 (\S+)(?: #수업 (
 function rvAll(){
  var L=_RVS.mine.map(function(r){return {mine:1,c:rvCatOf(r.c),crs:r.c,ti:r.t,b:r.c+(r.tc?' · '+r.tc:''),p:r.b,m:r.n,d:r.d,s:+r.s||5,ph:r.ph};})
   .concat(_RVS.live.map(function(r){if(!r.c&&r.tc){var _p=String(r.tc).split(' · ');r.c=_p[0];r.tc=_p.slice(1).join(' · ');}return {live:1,c:rvCatOf(r.c),crs:r.c,ti:r.t,b:r.c+(r.tc?' · '+r.tc:''),p:r.b,m:r.n,d:r.d,s:+r.s||5,ph:r.ph,ev:r.ev};}))
-  .concat(_RVS.old&&_RVS.old.length?_RVS.old.map(rvOldMap).filter(function(r){return RV_HIDE_T.indexOf(r.t)<0;}):RV_DATA.map(function(r){return {c:rvCatOf(r.b+' '+r.k),crs:r.k,ti:r.ti,b:r.b,p:r.p,m:r.m,d:r.d,img:r.img,best:r.best,t:(r.b.match(/· (.+?) 선생님/)||[])[1]||''};}));
+  .concat(_RVS.old&&_RVS.old.length?_RVS.old.map(rvOldMap).filter(function(r){return !r.x&&RV_HIDE_T.indexOf(r.t)<0;}):RV_DATA.map(function(r){return {c:rvCatOf(r.b+' '+r.k),crs:r.k,ti:r.ti,b:r.b,p:r.p,m:r.m,d:r.d,img:r.img,best:r.best,t:(r.b.match(/· (.+?) 선생님/)||[])[1]||''};}));
  L.sort(function(a,b){return (b.mine?1:0)-(a.mine?1:0)||String(b.d||'').localeCompare(String(a.d||''));});
  return L.map(rvSvOf);}
 /* 2026-11-01 대표님 「에이미 강사님은 지금 수업이 없으시니」 — 현재 수업 없는 강사 후기는 숨김 */
@@ -8923,7 +8923,7 @@ var RV_HIDE_T=['Amy'];
 var RV_TK={'엘리':'엘리 킴','에이미':'Amy','다니엘':'Daniel','제롤린':'Jerollyn'};
 var RV_KN={'토익':'토익·토스·오픽','영어회화':'영어회화','일본어':'일본어','중국어':'중국어','기업':'기업·임원','기타':'1:1·기타'};
 var RV_TC={'엘리 킴':'토익','송윤정':'토익','Amy':'영어회화','권미화':'영어회화','Jerollyn':'영어회화','Kate':'영어회화','Daniel':'영어회화','김민정':'일본어','권은정':'일본어','오금한':'중국어','하홍금':'중국어'};
-function rvOldMap(r){var t=RV_TK[r.t]||r.t||'';if(r.k==='기타'&&RV_TC[t])r.k=RV_TC[t];var im=(typeof TIMG!=='undefined'&&(TIMG[t]||TIMG[r.t]))||'';return {o:1,c:RV_KN[r.k]||'1:1·기타',crs:r.k,ti:r.ti,b:(RV_KN[r.k]||r.k)+(t?' · '+t+' 선생님':''),t:t,p:r.p,m:r.m||'산본 수강생',d:r.d,img:im?'img/teachers/'+im+'.png':'',best:/^토익 초급반 엘리쌤 후기$|N3합격 후기|IH 달성!-송윤정|권미화 선생님 감사합니다/.test(r.ti)?1:0};}
+function rvOldMap(r){var t=RV_TK[r.t]||r.t||'';if(r.k==='기타'&&RV_TC[t])r.k=RV_TC[t];var im=(typeof TIMG!=='undefined'&&(TIMG[t]||TIMG[r.t]))||'';return {o:1,c:RV_KN[r.k]||'1:1·기타',crs:r.k,ti:r.ti,b:(RV_KN[r.k]||r.k)+(t?' · '+t+' 선생님':''),t:t,p:r.p,m:r.m||'산본 수강생',d:r.d,img:im?'img/teachers/'+im+'.png':'',best:/^토익 초급반 엘리쌤 후기$|N3합격 후기|IH 달성!-송윤정|권미화 선생님 감사합니다/.test(r.ti)?1:0,x:r.x,sq:r.sq};}
 function rvLinesAll(){if(_RVS.old&&_RVS.old.length)return [];return RV_LINES.map(function(r){return {c:rvCatOf(r.b+' '+r.k),ti:r.ti,b:r.b};});}
 function rvSumHtml(){
  /* 2026-11-01 대표님 「좀 한눈에 수강후기 몇명인지 총 다른거 봐봐」 — 시원스쿨 후기 페이지(평균 4.9 ★ + 「38,974개의 실사용자 수강후기가 있습니다」 + 5~1점 막대 + 난이도·수업방식 막대) 구조를 따름 */
@@ -8950,6 +8950,8 @@ function rvKey(r){var s=String(r.ti||'')+'|'+String(r.p||'').slice(0,40),h=5381;
 function rvRpLoad(cb){if(RV_RP){cb&&cb();return;}RV_RP={};fetch('reviews_reply.json?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){RV_RP=j||{};cb&&cb();}).catch(function(){cb&&cb();});}
 function rvRpHtml(r){var k=rvKey(r),x=RV_RP&&RV_RP[k];var h='';if(x&&x.a)h+='<div class="rc-rp"><div class="rc-rph"><img src="img/sga_logo.png" alt=""><b>산본글로벌어학원</b><em>학원 답글</em>'+(x.d?'<span>'+_rvEsc(x.d)+'</span>':'')+'</div><p>'+_rvEsc(x.a).replace(/\n+/g,'<br>')+'</p></div>';if(RV_ADM)h+='<div class="rc-key">후기번호 <b>'+k+'</b> <button type="button" onclick="event.stopPropagation();try{navigator.clipboard.writeText(\''+k+'\');sgToast(\'후기번호 복사됨\');}catch(e){}">복사</button></div>';return h;}
 function rvCard(r,i){
+ /* 12/08 대표님 「수강후기가 왜 글씨로 · 전부 그걸로」 — 옛 게시판 후기는 원문 캡처 이미지(img/rv/<seq>.jpg)로 보여 줌, 누르면 크게 */
+ if(r.sq){return '<article class="rc rc-capw" id="rc'+i+'"><div class="rc-hd"><span class="rc-c">'+r.c+'</span>'+(r.best?'<span class="rc-best">BEST</span>':'')+(r.t?'<span class="rc-tn">'+_rvEsc(r.t)+' 선생님</span>':'')+'</div><img class="rc-cap" src="img/rv/'+r.sq+'.jpg?v=1208d" alt="'+_rvEsc(r.ti)+' — 실제 수강생 글" loading="lazy" onclick="rvZoom(this.src)">'+rvRpHtml(r)+'</article>';}
  var _e=r.mine||r.live||r.o,p=_e?_rvEsc(r.p).replace(/\n+/g,'<br>'):r.p, ti=_e?_rvEsc(r.ti):r.ti, b=_e?_rvEsc(r.b):r.b, m=_e?_rvEsc(r.m||''):r.m;
  var im=r.ph?'<img class="rc-ph" src="'+_rvEsc(r.ph)+'" alt="수강생 사진" loading="lazy">':(r.img?'<img class="rc-th" src="'+r.img+'" alt="" loading="lazy">':'');
  var long=String(r.p||'').length>110||/\n.*\n/.test(String(r.p||''));
@@ -8957,6 +8959,7 @@ function rvCard(r,i){
   +'<div class="rc-bd'+(r.img&&!r.ph?' th':'')+'">'+(r.img&&!r.ph?im:'')+'<div class="rc-tx"><h4>'+ti+'</h4><div class="rc-who">'+b+'</div></div></div>'
   +(r.ph?im:'')+'<p class="rc-p'+(long?' cl':'')+'">'+p+'</p>'+(long?'<button type="button" class="rc-more" onclick="rvMore(this)">더보기 ▾</button>':'')
   +'<div class="rc-ft">'+m+(r.d?' · '+_rvEsc(r.d):'')+(r.ev?' · <span class="rvw-evl">후기 이벤트 참여</span>':'')+'</div>'+rvRpHtml(r)+'</article>';}
+function rvZoom(s){var z=document.createElement('div');z.id='rvZm';z.innerHTML='<img src="'+s+'" alt="수강후기 원문"><button type="button" aria-label="닫기">✕</button>';z.onclick=function(ev){if(ev.target.tagName!=='IMG')z.remove();};document.body.appendChild(z);}
 function rvMore(b){var p=b.previousElementSibling;var o=p.classList.toggle('cl');b.textContent=o?'더보기 ▾':'접기 ▴';}
 function rvRender(){
  var S=document.getElementById('rvSum');if(!S)return;if(!RV_RP){rvRpLoad(rvRender);}S.innerHTML=rvSumHtml();
@@ -8982,7 +8985,7 @@ var RV_NAVER={v:0,b:0,url:'https://m.place.naver.com/place/1554688156/review/vis
 function rvNvHtml(){var n=RV_NAVER;return '<a class="hv-nv" href="'+n.url+'" target="_blank" rel="noopener"><span class="hv-nvn">N</span><span>'+(n.v||n.b?'네이버 방문자 리뷰 <b>'+n.v+'</b>'+(n.b?' · 블로그 리뷰 <b>'+n.b+'</b>':''):'네이버 플레이스 리뷰도 보기')+'</span><em>›</em></a>';}
 var _HV={f:'전체'};
 function hvLoad(){if(!document.getElementById('hvList'))return;_RVS.mine=rvMine();var n=0,done=function(){if(++n>=2)hvRender();};
- if(_RVS.old)done();else fetch('reviews_old.json?v=1208c').then(function(r){return r.json();}).then(function(j){_RVS.old=j||[];done();}).catch(done);
+ if(_RVS.old)done();else fetch('reviews_old.json?v=1208d').then(function(r){return r.json();}).then(function(j){_RVS.old=j||[];done();}).catch(done);
  fetch(SGA_PAY_SERVER+'?action=reviews',{credentials:'omit'}).then(function(r){return r.json();}).then(function(j){_RVS.live=(j&&j.list)||[];done();}).catch(done);}
 function hvRender(){var L=document.getElementById('hvList');if(!L)return;if(!RV_RP){rvRpLoad(hvRender);}var A=rvAll().filter(function(r){return !r.mine;}),cnt={'전체':A.length};
  A.forEach(function(r){cnt[r.c]=(cnt[r.c]||0)+1;});
@@ -23364,7 +23367,7 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
 .rc h4{font-size:17px;font-weight:900;color:#2B2320;line-height:1.35;margin:0;letter-spacing:-.02em}
 .rc-who{font-size:13px;font-weight:700;color:#8a7668;margin-top:3px}
 .rc-ph{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:12px;margin:10px 0 0}
-.rc-p{font-size:15px;color:#3f3631;line-height:1.75;margin:10px 0 0;word-break:keep-all}
+.rc-p{font-size:15px;color:#3f3631;line-height:1.75;margin:10px 0 0;word-break:keep-all}.rc-cap{display:block;width:100%;height:auto;margin:10px 0 0;border:1px solid #E8D3B0;border-radius:10px;cursor:zoom-in;background:#fff}.rc-tn{margin-left:6px;font-size:12px;font-weight:800;color:#0F7B6C}#rvZm{position:fixed;inset:0;z-index:99999;background:rgba(255,248,236,.97);overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 8px 110px}#rvZm img{display:block;width:100%;min-width:640px;max-width:900px;margin:0 auto;border-radius:8px;box-shadow:0 4px 18px rgba(10,81,72,.18)}#rvZm button{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;border:0;background:#FFC93C;color:#3a2a00;font-size:26px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer}@media(min-width:900px){#rvZm button{bottom:28px}}
 .rc-p.cl{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rc-more{border:0;background:none;color:#0F7B6C;font-weight:900;font-size:13.5px;padding:6px 0 0;cursor:pointer}
 .rc-ft{font-size:12.5px;color:#9a8878;font-weight:700;margin-top:10px;padding-top:9px;border-top:1px dashed #EFE6D6}
@@ -24710,7 +24713,7 @@ var WSUB={toeic:['토익','토익',[['syj','송윤정','eng_13'],['elly','엘리
 var W6={syj:1,elly:1,deb:1,viv:1,kelly:1,jer:1,kate:1,may:1,kmj:1,seo:1,oh:1,ha:1,hyun:1};
 function WFACE(t){return 'img/teachers/'+t+'.'+(/^\.\.\//.test(t)?'png':(/^(chn_2|chn_4|chn_6|chn_8|jpn_3)$/.test(t)?'jpg':'png'));}
 function _we(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-window.sgWRv=function(cat,id){var el=document.getElementById(id||'wsRv');if(!el)return;fetch('reviews_old.json?v=1208c').then(function(r){return r.json();}).then(function(j){var L=(j||[]).filter(function(r){return r.k===cat&&(typeof RV_HIDE_T==='undefined'||RV_HIDE_T.indexOf(r.t)<0);}).sort(function(a,b){return String(b.d||'').localeCompare(String(a.d||''));}).slice(0,6);if(!L.length){el.innerHTML='';return;}
+window.sgWRv=function(cat,id){var el=document.getElementById(id||'wsRv');if(!el)return;fetch('reviews_old.json?v=1208d').then(function(r){return r.json();}).then(function(j){var L=(j||[]).filter(function(r){return r.k===cat&&(typeof RV_HIDE_T==='undefined'||RV_HIDE_T.indexOf(r.t)<0);}).sort(function(a,b){return String(b.d||'').localeCompare(String(a.d||''));}).slice(0,6);if(!L.length){el.innerHTML='';return;}
  el.innerHTML='<h3 style="text-align:center;color:#0F7B6C;font-size:22px;margin:22px 0 12px">수강후기</h3>'+L.map(function(r){return '<div style="background:#fff;border:1px solid #E8D3B0;border-radius:14px;padding:14px 16px;margin:0 0 10px;box-shadow:0 2px 10px rgba(10,81,72,.06)"><div style="color:#E8A317;font-size:14px">★★★★★</div><div style="color:#0A5148;font-weight:900;font-size:16px;margin:4px 0 6px">'+_we(r.ti)+'</div><div style="color:#4A3A3F;font-size:14.5px;line-height:1.7">'+_we(String(r.p||'').slice(0,140))+(String(r.p||'').length>140?'…':'')+'</div><div style="color:#9A7B66;font-size:12.5px;margin-top:6px">'+_we(r.m)+' · '+_we(r.d)+(r.t?' · '+_we(r.t)+' 선생님':'')+'</div></div>';}).join('')+'<div style="text-align:center;margin:6px 0 4px"><a href="#" onclick="openPage(\'수강후기\');return false;" style="color:#0F7B6C;font-weight:800;font-size:14px">수강후기 전체 보기 ›</a></div>';}).catch(function(){el.innerHTML='';});};
 function WP(k){var x=WSUB[k];if(!x)return '';
  var o='<h2 style="text-align:center;color:#0A5148;font-size:26px;margin:16px 0 12px">겨울방학 '+x[0]+'</h2>';
@@ -24796,10 +24799,10 @@ function hook(){
    return '<div style="text-align:center;padding:18px 10px 4px"><div style="color:#B08A5A;font-weight:800;letter-spacing:.08em;font-size:13px">TEACHERS · 강사진</div><h2 style="color:#0A5148;font-size:28px;margin:6px 0">산본글로벌 강사진</h2><p style="color:#6B4A52;margin:0">과목을 누르면 그 과목 강사님만 보입니다</p></div>'+tabs+body+(setTimeout(function(){sgT6Rv()},80),'')+'<div class="pgnote" style="text-align:center">상담 031-466-6969 · 산본역 3번 출구 롯데프라자 7층</div>'+(typeof CTA==='function'?CTA():'');};
   /* 2026-12-01 22:40 대표님 「수강후기도 전부 있어 우리강사님 이름 다 따와서 우리홈피에 넣으라고 · 금정이지 후기에도 같은 이름강사님은 전부」 — 옛 게시판(구:산본이지어학원) 143건 + 금정 게시판 6건 = reviews_old.json, 강사 사진 밑에 그 강사 실제 후기 */
   window.sgT6Rv=function(){var W=document.querySelectorAll('.t6rv');if(!W.length)return;var TN={syj:'송윤정',elly:'엘리',may:'권미화',jer:'Jerollyn',kate:'Kate',kmj:'김민정',oh:'오금한',ha:'하홍금'},SH={elly:'엘리 킴'};
-   var go=function(j){W.forEach(function(w){var k=w.getAttribute('data-k'),n=TN[k];if(!n){w.innerHTML='';return;}var gp=w.closest('.t6P'),gk=gp?gp.getAttribute('data-k'):'',GK={toeic:['토익'],english:['영어회화','기타'],japanese:['일본어'],chinese:['중국어']}[gk];/* 12/05 대표님 「송윤정 후기에 토익스피킹이 있니」 — 과목 탭에 맞는 후기만 */var sn={},R=j.filter(function(r){var q=String(r.p||'').replace(/\s+/g,'').slice(0,40);if(r.t!==n||q.length<40||sn[q])return false;if(GK&&GK.indexOf(r.k)<0)return false;sn[q]=1;return true;}).sort(function(a,b){return String(b.d).localeCompare(String(a.d));});if(!R.length){w.innerHTML='';return;}
+   var go=function(j){W.forEach(function(w){var k=w.getAttribute('data-k'),n=TN[k];if(!n){w.innerHTML='';return;}var gp=w.closest('.t6P'),gk=gp?gp.getAttribute('data-k'):'',GK={toeic:['토익'],english:['영어회화','기타'],japanese:['일본어'],chinese:['중국어']}[gk];/* 12/05 대표님 「송윤정 후기에 토익스피킹이 있니」 — 과목 탭에 맞는 후기만 */var sn={},R=j.filter(function(r){if(r.x)return false;var q=String(r.p||'').replace(/\s+/g,'').slice(0,40);if(r.t!==n||q.length<40||sn[q])return false;if(GK&&GK.indexOf(r.k)<0)return false;sn[q]=1;return true;}).sort(function(a,b){return String(b.d).localeCompare(String(a.d));});if(!R.length){w.innerHTML='';return;}
     var esc=function(x){return String(x||'').replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});};
     w.innerHTML='<div style="max-width:640px;margin:-4px auto 22px;padding:16px 14px;border-radius:16px;background:#FFF8EC;border:2px solid #E8D3B0"><div style="font-weight:900;color:#0F7B6C;font-size:18px;margin-bottom:10px">📝 '+(SH[k]||n)+' 선생님 실제 수강후기 <span style="color:#B08A5A">'+R.length+'건</span></div>'/* 12/08 대표님 「수강후기가 왜 글씨로」 — 글 카드 빼고 위 이미지(게시판 원문 캡처)+전체보기 버튼만 */+''+'<button type="button" onclick="_RVS.f=\'전체\';_RVS.t=\''+(SH[k]||n)+'\';_RVS.n=50;openPage(\'수강후기\')" style="display:block;width:100%;padding:12px;border:0;border-radius:999px;background:#0F7B6C;color:#FFF8EC;font-weight:900;font-size:15px;cursor:pointer">'+(SH[k]||n)+' 선생님 후기 '+R.length+'건 전부 보기 ›</button></div>';});};
-   if(window._RVS&&_RVS.old&&_RVS.old.length)go(_RVS.old);else fetch('reviews_old.json?v=1208c').then(function(r){return r.json();}).then(function(j){if(window._RVS)_RVS.old=j;go(j);}).catch(function(){});};
+   if(window._RVS&&_RVS.old&&_RVS.old.length)go(_RVS.old);else fetch('reviews_old.json?v=1208d').then(function(r){return r.json();}).then(function(j){if(window._RVS)_RVS.old=j;go(j);}).catch(function(){});};
   window.sgT6Tab=function(k){document.querySelectorAll('.t6P').forEach(function(e){e.style.display=e.getAttribute('data-k')===k?'':'none';});document.querySelectorAll('#t6Tabs button').forEach(function(b){var on=b.getAttribute('data-k')===k;b.style.background=on?'#0F7B6C':'#fff';b.style.color=on?'#FFF8EC':'#0F7B6C';});sgTabTop('t6Tabs','.t6P');};
   /* 2026-12-01 19:42 대표님 「과목커리큘럼 한개도 안바뀌었네」 — 커리큘럼·과정안내를 과목 허브 하나로: 과목 누르면 커리큘럼·교재 → 개설 강좌 → 강사 6장 */
   /* 2026-12-06 20:29 대표님 「과정안내순서 바꿔 · 영어 토익 오픽 토플 · 토익스피킹 일본어 중국어 · jlpt n2 jlpt n3 신hsk · 토플은 토플책 이미지」 */PAGES['커리큘럼']=function(){var L=[['english','영어회화','cur_en'],['toeic','토익','cur_toeic'],['opic','오픽','cur_opic'],['toefl','토플','c6_toefl_new'],['toss','토익스피킹','cur_tos'],['japanese','일본어','cur_ja'],['chinese','중국어','cur_zh'],['jlptn2','JLPT N2','c6_jlptn2'],['jlptn3','JLPT N3','c6_jlptn3'],['hsk','신HSK','cur_hsk']];
