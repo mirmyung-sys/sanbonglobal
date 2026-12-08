@@ -160,7 +160,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="bar"><i id="qbar"></i></div>
  <div class="qbox"><div class="qtag" id="qtag"></div><div class="qt" id="qt"></div></div>
  <div class="opts" id="opts"></div>
- <div class="dock"><button class="btn b2" onclick="qPrev()">‹ 이전</button><button class="btn b3" onclick="qSkip()">모르겠어요</button><button class="btn b1" id="qnx" onclick="qNext()" disabled>다음 →</button></div>
+ <div class="dock"><button class="btn b2" onclick="qPrev()">‹ 이전</button><button class="btn b3" onclick="advOK()&&qSkip()">모르겠어요</button><button class="btn b1" id="qnx" onclick="advOK()&&qNext()" disabled>다음 →</button></div>
 </section>
 
 <!-- 안내 화면 -->
@@ -176,7 +176,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="meta"><span class="pt pL" id="lpart">Part 1</span><span class="wave" id="lwave"><i></i>듣는 중 — 한 번만 나옵니다</span></div>
  <div class="bar"><i id="lbar"></i></div>
  <div id="lbody"></div>
- <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" onclick="lcSkip()">다음 문제로 →</button></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" onclick="advOK()&&lcSkip()">다음 문제로 →</button></div>
 </section>
 
 <!-- 토익 RC -->
@@ -405,9 +405,9 @@ var RC=[
 [23,'7','What is NOT mentioned as a benefit?',['Training','A free drink','A bonus payment','No experience needed'],2],
 [24,'7','By when should applicants send a résumé?',['February 20','March 3','March 20','February 3'],0]];
 var TOEICLV=[
- {lv:'초급',who:'토익을 처음 보거나 300~400점대',goal:'550~600점 이상',how:'문법 기본기 + 문제 적용 훈련, 어휘 암기',cls:[['eng_13','스파르타 초급 · 송윤정','월~금 12:10~14:10 · 한 달 완성'],['elly','정규 초급 · 엘리 킴','월·수 · 두 달 과정 (직장인)']]},
- {lv:'중급',who:'500~600점대',goal:'700점 이상',how:'유형별 문제풀이 · 시간 배분 · 실전 요령',cls:[['eng_13','스파르타 중급 · 송윤정','월~금 10:00~12:00 · 한 달 완성'],['elly','정규 중급 · 엘리 킴','화·목 · 두 달 과정 (직장인)']]},
- {lv:'실전',who:'700점대 이상',goal:'800점 이상',how:'유형별 공략 반복 · Part 7 시간 단축',cls:[['eng_13','스파르타 실전 · 송윤정','월~금 14:20~16:20'],['eng_13','토요 실전반','토 10:00~13:00']]}];
+ {lv:'초급',who:'예상 450점 이하 (24문항 중 0~11개)',goal:'550~600점 이상',how:'문법 기본기 + 문제 적용 훈련, 어휘 암기',cls:[['eng_13','스파르타 초급 · 송윤정','월~금 12:10~14:10 · 한 달 완성'],['elly','정규 초급 · 엘리 킴','월·수 · 두 달 과정 (직장인)']]},
+ {lv:'중급',who:'예상 500~650점대 (24문항 중 12~16개)',goal:'700점 이상',how:'유형별 문제풀이 · 시간 배분 · 실전 요령',cls:[['eng_13','스파르타 중급 · 송윤정','월~금 10:00~12:00 · 한 달 완성'],['elly','정규 중급 · 엘리 킴','화·목 · 두 달 과정 (직장인)']]},
+ {lv:'실전',who:'예상 700점 이상 (24문항 중 17개 이상)',goal:'800점 이상',how:'유형별 공략 반복 · Part 7 시간 단축',cls:[['eng_13','스파르타 실전 · 송윤정','월~금 14:20~16:20'],['eng_13','토요 실전반','토 10:00~13:00']]}];
 var TOSLV=[
  {lv:'입문',goal:'IM2~IM3',how:'문항별 답변 틀(템플릿) 외우기부터',cls:[['eng_6','토스 정규반 · 최자운','월·수 20:00~21:30 · 두 달 한 과정']]},
  {lv:'중급',goal:'IH',how:'템플릿 + 이유·예시 붙여 길게 말하기',cls:[['eng_6','토스 정규반 · 최자운','월·수 20:00~21:30 · 두 달 한 과정'],['eng_15','토요 실전반 · 김현정·최자운','토 10:00~13:00']]},
@@ -448,7 +448,8 @@ function qDraw(keep){var q=M.qs[M.qi],P=PTN[q[0]];$('qno').textContent=(M.qi+1)+
  else{$('qtag').textContent=M.tag;$('qt').innerHTML=esc(q[1]).replace('____','<u>&nbsp;</u>');}
  $('opts').innerHTML=q[2].map(function(o,i){return '<button class="op'+(M.qa[M.qi]===i?' sel':'')+'" onclick="qSel('+i+')"><i>'+'①②③④'[i]+'</i><span>'+esc(o)+'</span></button>';}).join('');
  $('qnx').disabled=(M.qa[M.qi]===null);$('qnx').textContent=M.qi===M.qs.length-1?'끝 →':'다음 →';}
-function qSel(i){M.qa[M.qi]=i;qDraw();setTimeout(function(){if(M.qa[M.qi]===i)qNext();},280);}
+var ADV=0;function advOK(){var n=Date.now();if(n-ADV<900)return false;ADV=n;return true;}
+function qSel(i){M.qa[M.qi]=i;qDraw();setTimeout(function(){if(M.qa[M.qi]===i&&advOK())qNext();},280);}
 function qNext(){if(M.qa[M.qi]===null)return;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
 function qSkip(){M.qa[M.qi]=-1;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
 function qPrev(){if(M.qi>0){M.qi--;qDraw();}else home();}
@@ -548,7 +549,7 @@ function startToeic(){M={lc:{},rc:{}};$('isub').textContent='토익 레벨테스
  $('ibtn').textContent='LC 시작 →';$('ibtn').onclick=lcStart;show('sI');}
 function lcStart(){var au=$('au');au.src='lt/lc.mp3';au.currentTime=0;M.cue='';au.play().catch(function(){});show('sL');lcDraw('intro');
  clearInterval(M.tk);M.tk=setInterval(function(){var t=au.currentTime,c='intro';LC_CUE.forEach(function(x){if(t>=x[0])c=x[1];});$('lbar').style.width=Math.min(100,t/LC_END*100)+'%';if(c!==M.cue)lcDraw(c);if(au.ended||t>=LC_END-0.2){clearInterval(M.tk);rcStart();}},250);}
-function lcPick(n,i){M.lc[n]=i;lcDraw(M.cue,true);var c=M.cue,done=/^q[1-6]$/.test(c)||(c==='p3'&&[7,8,9].every(function(k){return M.lc[k]!==undefined;}))||(c==='p4'&&[10,11,12].every(function(k){return M.lc[k]!==undefined;}));if(done)setTimeout(function(){if(M.cue===c)lcSkip();},350);}
+function lcPick(n,i){M.lc[n]=i;lcDraw(M.cue,true);var c=M.cue,done=/^q[1-6]$/.test(c)||(c==='p3'&&[7,8,9].every(function(k){return M.lc[k]!==undefined;}))||(c==='p4'&&[10,11,12].every(function(k){return M.lc[k]!==undefined;}));if(done)setTimeout(function(){if(M.cue===c&&advOK())lcSkip();},350);}
 function lcSkip(){var au=$('au'),t=au.currentTime,nx=null;for(var k=0;k<LC_CUE.length;k++){if(LC_CUE[k][0]>t+0.3){nx=LC_CUE[k][0];break;}}if(nx===null){clearInterval(M.tk);rcStart();return;}au.currentTime=nx;au.play().catch(function(){});}
 function lcDraw(c,keep){M.cue=c;var h='',part='Part 1';
  if(c==='intro'){h='<div class="intro">LISTENING을 시작합니다. 안내 음성을 들어 주세요.</div>';}
@@ -561,23 +562,23 @@ function lcDraw(c,keep){M.cue=c;var h='',part='Part 1';
 function rcStart(){$('au').pause();M.rcI=0;rcI=0;M.rem=12*60;show('sR');rcDraw();clearInterval(M.rt);M.rt=setInterval(function(){M.rem--;var m=Math.max(0,M.rem);$('rtm').textContent=Math.floor(m/60)+':'+('0'+m%60).slice(-2);if(M.rem<=0){clearInterval(M.rt);toeicDone();}},1000);}
 var rcI=0;
 function rcGo(i){if(i<0)return;if(i>=RC.length)i=RC.length-1;rcI=i;rcDraw();}
-function rcNextBtn(){if(rcI<RC.length-1)rcGo(rcI+1);else{if(confirmSubmit())toeicDone();}}
+function rcNextBtn(){if(!advOK())return;if(rcI<RC.length-1)rcGo(rcI+1);else{if(confirmSubmit())toeicDone();}}
 function confirmSubmit(){var left=RC.filter(function(x){return M.rc[x[0]]===undefined;}).length;if(!left)return true;$('rnx').textContent='안 푼 '+left+'문제 — 그래도 제출';if(M.cf){M.cf=0;return true;}M.cf=1;return false;}
-function rcPick(i){M.rc[RC[rcI][0]]=i;rcDraw();var at=rcI;if(rcI<RC.length-1)setTimeout(function(){if(rcI===at)rcGo(rcI+1);},350);}
+function rcPick(i){M.rc[RC[rcI][0]]=i;rcDraw();var at=rcI;if(rcI<RC.length-1)setTimeout(function(){if(rcI===at&&advOK())rcGo(rcI+1);},350);}
 function rcDraw(){var q=RC[rcI],h='',pp={'5':'Part 5','6':'Part 6','7':'Part 7'}[q[1]];$('rpart').textContent=pp;
  $('omr').innerHTML=RC.map(function(x,i){return '<button class="'+(M.rc[x[0]]!==undefined?'dn ':'')+(i===rcI?'cu':'')+'" onclick="rcGo('+i+')">'+x[0]+'</button>';}).join('');
  var qs='<div class="qbox" style="margin-top:0"><div class="qtag">'+q[0]+'번</div><div class="qt" style="font-size:28px">'+esc(q[2]).replace('____','<u>&nbsp;</u>')+'</div></div><div class="opts" style="grid-template-columns:'+(q[1]==='5'?'1fr 1fr':'1fr')+';gap:10px">'+q[3].map(function(o,i){return '<button class="op'+(M.rc[q[0]]===i?' sel':'')+'" onclick="rcPick('+i+')" style="min-height:58px;font-size:21px;padding:12px 16px"><i>'+'ABCD'[i]+'</i><span>'+esc(o)+'</span></button>';}).join('')+'</div>';
  if(q[1]==='5')h=qs;else h='<div class="rcw"><div class="psg">'+(q[1]==='6'?PS6:PS7)+'</div><div>'+qs+'</div></div>';
  $('rbody').innerHTML=h;M.cf=0;$('rnx').textContent=rcI===RC.length-1?'제출하기 ✓':'다음 →';}
 function toeicDone(){clearInterval(M.rt);var lc=0,rc=0;for(var n=1;n<=12;n++)if(M.lc[n]===LC[n])lc++;RC.forEach(function(x){if(M.rc[x[0]]===x[4])rc++;});
- var t=lc+rc,b=t<=9?0:(t<=17?1:2),L=TOEICLV[b];
+ var t=lc+rc,b=t<=11?0:(t<=16?1:2),L=TOEICLV[b],e5=function(k,m){return Math.max(5,Math.round(k/m*495/5)*5);},eL=e5(lc,12),eR=e5(rc,12);
  var rv=[];var LCQ={1:['1번 (Part 1 사진)','(B) He\'s typing on a laptop.'],2:['2번 (Part 1 사진)','(C) Some people are waiting at a bus stop.'],3:['3번 Where is the nearest post office?','(A) It\'s next to the bank.'],4:['4번 When does the meeting start?','(B) At ten thirty.'],5:['5번 Would you like some help with those boxes?','(A) Thanks, that would be great.'],6:['6번 Why was the delivery delayed?','(B) Because of the snowstorm.']};
  P3Q.concat(P4Q).forEach(function(q){LCQ[q[0]]=[q[0]+'번 '+q[1],'('+'ABCD'[LC[q[0]]]+') '+q[2][LC[q[0]]]];});
  for(var n=1;n<=12;n++)if(M.lc[n]!==LC[n])rv.push(['LC '+LCQ[n][0],'정답 '+esc(LCQ[n][1])]);
  RC.forEach(function(x){if(M.rc[x[0]]!==x[4])rv.push(['RC '+x[0]+'번',esc(x[2]).replace('____','<u style="color:var(--tl)">'+esc(x[3][x[4]])+'</u>')+(x[2].indexOf('____')<0?'<br><span style="color:var(--tl)">정답: '+esc(x[3][x[4]])+'</span>':'')]);});
  M.rv=rv;
  result({title:'토익 레벨테스트',score:t+'<small> / 24문항</small>',scoreTxt:'LC '+lc+' · RC '+rc,lv:L.lv,parts:[['LISTENING',lc+'/12'],['READING',rc+'/12']],
-  rows:[['지금',L.who],['목표',L.goal],['수업',L.how]],cls:L.cls});}
+  rows:[['예상 점수','약 '+(eL+eR)+'점 (LC '+eL+' · RC '+eR+')'],['지금',L.who],['목표',L.goal],['수업',L.how],['참고','24문항 축약 테스트라 실제 점수와 ±100점 차이 날 수 있어요']],cls:L.cls});}
 
 /* ============ 말하기 엔진 ============ */
 function micInit(cb){if(M.stream){cb(true);return;}if(!navigator.mediaDevices||!window.MediaRecorder){cb(false);return;}
