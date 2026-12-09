@@ -184,17 +184,6 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 #s0 .lt-steps span{display:block;font-size:15px;line-height:1.35;color:#333}
 #s0 .lt-intro p{font-size:16px;margin:0}
 @media (max-width:700px){#s0 .lt-steps{grid-template-columns:repeat(2,1fr)}}
-
-/* 12/09 14:40 대표님 「태블릿 꽉 차게 · 이름칸 잘 보이게 · 말하기 그만둬도 결과 남게」 */
-#s0.on{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
-#s0 .subj{flex:1 1 auto}
-#s0 .sc{height:100%}
-#s0 .note{margin-top:auto;padding-top:10px}
-#s0 .name{background:#FFF8E6;border:3px solid #F2B51F;border-radius:18px;padding:8px 10px 8px 8px;gap:12px;box-shadow:0 3px 0 #E8C25A}
-#s0 .name label{background:#0E7C6B;color:#fff;font-size:21px;padding:8px 16px;border-radius:12px}
-#s0 .name input{font-size:24px;font-weight:700;background:#fff;border:2px solid #E8D6A6;border-radius:12px;padding:8px 14px}
-#s0 .name input::placeholder{color:#9A8F7A;font-weight:500}
-.quitp{margin-left:10px;font:inherit;font-size:17px;font-weight:800;color:#7A6A55;background:#fff;border:2px solid #E2D6C2;border-radius:999px;padding:6px 14px;cursor:pointer}
 </style></head><body>
 
 <!-- 시작 -->
@@ -203,7 +192,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="hero lt-intro"><h1>산본글로벌어학원 레벨테스트는 <em>이렇게</em> 봅니다</h1>
   <div class="lt-steps"><div><b>① 문장</b><span>보기 중 알맞은 답을<br>손가락으로 누르기</span></div><div><b>② 🎧 듣기</b><span>소리를 듣고<br>맞는 답 고르기</span></div><div><b>③ 🎤 말하기</b><span>마이크 버튼 누르고<br>질문에 소리 내어 답하기</span></div><div><b>④ 결과</b><span>끝나면 바로<br>레벨·점수 확인</span></div></div>
   <p>듣기는 소리를 켜 주세요 · 모르는 문제는 찍지 말고 「모르겠어요」</p></div>
- <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요 · 결과지에 나와요" maxlength="12"></div>
+ <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요" maxlength="12"></div>
  <div class="grp">회화 레벨테스트 <span>문장 12 + 🎧 듣기 6 + 🎤 말하기 3 · 약 12분</span></div>
  <div class="subj">
   <button class="sc" onclick="startConv('en')"><div class="ph"><span class="fl">🇺🇸</span></div><b>영어회화</b><small>입문 · 중급 · 고급 판정<br>🎤 AI 말하기 채점</small><div class="go">시작 →</div></button>
@@ -222,7 +211,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 
 <!-- 객관식 공통 (회화·토스·오픽 1부·토익 RC 제외) -->
 <section class="scr" id="sQ">
- <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="qsub"></div><button class="quitp" onclick="quitTest()">그만하기</button></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="qsub"></div></div>
  <div class="meta"><span id="qno"></span><span class="pt" id="qpt"></span></div>
  <div class="bar"><i id="qbar"></i></div>
  <div class="qbox"><div class="qtag" id="qtag"></div><div class="qt" id="qt"></div></div>
@@ -234,7 +223,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 <section class="scr" id="sI">
  <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt" id="isub"></div></div>
  <div class="intro" id="itx"></div>
- <div class="dock"><button class="btn b2" onclick="quitTest()">‹ 그만하기</button><button class="btn b1" id="ibtn">시작 →</button></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="ibtn">시작 →</button></div>
 </section>
 
 <!-- 토익 LC -->
@@ -243,12 +232,12 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="meta"><span class="pt pL" id="lpart">Part 1</span><span class="wave" id="lwave"><i></i>듣는 중 — 한 번만 나옵니다</span></div>
  <div class="bar"><i id="lbar"></i></div>
  <div id="lbody"></div>
- <div class="dock"><button class="btn b2" onclick="quitTest()">‹ 그만하기</button><button class="btn b1" onclick="advOK()&&lcSkip()">다음 문제로 →</button></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" onclick="advOK()&&lcSkip()">다음 문제로 →</button></div>
 </section>
 
 <!-- 토익 RC -->
 <section class="scr" id="sR">
- <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">토익 레벨테스트 · READING</div><button class="quitp" onclick="quitTest()">그만하기</button></div>
+ <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">토익 레벨테스트 · READING</div></div>
  <div class="meta"><span class="pt pB" id="rpart">Part 5</span><span class="tmr" id="rtm">12:00</span><span>남은 시간 안에 자유롭게 넘나들며 푸세요</span></div>
  <div class="omr" id="omr"></div>
  <div id="rbody"></div>
@@ -269,7 +258,7 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
  <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">오픽 레벨테스트 · 자기평가</div></div>
  <div class="qbox" style="margin-top:0"><div class="qtag">실제 오픽 시작 전에도 고르는 단계입니다</div><div class="qt" style="font-size:32px">지금 내 영어 말하기에 가장 가까운 것을 고르세요</div></div>
  <div class="sa" id="sab"></div>
- <div class="dock"><button class="btn b2" onclick="quitTest()">‹ 그만하기</button><button class="btn b1" id="sanx" disabled onclick="opicTap()">다음 →</button></div>
+ <div class="dock"><button class="btn b2" onclick="home()">‹ 처음</button><button class="btn b1" id="sanx" disabled onclick="opicTap()">다음 →</button></div>
 </section>
 
 <!-- 결과 -->
@@ -505,13 +494,6 @@ function show(id){document.querySelectorAll('.scr').forEach(function(e){e.classL
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function nm(){return ($('nm').value||'').trim();}
 function home(){stopAll();$('nm').value='';show('s0');}
-/* 12/09 대표님 「중간에 그만둬도 그전까지 한 건 결과가 나와야지」 */
-function anyAns(){return M.qa&&M.qa.some(function(x){return x!==null&&x!==undefined;});}
-function quitTest(){stopAll();try{
- if(M.lc){if(Object.keys(M.lc).length+Object.keys(M.rc).length>0){M.noAI=1;toeicDone();return;}}
- else if(M.k){if(!M.cg&&anyAns()){M.cg=qScore(CONV[M.k].q,M.qa.slice(0,12));M.cl=qScore(CONV_L[M.k],M.qa.slice(12));}if(M.cg){M.rv=M.rv||[];M.recs=[];convDone(true);return;}}
- else if(M.r1||(M.qs&&anyAns())){var op=(M.mode==='opic'||M.qs===OPIC_Q);if(!M.r1)M.r1=qScore(M.qs,M.qa);M.rv=M.rv||[];M.recs=[];M.noAI=1;if(op)opicDone();else tosDone();return;}
-}catch(e){}home();}
 function stopAll(){try{$('au').pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}clearInterval(M.tk);clearInterval(M.rt);if(M.rec&&M.rec.state==='recording'){try{M.rec.stop();}catch(e){}}}
 var PTN={A:['pA','쉬운 문제 · 1점'],B:['pB','조금 어려운 문제 · 2점'],C:['pC','어려운 문제 · 3점']};
 
@@ -526,12 +508,12 @@ var ADV=0;function advOK(){var n=Date.now();if(n-ADV<900)return false;ADV=n;retu
 function qSel(i){M.qa[M.qi]=i;qDraw();setTimeout(function(){if(M.qa[M.qi]===i&&advOK())qNext();},280);}
 function qNext(){if(M.qa[M.qi]===null)return;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
 function qSkip(){M.qa[M.qi]=-1;if(M.qi<M.qs.length-1){M.qi++;qDraw();}else M.after();}
-function qPrev(){if(M.qi>0){M.qi--;qDraw();}else quitTest();}
+function qPrev(){if(M.qi>0){M.qi--;qDraw();}else home();}
 function qScore(qs,ans){var s=0,p={A:0,B:0,C:0},w={A:1,B:2,C:3};qs.forEach(function(x,i){if(ans[i]===x[3]){s+=w[x[0]];p[x[0]]++;}});return {s:s,p:p};}
 function band(s){return s<=9?0:(s<=17?1:2);}
 
 /* ---- 결과 화면 ---- */
-function result(o){if(M.noAI){M.noAI=0;o.ai=null;o.tch=o.tch||'';o.rows=(o.rows||[]).map(function(r){return /AI|말하기/.test(r[1])?[r[0],'중간에 그만둠 — 여기까지 푼 문제만 채점']:r;});}M.res=o;$('zfoot').textContent=(o.ai?'말하기 등급은 AI가 녹음을 끝까지 받아쓰고 3번 채점한 가운데 값으로 정한 근사치입니다.':'결과는 참고용이며, 첫 수업 후 반을 다시 맞춰 드립니다.')+' · 031-466-6969';$('zsub').textContent=o.title+' 결과';$('zname').textContent=(nm()?nm()+' 님 · ':'')+o.title;
+function result(o){M.res=o;$('zfoot').textContent=(o.ai?'말하기 등급은 AI가 녹음을 끝까지 받아쓰고 3번 채점한 가운데 값으로 정한 근사치입니다.':'결과는 참고용이며, 첫 수업 후 반을 다시 맞춰 드립니다.')+' · 031-466-6969';$('zsub').textContent=o.title+' 결과';$('zname').textContent=(nm()?nm()+' 님 · ':'')+o.title;
  $('zscore').innerHTML=o.score;$('zlv').textContent=o.lv;$('zparts').className='parts'+(o.parts.length===2?' two':'');
  $('zparts').innerHTML=o.parts.map(function(p){return '<div>'+p[0]+'<b>'+p[1]+'</b></div>';}).join('');
  $('zrows').innerHTML=o.rows.map(function(r){return '<div class="rw"><b>'+r[0]+'</b><span>'+r[1]+'</span></div>';}).join('');
@@ -667,24 +649,24 @@ function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo')
  $('sleft').innerHTML=T.left||'<div class="read" style="font-size:24px">질문을 잘 들어 주세요.<br><br><span style="color:var(--sub);font-size:20px">실제 오픽처럼 질문은 글로 나오지 않습니다. 처음 5초 안에 한 번 더 들을 수 있습니다.</span></div>';
  $('srd').innerHTML=M.mic?'':'<div class="rd" style="color:var(--sub)">마이크 허용이 안 되어 녹음 없이 진행합니다</div>';
  $('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';$('snum').className='num';
- $('sdock').innerHTML='<button class="btn b2" onclick="quitTest()">그만하기</button>';
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>';
  if(T.say&&!T.mp3){var go=false,nx=function(){if(go)return;go=true;beepThen(function(){prep(T.prep,T.sp);});};try{var u=new SpeechSynthesisUtterance(T.say);u.lang=T.lang;u.rate=T.lang==='en-US'?0.92:0.85;u.volume=Math.min(1,VOL.v);var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-')===T.lang;});if(vs[0])u.voice=vs[0];u.onend=nx;u.onerror=nx;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(nx,Math.max(6000,T.say.length*(T.lang==='en-US'?90:260)));}catch(e){nx();}return;}
  var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){au.onended();});}
 function beepThen(f){var au=$('au');au.onended=function(){au.onended=null;f();};au.src='lt/beep.mp3';au.play().catch(function(){f();});}
 function prep(p,s){var n=p;M.prepS=s;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
- $('sdock').innerHTML='<button class="btn b2" onclick="quitTest()">그만하기</button><button class="btn b1" onclick="prepSkip()">준비 끝 · 바로 말하기 →</button>';
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button><button class="btn b1" onclick="prepSkip()">준비 끝 · 바로 말하기 →</button>';
  M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0){clearInterval(M.tk);beepThen(function(){speak(s);});}},1000);}
 function prepSkip(){clearInterval(M.tk);beepThen(function(){speak(M.prepS);});}
 function speak(s){var n=s;$('sst').textContent='말하기 — 지금 말하세요';$('snum').className='num rec';$('snum').textContent=n;
  if(M.mic){$('srd').innerHTML='<div class="rd"><i></i>녹음 중</div>';recStart();}
- $('sdock').innerHTML='<button class="btn b2" onclick="quitTest()">그만하기</button><button class="btn bR" onclick="speakEnd()">답변 끝 ✓</button>';
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button><button class="btn bR" onclick="speakEnd()">답변 끝 ✓</button>';
  clearInterval(M.tk);M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0)speakEnd();},1000);}
 function speakEnd(){clearInterval(M.tk);recStop(function(){M.si++;if(M.si<M.sp.length)spTask();else M.spDone();});}
 function recStart(){M.chunks=[];try{M.rec=new MediaRecorder(M.stream);M.rec.ondataavailable=function(e){if(e.data.size)M.chunks.push(e.data);};M.rec.start();}catch(e){M.rec=null;}}
 function recStop(cb){var T=M.sp[M.si];if(M.rec&&M.rec.state==='recording'){M.rec.onstop=function(){var b=new Blob(M.chunks,{type:M.rec.mimeType||'audio/webm'});M.recs.push([T.q,URL.createObjectURL(b),b]);cb();};M.rec.stop();}else{M.recs.push([T.q,null]);cb();}}
 /* 오픽: 5초 안에 다시 듣기 1회 → 최대 2분 */
 function opicWait(){var n=5,T=M.sp[M.si];M.replayed=M.replayed||{};$('sst').textContent='다시 듣기 가능';$('snum').textContent=n;
- $('sdock').innerHTML='<button class="btn b2" onclick="quitTest()">그만하기</button>'+(M.replayed[M.si]?'':'<button class="btn b3" onclick="opicReplay()">🔁 한 번 더 듣기</button>')+'<button class="btn b1" onclick="opicGo()">바로 답하기 →</button>';
+ $('sdock').innerHTML='<button class="btn b2" onclick="home()">그만하기</button>'+(M.replayed[M.si]?'':'<button class="btn b3" onclick="opicReplay()">🔁 한 번 더 듣기</button>')+'<button class="btn b1" onclick="opicGo()">바로 답하기 →</button>';
  clearInterval(M.tk);M.tk=setInterval(function(){n--;$('snum').textContent=Math.max(n,0);if(n<=0)opicGo();},1000);}
 function opicReplay(){clearInterval(M.tk);M.replayed[M.si]=1;var au=$('au');$('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';au.currentTime=0;au.onended=function(){au.onended=null;opicGo();};au.play().catch(function(){opicGo();});}
 function opicGo(){clearInterval(M.tk);speak(120);}
