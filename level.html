@@ -175,13 +175,23 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 #s0 .sc b{font-size:30px}#s0 .sc small{font-size:17px;line-height:1.4}#s0 .sc .go{padding:11px;font-size:21px;margin-top:4px}
 #s0 .note{font-size:17px;margin-top:10px}
 #s0 .sc .go{margin-top:auto}
+
+/* 12/09 대표님 「맨 처음 레벨테스트 구성·듣기·말하기·방법 문구」 */
+#s0 .lt-intro h1{font-size:28px;margin:0 0 8px}
+#s0 .lt-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 8px}
+#s0 .lt-steps>div{background:#fff;border:2px solid #CFE7E2;border-radius:14px;padding:8px 6px;text-align:center}
+#s0 .lt-steps b{display:block;font-size:20px;color:#0E7C6B;margin-bottom:3px}
+#s0 .lt-steps span{display:block;font-size:15px;line-height:1.35;color:#333}
+#s0 .lt-intro p{font-size:16px;margin:0}
+@media (max-width:700px){#s0 .lt-steps{grid-template-columns:repeat(2,1fr)}}
 </style></head><body>
 
 <!-- 시작 -->
 <section class="scr on" id="s0">
  <div class="top"><span class="brand"><img src="img/sga_logo.png" alt="SGA"><b>산본글로벌어학원</b></span><div class="tt">태블릿 레벨테스트</div></div>
- <div class="hero"><h1>종이 대신 <em>태블릿으로</em>, 바로 결과까지</h1>
-  <p>보고 싶은 시험을 고르세요. 답은 손가락으로 누르면 됩니다.<br>모르는 문제는 찍지 말고 「모르겠어요」를 눌러 주세요.</p></div>
+ <div class="hero lt-intro"><h1>산본글로벌어학원 레벨테스트는 <em>이렇게</em> 봅니다</h1>
+  <div class="lt-steps"><div><b>① 문장</b><span>보기 중 알맞은 답을<br>손가락으로 누르기</span></div><div><b>② 🎧 듣기</b><span>소리를 듣고<br>맞는 답 고르기</span></div><div><b>③ 🎤 말하기</b><span>마이크 버튼 누르고<br>질문에 소리 내어 답하기</span></div><div><b>④ 결과</b><span>끝나면 바로<br>레벨·점수 확인</span></div></div>
+  <p>듣기는 소리를 켜 주세요 · 모르는 문제는 찍지 말고 「모르겠어요」</p></div>
  <div class="name"><label>이름</label><input id="nm" placeholder="이름을 적어 주세요" maxlength="12"></div>
  <div class="grp">회화 레벨테스트 <span>문장 12 + 🎧 듣기 6 + 🎤 말하기 3 · 약 12분</span></div>
  <div class="subj">
@@ -579,7 +589,11 @@ function aiGrade(test){if(!LT_API||!M.recs||!M.recs.some(function(r){return r[2]
   api({act:'patch',id:id,f:{ai:(g.level||'')+(g.score?' ('+g.score+'점)':''),sum:g.summary||'',items:(g.items||[]).map(function(x){return x.q+' '+x.score+'/'+x.max;}).join(' · ')}});});}
 
 /* ============ 회화 ============ */
-function startConv(k){var C=CONV[k];M={k:k};var Q=C.q.concat(CONV_L[k]);try{speechSynthesis.getVoices();}catch(e){}
+function startConv(k){var C=CONV[k];try{speechSynthesis.getVoices();}catch(e){}
+ $('isub').textContent=C.name+' 레벨테스트';
+ $('itx').innerHTML='<b>'+C.name+' 레벨테스트는 이렇게 진행됩니다</b> (약 12분)<br><br><b>① 문장 12문항</b> — 알맞은 답을 손가락으로 누르세요<br><b>② 🎧 듣기 6문항</b> — 소리를 듣고 알맞은 대답을 고르세요 (「한 번 더 듣기」 1회 가능)<br><b>③ 🎤 말하기 3문항</b> — 「삐」 소리 뒤에 소리 내어 답하세요 (AI 채점)<br><br>소리를 켜 주세요. 모르는 문제는 찍지 말고 「모르겠어요」를 눌러 주세요.';
+ $('ibtn').textContent='시작 →';$('ibtn').onclick=function(){startConv2(k);};show('sI');}
+function startConv2(k){var C=CONV[k];M={k:k};var Q=C.q.concat(CONV_L[k]);
  quiz(C.name+' 레벨테스트 · 1부',C.tag,Q,function(){try{speechSynthesis.cancel();}catch(e){}
   M.cg=qScore(C.q,M.qa.slice(0,12));M.cl=qScore(CONV_L[k],M.qa.slice(12));M.rv=rvFrom(Q,M.qa,function(i){return i<12?(i+1)+'번':'듣기 '+(i-11)+'번';});
   $('isub').textContent=C.name+' 레벨테스트';
