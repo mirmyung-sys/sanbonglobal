@@ -5971,11 +5971,14 @@ var SGA_HIT_SRV='https://script.google.com/macros/s/AKfycbwy-G2PpY6cGNwJSjCarp06
    쿠키 없이 보내는 fetch 로 바꿨습니다. 날짜 함수 이름도 다른 기능의 _sgDay(2026-10-19 형식)와 겹쳐 _sgVDay 로 분리했습니다. */
 function sgaHitsLoad(cb){
  if(SGA_HITS){ if(cb)cb(); return; }
- var done=false;function fin(d){var ok=d&&typeof d==='object'&&Object.keys(d).length;if(done&&!ok)return;if(done&&ok){SGA_HITS=d;if(cb)cb();return;}done=true;SGA_HITS=d||{};if(cb)cb();}
+ /* 12/09 20:07 대표님 「20초 이상 걸려? 왜」 — 서버(구글 Apps Script) 응답이 20초대라, 이 브라우저에 지난번 숫자를 저장해 두고 열자마자 먼저 보여 준 뒤 새 숫자가 오면 바꿉니다 */
+ var got=false,c=null;try{c=JSON.parse(localStorage.getItem('sga_hits_c')||'null');}catch(e){}
+ if(c&&typeof c==='object'&&Object.keys(c).length){SGA_HITS=c;got=true;try{if(cb)cb();}catch(e){}}
+ function fresh(d){if(d&&typeof d==='object'&&Object.keys(d).length){SGA_HITS=d;try{localStorage.setItem('sga_hits_c',JSON.stringify(d));}catch(e){}try{if(cb)cb();}catch(e){}got=true;}}
  try{
-  fetch(SGA_HIT_SRV+'?action=hits',{credentials:'omit'}).then(function(r){return r.json();}).then(fin).catch(function(){fin({});});
-  setTimeout(function(){fin({});},6000);/* 12/09 PC 조회수 안 보임 — 서버 응답이 6초를 넘으면 빈 값으로 끝났음. 늦게 온 값도 받아서 다시 그림 */
- }catch(e){ fin({}); }
+  fetch(SGA_HIT_SRV+'?action=hits',{credentials:'omit'}).then(function(r){return r.json();}).then(fresh).catch(function(){});
+  setTimeout(function(){if(!got){SGA_HITS=SGA_HITS||{};if(cb)cb();}},6000);
+ }catch(e){ if(!got){SGA_HITS={};if(cb)cb();} }
 }
 /* 2026-12-03 대표님 「우리도 새로고침 하면 늘어나게 · 조회수 나오게」 — 글·페이지 조회수는 열 때마다(새로고침 포함) +1. 방문자(명)만 브라우저당 하루 1번. 푸터에 오늘 조회수 표시 */
 (function(){try{var q=location.search;if(/[?&]staff=1/.test(q))localStorage.setItem('sga_staff','1');if(/[?&]staff=0/.test(q))localStorage.removeItem('sga_staff');}catch(e){}})();
@@ -16130,6 +16133,13 @@ function staffPage(){
 /* ===== 학원 갤러리 (2026-09-04 대표님 지시) =====
    실제 학원 사진입니다. 눌러서 크게 보고 좌우로 넘길 수 있습니다. */
 var GALLERY=[
+ ['hall_13','커피 · 차 코너'],
+ ['hall_14','과정 안내 게시판'],
+ ['hall_16','상담 데스크'],
+ ['hall_17','상담 · 대기 공간'],
+ ['hall_18','소규모 회화 강의실'],
+ ['hall_19','회화 강의실'],
+ ['hall_20','시험대비 강의실'],
  ['hall_01','로비'],
  ['hall_02','상담 데스크'],
  ['hall_03','복도'],
@@ -16146,12 +16156,15 @@ var GALLERY=[
 var _glI=0;
 function galleryPage(){
  var cells=GALLERY.map(function(g,i){
-  return '<div class="gl-c" onclick="glOpen('+i+')"><img src="img/'+g[0]+'.jpg?v=1202e" alt="'+g[1]+'" loading="lazy"><em>'+g[1]+'</em></div>';
+  return '<div class="gl-c" onclick="glOpen('+i+')"><img src="img/'+g[0]+'.jpg?v=1209h" alt="'+g[1]+'" loading="lazy"><em>'+g[1]+'</em></div>';
  }).join('');
  return _pgHero('img/hall_01.jpg?v=1012','GALLERY · 학원 둘러보기','학원 내부 사진',
   '보정 없는 <b>실제 사진</b>',
   'linear-gradient(120deg,#C81F2B,#0B5E53)')
  +KPI([[String(GALLERY.length),'장'],['9','강의실'],['7층','롯데프라자']])
+ +'<div class="op-h">학원 둘러보기 영상</div>'
+ +'<div class="op-hs">입구부터 강의실까지 41초 · 2026년 12월 촬영</div>'
+ +'<div style="max-width:420px;margin:0 auto 26px"><video src="media/gallery_tour.mp4?v=1209h" poster="img/gallery_tour.jpg?v=1209h" controls playsinline muted preload="metadata" style="width:100%;border-radius:16px;display:block;background:#f4efea;box-shadow:0 4px 18px rgba(120,80,40,.15)"></video></div>'
  +'<div class="op-h">강의실과 복도</div>'
  +'<div class="op-hs">누르면 크게 보입니다.</div>'
  +'<div class="gl-grid">'+cells+'</div>'
@@ -16171,7 +16184,7 @@ function glPaint(){
  var g=GALLERY[_glI];
  d.innerHTML='<button class="x" onclick="glClose()" aria-label="닫기">✕</button>'
   +'<button class="nv l" onclick="glNav(-1)" aria-label="이전">‹</button>'
-  +'<img src="img/'+g[0]+'.jpg?v=1202e" alt="'+g[1]+'">'
+  +'<img src="img/'+g[0]+'.jpg?v=1209h" alt="'+g[1]+'">'
   +'<button class="nv r" onclick="glNav(1)" aria-label="다음">›</button>'
   +'<div class="cap">'+g[1]+' <span style="color:#8a93aa">('+(_glI+1)+' / '+GALLERY.length+')</span></div>';
 }
@@ -24696,7 +24709,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1209f';
+var V='?v=1209h';
 function IM(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(10,81,72,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 10px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타니이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
