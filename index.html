@@ -5590,6 +5590,7 @@ function sgdPaint(){
   <a class="qcard" href="#" onclick="sgShop();return false;"><span class="qi"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M9 8h6M9 12h4"/></svg></span>아키 AI 강의실</a>
   <a class="qcard" href="#" onclick="openPage('이벤트혜택');return false;"><span class="qi"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="1.5"/><path d="M4 13h16M12 9v11"/><path d="M12 9c-2.5-4-6.5-1.5-3.5.5M12 9c2.5-4 6.5-1.5 3.5.5"/></svg></span>이벤트·혜택</a>
   <a class="qcard" href="#" onclick="openPage('전체시간표');return false;"><span class="qi"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/></svg></span>전체 시간표</a>
+  <a class="qcard" href="#" onclick="openPage('강의날짜');return false;"><span class="qi"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><circle cx="12" cy="15" r="2.2"/></svg></span>강의 날짜</a>
   <a class="qcard" href="#" onclick="openPage('강사소개');return false;"><span class="qi"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c0-3.8 3-6 6.5-6s6.5 2.2 6.5 6"/></svg></span>강사 소개</a>
   <a class="qcard" href="#" onclick="openPage('오시는길');return false;"><span class="qi"><svg viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11A6.5 6.5 0 0 0 5.5 10c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="9.5" r="2.4"/></svg></span>오시는 길</a>
 </div>
@@ -5970,10 +5971,10 @@ var SGA_HIT_SRV='https://script.google.com/macros/s/AKfycbwy-G2PpY6cGNwJSjCarp06
    쿠키 없이 보내는 fetch 로 바꿨습니다. 날짜 함수 이름도 다른 기능의 _sgDay(2026-10-19 형식)와 겹쳐 _sgVDay 로 분리했습니다. */
 function sgaHitsLoad(cb){
  if(SGA_HITS){ if(cb)cb(); return; }
- var done=false;function fin(d){if(done)return;done=true;SGA_HITS=d||{};if(cb)cb();}
+ var done=false;function fin(d){var ok=d&&typeof d==='object'&&Object.keys(d).length;if(done&&!ok)return;if(done&&ok){SGA_HITS=d;if(cb)cb();return;}done=true;SGA_HITS=d||{};if(cb)cb();}
  try{
   fetch(SGA_HIT_SRV+'?action=hits',{credentials:'omit'}).then(function(r){return r.json();}).then(fin).catch(function(){fin({});});
-  setTimeout(function(){fin({});},6000);
+  setTimeout(function(){fin({});},6000);/* 12/09 PC 조회수 안 보임 — 서버 응답이 6초를 넘으면 빈 값으로 끝났음. 늦게 온 값도 받아서 다시 그림 */
  }catch(e){ fin({}); }
 }
 /* 2026-12-03 대표님 「우리도 새로고침 하면 늘어나게 · 조회수 나오게」 — 글·페이지 조회수는 열 때마다(새로고침 포함) +1. 방문자(명)만 브라우저당 하루 1번. 푸터에 오늘 조회수 표시 */
@@ -20469,6 +20470,15 @@ function sgxHubPage(){
 }
 
 try{ PAGES['아키모의고사']=sgxHubPage; PAGES['AI모의고사']=sgxHubPage; }catch(e){}
+/* 2026-12-09 20:00 대표님 「저걸 강의 날짜 창 만들어서 거기에 넣어줘」 — 2027년 1·2월 반별 개강·종강·휴강 달력 */
+function calDatePage(){var im=function(k,t){return '<img src="img/'+k+'.jpg?v=1209f" alt="'+t+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 4px 18px rgba(120,80,40,.15);margin:0 auto 22px">';};
+ return '<div style="max-width:720px;margin:0 auto;padding:22px 14px 40px">'
+ +'<h2 style="text-align:center;font-size:26px;font-weight:900;margin:4px 0 6px">2027년 강의 날짜</h2>'
+ +'<p style="text-align:center;color:#6b5d52;font-weight:700;margin:0 0 18px">반별 개강일 · 종강일 · 휴강일을 달력으로 확인하세요</p>'
+ +im('cal_202701','2027년 1월 반별 개강·종강 달력')+im('cal_202702','2027년 2월 반별 개강·종강 달력')
+ +'<div style="text-align:center;margin-top:8px"><a href="#" onclick="openPage(\'전체시간표\');return false;" style="display:inline-block;background:#E8553D;color:#fff;font-weight:900;padding:12px 22px;border-radius:30px;text-decoration:none">전체 시간표 보기 ›</a></div></div>';}
+try{ PAGES['강의날짜']=calDatePage; PAGES['강의 날짜']=calDatePage; }catch(e){}
+
 
 </script>
 
@@ -23652,6 +23662,7 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
   <a class="rl-kk" href="https://pf.kakao.com/_xbxkCFX/chat" target="_blank" rel="noopener">💬 카톡 상담</a>
   <button type="button" class="rl-it" onclick="openPage('레벨테스트')"><i>📊</i>내 레벨<br>5분 진단</button>
   <button type="button" class="rl-it" onclick="openPage('전체시간표')"><i>🗓️</i>전체<br>시간표</button>
+  <button type="button" class="rl-it" onclick="openPage('강의날짜')"><i>📅</i>강의<br>날짜</button>
   <button type="button" class="rl-it" onclick="openPage('무료청강')"><i>🎧</i>첫 수업<br>무료 청강</button>
  </div>
  <a class="rl-ws" href="https://mirmyung-sys.github.io/webshowroom/" target="_blank" rel="noopener" aria-label="웹쇼룸 — 우리가 만든 홈페이지 구경하기"><iframe data-src="https://mirmyung-sys.github.io/webshowroom/" title="웹쇼룸 미리보기" tabindex="-1" aria-hidden="true"></iframe><em><b>웹쇼룸 ▶</b>업종별 홈페이지<br>구경하기</em></a>
@@ -24685,7 +24696,7 @@ try{ PAGES['AI예상문제']=aiqPage; PAGES['AI문제풀이예상문제']=aiqPag
 <script src="sga-guide.js?v=1122c"></script><script src="nop.js?v=1122"></script><script id="sga1201">
 /* 2026-12-01 대표님 「과목 누르면 강사 6장 + 시간표」 「팝업 겨울방학 특강·올프리패스권 두 개만」 「동글이·당근 모임 전부 내려」 */
 (function(){
-var V='?v=1209e';
+var V='?v=1209f';
 function IM(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 22px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 4px 18px rgba(10,81,72,.12)"></div>';}
 function IMT(k,alt){return '<div style="max-width:100%;width:100%;margin:0 auto 10px"><img src="img/'+k+'.jpg'+V+'" alt="'+alt+'" loading="lazy" style="width:100%;height:auto;display:block;border-radius:10px"></div>';}
 var TN={syj:'송윤정',elly:'엘리 킴',viv:'김현정(Vivienne)',deb:'최자운(Deborah)',jer:'제롤린(Jerollyn)',kate:'케이티(Kate)',may:'권미화(May)',kelly:'켈리(KELLY)',kmj:'김민정',tanai:'타니이 치토세',mihiro:'조미히로',seo:'서정아',momo:'나카무라 모모코',ha:'하홍금',hyun:'현지인',oh:'오금한'};
