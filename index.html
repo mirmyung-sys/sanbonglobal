@@ -7116,7 +7116,7 @@ var _cuI=0;
 function curPage(){
  _cuI=0;
  var tabs=CURR.map(function(g){ return '<a href="#" data-k="'+g.k+'" class="'+(g.k==='en'?'on':'')+'" style="--cc:'+g.c+'" onclick="curJump(\''+g.k+'\');return false;">'+g.t+'</a>'; }).join('');
- var sl=CUSL.map(function(x,i){ var v=(x.m[0]==='cur_en_book')?'1023b':'1202f';
+ var sl=CUSL.map(function(x,i){ var v=(x.m[0]==='cur_en_book')?'1023b':'1211t';
    return '<figure class="cu-sl" data-k="'+x.g.k+'"><div class="cu-tag" style="background:'+x.g.c+'">'+x.g.t+'</div>'
     +'<a href="#" onclick="curZoom(\'img/'+x.m[0]+'.jpg?v='+v+'\',\''+x.m[1]+'\');return false;"><img src="img/'+x.m[0]+'.jpg?v='+v+'" alt="'+x.m[1]+'"'+(i>1?' loading="lazy"':'')+'></a>'
     +'<figcaption>'+x.m[1]+' <span>🔍 누르면 크게</span></figcaption></figure>'; }).join('');
@@ -10653,29 +10653,29 @@ var AIB=[
  {k:'시험대비반',en:'TEST PREP',subs:[
   {k:'토익',en:'TOEIC',steps:[
      {s:'문법',en:'GRAMMAR · PART 5-6',no:'01',img:'tc_basic',u:40,ev:true,price:120000,off:30000,
-      lv:'RC 495점',
+      lv:'목표 600~650',
       toc:['Part 5 · 품사 자리 — 해석 없이 10초','Part 5 · 시제 — 시간 부사가 답을 정합니다','Part 5 · 수 일치 — 주어만 찾으면 끝','Part 5 · 능동태 vs 수동태','Part 5 · 대명사 — 격만 보면 됩니다','Part 5 · 전치사 by·until·within·during','Part 5 · 접속사 vs 전치사 (because vs because of)','Part 5 · 관계대명사 who·which·whose','Part 5 · to부정사와 동명사','Part 5 · 비교급·최상급','Part 5 · 가정법 — should 도치까지','Part 5 · 부사 어휘 — 자리별 단골','Part 5 · 동사 어휘 콜로케이션','Part 5 · 명사 어휘 콜로케이션','Part 5 · 형용사 어휘 콜로케이션','Part 5 · 헷갈리는 짝 (rise/raise·lend/borrow)','Part 6 · 문맥 시제 고르기','Part 6 · 접속부사 (however·therefore)','Part 6 · 어휘 — 앞뒤 문장이 답','Part 6 · 문장 넣기 — 대명사·연결어 단서','Part 7 · 문제 먼저, 지문은 나중에','Part 7 · 주제·목적 — 첫 두 줄','Part 7 · 세부사항 — 키워드 스캔','Part 7 · 패러프레이징 사전 1','Part 7 · 패러프레이징 사전 2','Part 7 · NOT 문제 — 소거법','Part 7 · 추론 — 근거 없는 상상 금지','Part 7 · 동의어 문제','Part 7 · 화자 의도 문제','Part 7 · 문장 삽입 위치','Part 7 · 이메일·공지 유형','Part 7 · 기사·광고 유형','Part 7 · 문자 대화·채팅 유형','Part 7 · 이중 지문 — 연계 문제','Part 7 · 삼중 지문 — 표와 본문 연결','실전 세트 1 — Part 5 15문항','실전 세트 2 — Part 6 한 지문','실전 세트 3 — Part 7 단일 지문','실전 세트 4 — Part 7 이중 지문','파이널 — 시험 전날 체크리스트'],
       d:'Part 5·6·7을 시험 순서 그대로. 문법 20과 + 어휘·독해 20과, <b>해석하지 않고 푸는 법</b>부터 잡습니다.',
       li:['실제 시험 형식 (A)(B)(C)(D) 그대로','문항마다 함정까지 해설','틀린 유형만 다시 뽑아 줍니다','학원 수강생은 무료']},
      {s:'초급 LC',en:'BASIC LC · PART 1-4',no:'02',img:'tc_lc',u:20,ev:true,price:120000,off:30000,
-      lv:'LC 495점',
+      lv:'목표 600~650',
       toc:['Part 1 — 사람 사진은 is ~ing','Part 1 — 사물 사진은 has been p.p.','Part 1 — 유사 발음·연상 함정','Part 2 — 첫 단어가 반','Part 2 — Where·When·Who','Part 2 — What·Which·How','Part 2 — Why','Part 2 — Yes/No 의문문과 대체 표현','Part 2 — 제안·부탁','Part 2 — 선택 의문문','Part 2 — 평서문과 부가의문문','Part 2 — 간접 응답·되묻기','Part 3 — 문제 먼저 읽기','Part 3 — 주제·장소·직업','Part 3 — 세부사항·요청','Part 3 — 패러프레이징','Part 3 — 의도 파악','Part 4 — 담화 종류별 첫 문장','Part 4 — 숫자·시간·순서','Part 4 — 시각 자료 연계'],
       d:'원어민 음성으로 듣고 바로 풉니다. Part 2 의문사 훈련부터 Part 3·4 패러프레이징까지 — <b>0.75배속으로 늦춰 듣고, 1.2배속으로 귀를 키웁니다.</b>',
       li:['모든 문제 원어민 음성 재생','0.75 · 1.2배속 훈련','유사 발음 함정 집중 훈련','학원 수강생은 무료']},
      {s:'초급 RC',en:'BASIC RC · PART 5-7',no:'03',img:'tc_rc',u:20,price:49000,off:24500,
-      lv:'RC 400~495',
+      lv:'목표 600~650',
       d:'문법을 끝낸 뒤 <b>실제 지문에 적용</b>하는 단계입니다. Part 5 어휘, Part 6 문맥, Part 7 짧은 지문까지. 준비 중입니다.',
       li:['하루 한 과 · 3분이면 끝','문항마다 왜 틀렸는지 설명','틀린 유형만 다시 뽑아 줍니다','학원 수강생은 무료']},
      {s:'중급 LC',en:'MIDDLE LC · PART 3-4',no:'04',img:'tc_mlc',u:20,price:49000,off:24500,
-      lv:'LC 400~495',
+      lv:'목표 700~800',
       d:'Part 3·4 긴 대화와 담화. <b>문제를 먼저 읽고 들으면서 답을 고르는</b> 속도를 만듭니다. 준비 중입니다.',
       li:['모든 문제 원어민 음성 재생','0.75 · 1.2배속 훈련','패러프레이징 집중 훈련','학원 수강생은 무료']},
      {s:'중급 RC',en:'MIDDLE RC · PART 7',no:'05',img:'tc_mid',u:20,price:49000,off:24500,
-      lv:'RC 독해 700~800',
+      lv:'목표 700~800',
       d:'Part 7 독해. 지문을 다 읽지 않고 바꿔 쓴 표현만 찾는 훈련입니다. 준비 중입니다.',
       li:['하루 한 과 · 3분이면 끝','문항마다 왜 틀렸는지 설명','틀린 유형만 다시 뽑아 줍니다','학원 수강생은 무료']},
      {s:'실전',en:'MOCK TEST · LC+RC',no:'06',img:'tc_real',u:12,price:49000,off:24500,
-      lv:'토익 대비',
+      lv:'목표 800~990',
       d:'LC+RC 하프 모의고사. 준비 중입니다.',
       li:['하루 한 과 · 3분이면 끝','문항마다 왜 틀렸는지 설명','틀린 유형만 다시 뽑아 줍니다','학원 수강생은 무료']}
    ]},
@@ -25016,6 +25016,6 @@ w.parentNode.insertBefore(s,w);return true;}var n=0,i=setInterval(function(){if(
 <style id="hshWinter">/* 2026-12-11 메인 카드뉴스 1페이지 = 겨울방학 특강 전체시간표 통짜 이미지 */.hsh-g>.hsh-c:first-child,.hsh-g>.hsh-c:nth-child(2){display:block!important}.hsh-g>.hsh-c:first-child{grid-column:1/-1;aspect-ratio:1600/699;min-height:0!important;padding:0!important;background-size:cover!important;background-position:center!important;background-color:#EAF7F4!important;animation:none!important;border-radius:14px!important;box-shadow:0 10px 24px rgba(14,124,118,.25)!important}.hsh-g>.hsh-c:first-child>*{display:none!important}.hsh-g>.hsh-c:first-child::after{display:none!important}.hsh-g>.hsh-c:nth-child(2){grid-column:span 2;aspect-ratio:1080/1350!important;min-height:0!important;padding:0!important;background-size:cover!important;background-position:center!important;background-color:#FFF6E4!important;animation:none!important}.hsh-g>.hsh-c:nth-child(2)>*{display:none!important}.hsh-g>.hsh-c:nth-child(2)::after{display:none!important}</style>
 <!-- 2026-12-11 16:28 대표님 「전체적으로 눈이 오게 해줘」 — 화면 전체 눈 내림(클릭 막지 않음) -->
 <canvas id="sgSnowAll" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8999"></canvas>
-<script id="sgSnowAllJs">(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('sgSnowAll');if(!c)return;var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[],N;function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);N=W<700?45:90;while(F.length<N)F.push(mk(true));F.length=N;}function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:1.2+Math.random()*3.2,s:.4+Math.random()*1.1,w:Math.random()*6.28,ws:.008+Math.random()*.02,o:.55+Math.random()*.45}}rs();addEventListener('resize',rs);function f(){if(!document.hidden){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var p=F[i];p.y+=p.s;p.w+=p.ws;p.x+=Math.sin(p.w)*.6;if(p.y>H+10){F[i]=mk(false);continue}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(255,255,255,'+p.o+')';x.shadowColor='rgba(120,170,165,.55)';x.shadowBlur=4;x.fill();}}requestAnimationFrame(f)}requestAnimationFrame(f);}catch(e){}})();</script>
+<script id="sgSnowAllJs">(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var c=document.getElementById('sgSnowAll');if(!c)return;var x=c.getContext('2d'),W,H,D=Math.min(window.devicePixelRatio||1,2),F=[],N;function rs(){W=innerWidth;H=innerHeight;c.width=W*D;c.height=H*D;x.setTransform(D,0,0,D,0,0);N=W<700?110:240;while(F.length<N)F.push(mk(true));F.length=N;}function mk(a){return{x:Math.random()*W,y:a?Math.random()*H:-10,r:1.4+Math.random()*4.2,s:.7+Math.random()*1.6,w:Math.random()*6.28,ws:.008+Math.random()*.02,o:.55+Math.random()*.45}}rs();addEventListener('resize',rs);function f(){if(!document.hidden){x.clearRect(0,0,W,H);for(var i=0;i<F.length;i++){var p=F[i];p.y+=p.s;p.w+=p.ws;p.x+=Math.sin(p.w)*.6;if(p.y>H+10){F[i]=mk(false);continue}x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle='rgba(255,255,255,'+p.o+')';x.shadowColor='rgba(120,170,165,.55)';x.shadowBlur=4;x.fill();}}requestAnimationFrame(f)}requestAnimationFrame(f);}catch(e){}})();</script>
 </body>
 </html>
