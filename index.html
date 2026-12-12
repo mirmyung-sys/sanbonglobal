@@ -5480,6 +5480,81 @@ sgLb.i=0;
   <button class="hero-arw prev" id="slPrev" aria-label="이전 광고">‹</button><button class="hero-arw next" id="slNext" aria-label="다음 광고">›</button><span id="slNum" hidden></span>
   <div class="hdots" id="hdots"></div>
 </section>
+
+<!-- 2026-12-12 대표님 「아키 AI 강의실 메인에 누르지 않아도 자동으로」 — 산타·스픽 벤치마킹 -->
+<style>
+.akd{max-width:460px;margin:0 auto;padding:18px 14px 22px;background:#fffaf3}
+.akd-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.akd-live{background:#e8473c;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.45}}
+.akd-t{font-size:19px;font-weight:900;color:#1f6f6b}
+.akd-s{font-size:13px;color:#7a6a58;margin:-4px 0 12px}
+.akd-tabs{display:flex;gap:6px;margin-bottom:10px}
+.akd-tab{flex:1;text-align:center;font-size:13px;font-weight:800;padding:7px 0;border-radius:10px;background:#f1e9dc;color:#8a7a66;transition:.3s}
+.akd-tab.on{background:linear-gradient(90deg,#2a9d8f,#c9a227);color:#fff}
+.akd-card{background:#fff;border:2px solid #e7dcc8;border-radius:18px;padding:14px;min-height:400px;position:relative;box-shadow:0 6px 18px rgba(120,90,40,.10)}
+.akd-q{font-size:15px;line-height:1.5;color:#2b211c;font-weight:600;min-height:68px}
+.akd-tag{display:inline-block;font-size:11px;font-weight:800;color:#2a9d8f;background:#e6f4f1;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.akd-o{margin-top:8px;display:grid;gap:6px}
+.akd-op{font-size:14px;padding:8px 10px;border-radius:10px;background:#faf5ec;border:1.5px solid #eee2cf;color:#3a2e26;transition:.35s}
+.akd-op.ok{background:#e6f4f1;border-color:#2a9d8f;color:#155e57;font-weight:800}
+.akd-op.ok:after{content:' ✓ 정답';color:#2a9d8f}
+.akd-bub{display:flex;gap:8px;align-items:flex-start;margin-top:12px;opacity:0;transform:translateY(6px);transition:.4s}
+.akd-bub.on{opacity:1;transform:none}
+.akd-bub img{width:46px;height:46px;border-radius:50%;flex:none;border:2px solid #f3c9c0}
+.akd-say{background:#fff3ea;border-radius:4px 14px 14px 14px;padding:9px 11px;font-size:14px;line-height:1.5;color:#3a2e26}
+.akd-say b{color:#e8473c}
+.akd-bar{height:4px;background:#f1e9dc;border-radius:4px;margin-top:12px;overflow:hidden}
+.akd-bar i{display:block;height:100%;width:0;background:#2a9d8f}
+.akd-go{display:block;margin-top:12px;text-align:center;background:#e8473c;color:#fff;font-weight:900;font-size:15px;padding:12px;border-radius:14px;text-decoration:none}
+.akd-wave{display:flex;gap:3px;align-items:flex-end;height:22px;margin:8px 0}
+.akd-wave i{width:4px;background:#2a9d8f;border-radius:2px;animation:wv 1s infinite ease-in-out}
+@keyframes wv{0%,100%{height:6px}50%{height:22px}}
+.akd-lock{position:relative;margin-top:4px}
+.akd-lock .it{font-size:14px;padding:10px;border-radius:10px;background:#faf5ec;margin-bottom:6px;filter:blur(3px);color:#3a2e26}
+.akd-lockbox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(255,250,243,.55)}
+.akd-lockbox b{font-size:17px;color:#1f6f6b}
+.akd-lockbox span{font-size:13px;color:#7a6a58;margin:4px 0 10px}
+.akd-kakao{background:#FEE500;color:#3a2e26;font-weight:900;font-size:15px;padding:11px 18px;border-radius:12px;text-decoration:none}
+.akd-free{font-size:12px;color:#8a7a66;text-align:center;margin-top:8px}
+</style>
+<section class="akd" id="akDemo">
+ <div class="akd-h"><span class="akd-live">● LIVE</span><span class="akd-t">아키 AI 강의실</span></div>
+ <div class="akd-s">지금 아키가 문제를 풀고 있어요 — 누르면 바로 같이 풀어요</div>
+ <div class="akd-tabs"><div class="akd-tab">토익</div><div class="akd-tab">오픽</div><div class="akd-tab">토스</div><div class="akd-tab">🔒 전체</div></div>
+ <div class="akd-card"><div id="akdBody"></div><div class="akd-bar"><i id="akdBar"></i></div></div>
+ <a class="akd-go" href="#" onclick="try{akGo('mock')}catch(e){};return false;">아키랑 무료로 풀어보기 →</a>
+ <div class="akd-free">회원가입 무료 · 카카오·네이버·구글 계정 하나로 3초</div>
+</section>
+<script>
+(function(){
+var A='img/aki/aki_talk.jpg';
+var D=[
+ {t:'토익 Part 5',q:'The quarterly report will be distributed to shareholders ___ the board has reviewed the final figures.',o:['(A) prior to','(B) as soon as','(C) in time for','(D) by the time of'],a:1,s:'뒤에 <b>주어+동사</b>(the board has reviewed)가 왔죠? 절 앞엔 <b>접속사 as soon as</b>! prior to·in time for는 전치사라 탈락 🙌'},
+ {t:'오픽 · 묘사',q:'"Tell me about your favorite place to relax. What does it look like?"',o:null,s:'이렇게 시작해 보세요 👉 <b>"My go-to spot is a small café near my house."</b> 장소 → 분위기 → 내가 하는 일, 3단계면 IM2 넘어요!'},
+ {t:'토스 · Part 3',q:'"How often do you use public transportation, and why?"',o:null,s:'<b>빈도 + 이유 2개</b>가 공식! <b>"I take the subway almost every day because it\'s fast and cheap."</b> 15초 안에 끝내기 ⏱'}
+];
+D.push({lock:1});
+var i=0,tabs=document.querySelectorAll('#akDemo .akd-tab'),B=document.getElementById('akdBody'),bar=document.getElementById('akdBar');
+function show(){
+ var d=D[i];tabs.forEach(function(t,k){t.classList.toggle('on',k===i)});
+ if(d.lock){B.innerHTML='<span class="akd-tag">회원 전용</span><div class="akd-q">아키가 푼 문제, 회원이면 전부 열려요</div><div class="akd-lock"><div class="it">토익 Part 1~7 모의고사 · 아키 해설</div><div class="it">오픽 질문별 모범답변 · 레벨 공식</div><div class="it">토스 파트별 답변 공식 · 시간 연습</div><div class="it">아키 회화 강의실 · 매일 1문장</div><div class="akd-lockbox"><b>🔒 가입하면 전부 보여요</b><span>무료 · 카드 등록 없음</span><a class="akd-kakao" href="#" onclick="try{agOpen()}catch(e){};return false;">카카오로 3초 가입</a></div></div>';
+  bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 9s linear';bar.style.width='100%';i=(i+1)%D.length;return;}
+ var h='<span class="akd-tag">'+d.t+'</span><div class="akd-q">'+d.q+'</div>';
+ if(d.o){h+='<div class="akd-o">'+d.o.map(function(x){return '<div class="akd-op">'+x+'</div>'}).join('')+'</div>';}
+ else{h+='<div class="akd-wave">'+'<i></i>'.repeat(14)+'</div>';}
+ h+='<div class="akd-bub"><img src="'+A+'" alt="아키"><div class="akd-say">'+d.s+'</div></div>';
+ B.innerHTML=h;
+ var ws=B.querySelectorAll('.akd-wave i');ws.forEach(function(w,k){w.style.animationDelay=(k*0.07)+'s'});
+ bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 9s linear';bar.style.width='100%';
+ setTimeout(function(){if(d.o)B.querySelectorAll('.akd-op')[d.a].classList.add('ok')},2600);
+ setTimeout(function(){var b=B.querySelector('.akd-bub');if(b)b.classList.add('on')},3600);
+ i=(i+1)%D.length;
+}
+show();setInterval(show,9000);
+})();
+</script>
+
 <!-- 2026-10-01 대표님 「회원입장에서 자주 들어가서 보게끔 매일 매일 뭔가를 얻어가게 · 출석체크 하면 1,000p」 — 오늘의 아키 -->
 <section id="sgDaily" style="max-width:980px;margin:14px auto 6px;padding:0 14px"><div id="sgDailyIn"></div></section>
 <style>
