@@ -5567,7 +5567,7 @@ function show(){
  setTimeout(function(){var b=B.querySelector('.akd-bub');if(b)b.classList.add('on')},3600);
  i=(i+1)%D.length;
 }
-show();setInterval(show,9000);
+var W=0;(function go(){if(!(window.AIQ_TOEIC&&window.AIQ_OPIC&&window.AIQ_TOS)&&W++<50){setTimeout(go,300);return;}show();setInterval(show,9000);})();
 })();
 /* 겨울방학 눈사람(sgWT) 바로 아래로 옮김 — heroShelf가 스크립트로 채워지므로 생기면 이동 */
 (function(){var n=0,t=setInterval(function(){var w=document.getElementById('sgWT'),a=document.getElementById('akDemo');if(w&&a&&w.parentNode){if(w.nextSibling!==a)w.parentNode.insertBefore(a,w.nextSibling);clearInterval(t)}if(++n>40)clearInterval(t)},250)})();
