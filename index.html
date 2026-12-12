@@ -5484,6 +5484,11 @@ sgLb.i=0;
 <!-- 2026-12-12 대표님 「아키 AI 강의실 메인에 누르지 않아도 자동으로」 — 산타·스픽 벤치마킹 -->
 <style>
 .akd{max-width:460px;margin:0 auto;padding:18px 14px 22px;background:#fffaf3}
+.akd-vid{border-radius:18px;overflow:hidden;border:2px solid #e7dcc8;background:#fff3ea;box-shadow:0 6px 18px rgba(120,90,40,.10);margin-bottom:12px;cursor:pointer}
+.akd-vid video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.akd-vcap{font-size:13px;font-weight:700;color:#7a6a58;padding:8px 12px;background:#fff}
+.akd-vcap b{color:#e8473c;animation:blink 1.4s infinite}
+@media(min-width:900px){.akd{max-width:1040px!important}.akd-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:start}.akd-vid{margin-bottom:0}.akd-go{max-width:460px;margin-left:auto;margin-right:auto}}
 .akd-h{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .akd-live{background:#e8473c;color:#fff;font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;animation:blink 1.4s infinite}
 @keyframes blink{50%{opacity:.45}}
@@ -5520,9 +5525,9 @@ sgLb.i=0;
 </style>
 <section class="akd" id="akDemo">
  <div class="akd-h"><span class="akd-live">● LIVE</span><span class="akd-t">아키 AI 강의실</span></div>
- <div class="akd-s">지금 아키가 문제를 풀고 있어요 — 누르면 바로 같이 풀어요</div>
- <div class="akd-tabs"><div class="akd-tab">토익</div><div class="akd-tab">오픽</div><div class="akd-tab">토스</div><div class="akd-tab">🔒 전체</div></div>
- <div class="akd-card"><div id="akdBody"></div><div class="akd-bar"><i id="akdBar"></i></div></div>
+ <div class="akd-s">아키 강의 영상과 문제 풀이가 계속 돌아가요 — 누르면 바로 같이 해요</div>
+ <div class="akd-grid"><div class="akd-vid"><video autoplay muted loop playsinline preload="metadata" poster="media/aki_live.jpg" onclick="try{akGo('conv')}catch(e){}"><source src="media/aki_live.mp4" type="video/mp4"></video><div class="akd-vcap">🎬 아키 AI 강의 영상 · 영어회화 BASIC 1과 <b>재생 중</b></div></div><div class="akd-right"><div class="akd-tabs"><div class="akd-tab">토익</div><div class="akd-tab">오픽</div><div class="akd-tab">토스</div><div class="akd-tab">🔒 전체</div></div>
+ <div class="akd-card"><div id="akdBody"></div><div class="akd-bar"><i id="akdBar"></i></div></div></div></div>
  <a class="akd-go" href="#" onclick="try{akGo('mock')}catch(e){};return false;">아키랑 무료로 풀어보기 →</a>
  <div class="akd-free">회원가입 무료 · 카카오·네이버·구글 계정 하나로 3초</div>
 </section>
