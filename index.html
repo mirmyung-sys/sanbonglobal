@@ -5496,6 +5496,9 @@ sgLb.i=0;
 .akd-s{font-size:13px;color:#7a6a58;margin:-4px 0 12px}
 .akd-tabs{display:flex;gap:6px;margin-bottom:10px}
 .akd-tab{flex:1;text-align:center;font-size:13px;font-weight:800;padding:7px 0;border-radius:10px;background:#f1e9dc;color:#8a7a66;transition:.3s}
+.akd-tab{cursor:pointer;user-select:none}
+.akd-tab:hover{background:#e7dcc8}
+.akd-tab.on:hover{background:linear-gradient(90deg,#2a9d8f,#c9a227)}
 .akd-tab.on{background:linear-gradient(90deg,#2a9d8f,#c9a227);color:#fff}
 .akd-card{background:#fff;border:2px solid #e7dcc8;border-radius:18px;padding:14px;min-height:400px;position:relative;box-shadow:0 6px 18px rgba(120,90,40,.10)}
 .akd-q{font-size:15px;line-height:1.5;color:#2b211c;font-weight:600;min-height:68px}
@@ -5567,7 +5570,10 @@ function show(){
  setTimeout(function(){var b=B.querySelector('.akd-bub');if(b)b.classList.add('on')},3600);
  i=(i+1)%D.length;
 }
-var W=0;(function go(){if(!(window.AIQ_TOEIC&&window.AIQ_OPIC&&window.AIQ_TOS)&&W++<50){setTimeout(go,300);return;}show();setInterval(show,9000);})();
+var W=0,TM=null;function run(){if(TM)clearInterval(TM);show();TM=setInterval(show,9000);}
+/* 탭을 누르면 그 과목으로 바로 바뀌고, 거기서부터 다시 자동으로 돕니다 */
+tabs.forEach(function(t,k){t.style.cursor='pointer';t.setAttribute('role','button');t.addEventListener('click',function(){if(k===i-1||(i===0&&k===D.length-1)){if(D[k].lock){}else{RN++;}}i=k;run();});});
+(function go(){if(!(window.AIQ_TOEIC&&window.AIQ_OPIC&&window.AIQ_TOS)&&W++<50){setTimeout(go,300);return;}run();})();
 })();
 /* 겨울방학 눈사람(sgWT) 바로 아래로 옮김 — heroShelf가 스크립트로 채워지므로 생기면 이동 */
 (function(){var n=0,t=setInterval(function(){var w=document.getElementById('sgWT'),a=document.getElementById('akDemo');if(w&&a&&w.parentNode){if(w.nextSibling!==a)w.parentNode.insertBefore(a,w.nextSibling);clearInterval(t)}if(++n>40)clearInterval(t)},250)})();
