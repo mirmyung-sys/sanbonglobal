@@ -2030,7 +2030,7 @@ function crPick(){
  crBox('<div class="cr-wrap"><h3>AI 레벨테스트</h3><div class="sub">선생님을 고르면 30초 프리토킹이 시작됩니다</div>'+
   '<div class="cr-team">'+['영어','일본어','중국어'].map(function(l){var c=CRY[l];return '<button onclick="crIntro(\''+l+'\')"><div class="m">'+crAvatar(l)+'</div><b>'+c.me+'</b><span>'+l+'</span></button>';}).join('')+'</div>'+
   (d.lvl[d.lang]?'<div class="cr-sub">최근 '+d.lang+' 결과 · <b>'+d.lvl[d.lang]+'</b></div>':'')+
-  '<div class="cr-sub">30초 대화로 BASIC · STEP 1~4 중<br>맞는 반과 교재를 찾아드립니다.</div>'+
+  '<div class="cr-sub">30초 대화로 BASIC · STEP 1~4 중<br>지금 내 단계와 교재를 찾아드립니다.</div>'+
   '<button class="btn o" style="margin-top:10px" onclick="closeSheet()">닫기</button></div>');
 }
 function crIntro(lang){
