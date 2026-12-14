@@ -1582,7 +1582,7 @@ function lvDone(){
   '<div class="card" style="box-shadow:none;background:var(--line2)"><div class="score"><div class="n" style="font-size:26px;color:var(--green)">'+band+'</div><div class="l">자동 분석 결과 (참고용)</div></div>'+
   '<div class="bars"><div class="bar"><b><span>총 발화량</span><span>'+w+'</span></b><div class="t"><i style="width:'+Math.min(100,w)+'%"></i></div></div>'+
   '<div class="bar"><b><span>사용 어휘 수</span><span>'+n+'</span></b><div class="t"><i style="width:'+Math.min(100,n*1.6)+'%"></i></div></div></div></div>'+
-  '<p class="muted">※ 정확한 반 배정은 강사가 직접 확인 후 결정합니다.</p>'+
+  '<p class="muted">※ 참고용 결과입니다.</p>'+
   '<button class="btn g" style="margin-top:10px" onclick="closeSheet();go(\'learn\')">이 레벨로 학습 시작</button>';
 }
 
@@ -2156,7 +2156,7 @@ function crResult(){
    '<div><b>'+avg+'</b><span>턴당 평균</span></div><div><b>'+mk.n+'</b><span>문법 요소</span></div></div>'+
   (mk.hit.length?'<div class="cr-sub">확인된 표현: <b>'+mk.hit.join(' · ')+'</b></div>':'')+
   '<div class="chat" style="max-height:150px">'+_cr.log.map(function(x){return '<div class="msg '+(x.me?'me':'')+'"><div class="bub">'+x.t+'</div></div>';}).join('')+'</div>'+
-  '<p class="muted">※ 30초 대화를 자동 분석한 참고 결과입니다. 최종 반 배정은 강사가 직접 확인 후 결정합니다.</p>'+
+  '<p class="muted">※ 30초 대화를 자동 분석한 참고 결과입니다.</p>'+
   '<button class="btn g" style="margin-top:10px" onclick="closeSheet();go(\'learn\')">이 레벨로 학습 시작</button>'+
   '<button class="btn o" style="margin-top:8px" onclick="crIntro(\''+_cr.lang+'\')">다시 테스트하기</button>'+
   '<button class="btn o" style="margin-top:8px" onclick="location.href=\'index.html\'">학원 시간표 보기</button></div>');
