@@ -702,7 +702,7 @@ function toeicDone(){clearInterval(M.rt);var lc=0,rc=0;for(var n=1;n<=12;n++)if(
 /* ============ 말하기 엔진 ============ */
 function micInit(cb){if(M.stream){cb(true);return;}if(!navigator.mediaDevices||!window.MediaRecorder){cb(false);return;}
  navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){M.stream=s;cb(true);}).catch(function(){cb(false);});}
-function spRun(list,title,mode,done){M.sp=list;M.si=0;M.recs=[];M.spStopped=0;M.spTitle=title;M.mode=mode;M.spDone=done;$('ssub').textContent=title;
+function spRun(list,title,mode,done){auUnlock();M.sp=list;M.si=0;M.recs=[];M.spStopped=0;M.spTitle=title;M.mode=mode;M.spDone=done;$('ssub').textContent=title;
  micInit(function(ok){M.mic=ok;spTask();});}
 function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo').textContent=T.info;$('sbar').style.width=(M.si/M.sp.length*100)+'%';
  $('sleft').innerHTML=T.left||'<div class="read" style="font-size:24px">질문을 잘 들어 주세요.<br><br><span style="color:var(--sub);font-size:20px">실제 오픽처럼 질문은 글로 나오지 않습니다. 처음 5초 안에 한 번 더 들을 수 있습니다.</span></div>';
@@ -710,7 +710,11 @@ function spTask(){var T=M.sp[M.si];show('sS');$('sq').textContent=T.q;$('sinfo')
  $('sst').textContent='질문 듣는 중';$('snum').textContent='🔊';$('snum').className='num';
  $('sdock').innerHTML=spStopBtn();
  if(T.say&&!T.mp3){var go=false,nx=function(){if(go)return;go=true;beepThen(function(){prep(T.prep,T.sp);});};try{var u=new SpeechSynthesisUtterance(T.say);u.lang=T.lang;u.rate=T.lang==='en-US'?0.92:0.85;u.volume=Math.min(1,VOL.v);var vs=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.replace('_','-')===T.lang;});if(vs[0])u.voice=vs[0];u.onend=nx;u.onerror=nx;speechSynthesis.cancel();speechSynthesis.speak(u);setTimeout(nx,Math.max(6000,T.say.length*(T.lang==='en-US'?90:260)));}catch(e){nx();}return;}
- var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){au.onended();});}
+ var au=$('au');au.src='lt/'+T.au+'.mp3';au.currentTime=0;au.onended=function(){au.onended=null;if(M.mode==='opic')opicWait();else beepThen(function(){prep(T.prep,T.sp);});};au.play().catch(function(){qTapPlay();});clearTimeout(M.qwd);M.qwd=setTimeout(function(){if(au.src.indexOf(T.au+'.mp3')>-1&&au.currentTime<0.2&&$('sst').textContent==='질문 듣는 중')qTapPlay();},3500);}
+/* 2026-12-15 대표님 「오픽 토스는 왜 말하는게 안나와」 — 태블릿이 마이크 허용 뒤 자동재생을 막아 질문 소리가 건너뛰어지던 것: 시작 버튼 누를 때 소리 잠금 해제 + 막히면 큰 「질문 듣기」 버튼 */
+function auUnlock(){try{var au=$('au');au.muted=true;au.src='lt/beep.mp3';var p=au.play();if(p&&p.then)p.then(function(){au.pause();au.muted=false;au.currentTime=0;}).catch(function(){au.muted=false;});else au.muted=false;}catch(e){}try{speechSynthesis.speak(new SpeechSynthesisUtterance(''));}catch(e){}}
+function qTapPlay(){$('sst').textContent='아래 버튼을 눌러 질문을 들으세요';$('snum').textContent='🔊';$('sdock').innerHTML=spStopBtn()+'<button class="btn b1" style="min-width:420px;font-size:30px" onclick="qTapGo()">🔊 질문 듣기</button>';}
+function qTapGo(){var au=$('au');au.muted=false;$('sst').textContent='질문 듣는 중';$('sdock').innerHTML=spStopBtn();au.play().catch(function(){var f=au.onended;au.onended=null;if(f)f();});}
 function beepThen(f){var au=$('au');au.onended=function(){au.onended=null;f();};au.src='lt/beep.mp3';au.play().catch(function(){f();});}
 function prep(p,s){var n=p;M.prepS=s;$('sst').textContent='준비 시간';$('snum').className='num';$('snum').textContent=n;clearInterval(M.tk);
  $('sdock').innerHTML=spStopBtn()+'<button class="btn b1" onclick="prepSkip()">준비 끝 · 바로 말하기 →</button>';
