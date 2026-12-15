@@ -195,6 +195,31 @@ body{font-family:"Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo","Malgun G
 #s0 .lt-intro p{font-size:16px;margin:0}
 @media (max-width:700px){#s0 .lt-steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.scr{padding:18px 16px 150px}.top{flex-wrap:wrap;gap:8px}.top .brand b{font-size:18px}.top img{height:34px}.top .tt{font-size:15px;text-align:left;width:100%}.hero{padding:26px 22px}.hero h1{font-size:30px}.hero p{font-size:17px}}
+
+/* 2026-12-15 토익 레벨테스트 = 토끼토익 앱 화면 (코랄·크림) */
+body.tk{--tl:#FF5A4E;--tl2:#E8473C;--ln:#F1DCCB;--cr:#FFF6EC;--gd:#FF5A4E;--gd2:#E8473C;background:#FFF6EC}
+body.tk .scr{background:#FFF6EC}
+body.tk .top{border-bottom:1px solid #F1DCCB;padding-bottom:14px}
+body.tk .top .brand b{color:#2B211C}
+body.tk .top .tt{color:#E8473C}
+body.tk .qbox,body.tk .intro,body.tk .psg,body.tk .p34 .qq{border:2px solid #F1DCCB;border-radius:18px;box-shadow:0 2px 0 #F7E7DA}
+body.tk .qtag{display:inline-block;background:#FFE3CF;color:#E8473C;border-radius:999px;padding:4px 14px;font-size:18px}
+body.tk .qt{color:#2B211C}
+body.tk .op,body.tk .ab,body.tk .p34 .oo button{border:2px solid #F1DCCB;border-radius:14px;background:#fff;color:#2B211C}
+body.tk .op i{background:transparent;color:#FF5A4E;width:auto;height:auto;font-size:26px}
+body.tk .ab{color:#2B211C;justify-content:center}
+body.tk .op.sel,body.tk .ab.sel,body.tk .p34 .oo button.sel{border-color:#FF5A4E;background:#FDE8E6}
+body.tk .op.sel i{background:transparent;color:#E8473C}
+body.tk .b1{background:#E8473C;border-radius:14px}
+body.tk .btn.bstop{border-color:#F1DCCB;color:#7A6A60}
+body.tk .omr button{border-color:#F1DCCB}
+body.tk .omr button.dn{background:#FFE3CF;border-color:#FFB9A3;color:#E8473C}
+body.tk .omr button.cu{border-color:#FF5A4E}
+body.tk .psg b{color:#E8473C}
+body.tk .intro b{color:#E8473C}
+body.tk .dock{background:linear-gradient(180deg,rgba(255,246,236,0),#FFF6EC 28%)}
+body.tk .pt{background:#FFE3CF!important;color:#E8473C!important}
+body.tk #zlv,body.tk .big{color:#E8473C}
 </style></head><body>
 
 <!-- 시작 -->
@@ -504,7 +529,7 @@ function $(i){return document.getElementById(i);}
 function show(id){document.querySelectorAll('.scr').forEach(function(e){e.classList.remove('on')});$(id).classList.add('on');window.scrollTo(0,0);}
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
 function nm(){return ($('nm').value||'').trim();}
-function home(){stopAll();$('nm').value='';$('nm').classList.remove('bad');show('s0');}
+function home(){document.body.classList.remove('tk');stopAll();$('nm').value='';$('nm').classList.remove('bad');show('s0');}
 /* 2026-12-14 대표님: 「시작」 누르면 이름부터 크게 · 1단계 끝나면 「여기서 그만하기(1단계 점수)」/「2단계 진행」 */
 function nmChk(){var b=$('ibtn');if(b&&M.needNm){b.disabled=!nm();}if(nm())$('nm').classList.remove('bad');}
 function nameStep(st1,st2,go){M.needNm=1;$('nbox').style.display='block';$('nstg').innerHTML='<span class="on">1단계 · '+st1+'</span><span>2단계 · '+st2+'</span>';
@@ -629,7 +654,7 @@ function convDone(skip){var k=M.k,C=CONV[k],g=M.cg,l=M.cl,t=g.s+l.s,b=t<=13?0:(t
   rows:[['판정',L[0]+' (0~13 입문 · 14~26 중급 · 27~36 고급)'],['말하기',skip?'안 함 (여기서 그만하기) — 상담 때 선생님과 1~2분 대화로 확인합니다':(spNote(3)||'3문항 — AI가 끝까지 듣고 채점 (아래)')],['수업',L[2]]],cls:[['',L[1],L[2]]],ai:skip?null:'conv',tch:skip?'':rateBox('회화',['입문','중급','고급'])});}
 
 /* ============ 토익 ============ */
-function startToeic(){M={lc:{},rc:{}};$('isub').textContent='토익 레벨테스트';
+function startToeic(){document.body.classList.add('tk');M={lc:{},rc:{}};$('isub').textContent='토익 레벨테스트';
  $('itx').innerHTML='<b>실제 토익 순서 그대로</b> 봅니다.<br><br>① <b>LISTENING</b> — Part 1 사진 2 · Part 2 질문·응답 4 · Part 3 대화 3 · Part 4 담화 3 (약 4분)<br>&nbsp;&nbsp;&nbsp;&nbsp;음성은 <b>한 번만</b> 나옵니다. 답을 고르면 <b>바로 다음 문제</b>로 넘어갑니다(「다음 문제로 →」로 건너뛰기 가능).<br>② <b>READING</b> — Part 5 문법·어휘 6 · Part 6 빈칸 2 · Part 7 독해 4 (<b>12분</b>)<br><br>소리가 들리도록 태블릿 소리를 켜 주세요. 이어폰이 있으면 더 좋습니다.';
  nameStep('🎧 LISTENING 12','📖 READING 12',lcStart);}
 function lcStart(){var au=$('au');au.src='lt/lc2.mp3';au.currentTime=0;M.cue='';au.play().catch(function(){});show('sL');lcDraw('intro');
