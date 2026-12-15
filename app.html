@@ -7,7 +7,7 @@
 <script>/* 2026-12-01 대표님 「홈화면 앱 바꿔」 — 홈 화면 아이콘(설치 앱)으로 열면 홈페이지와 같은 화면으로 */
 try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone||/[?&]src=app/.test(location.search)){location.replace('index.html'+(location.hash||''));}}catch(e){}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
-<meta name="theme-color" content="#1D2D4F">
+<meta name="theme-color" content="#0A5148">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="SGA">
@@ -18,7 +18,7 @@ try{if((window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||na
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{
- --navy:#1D2D4F; --navy2:#2B4173; --gold:#C6A15B; --gold2:#E7C989;
+ --navy:#0A5148; --navy2:#0F7B6C; --gold:#C6A15B; --gold2:#E7C989;
  --red:#C81F2B; --green:#0E8A5A; --blue:#2F6FB0; --purple:#7658C8;
  --ink:#141A26; --ink2:#4A5468; --ink3:#8A94A8;
  --line:#E4E7EE; --line2:#F0F2F6; --bg:#F6F7FA; --card:#FFFFFF;
@@ -77,7 +77,7 @@ a{color:inherit;text-decoration:none}
 /* ===== 첫 화면(가입 전) — 2026-08-30 새로 만듦 =====
    AI 학습앱이 학원의 주 수익원이 되어야 하는데 설명이 한 줄도 없었습니다.
    무엇을 하는 앱인지, 왜 시중 앱이 아니라 이것인지, 얼마인지까지 담았습니다. */
-.wc-hero{background:linear-gradient(150deg,#141F38,#22345C 55%,#2B4173);color:#fff;border-radius:20px;
+.wc-hero{background:linear-gradient(150deg,#141F38,#22345C 55%,#0F7B6C);color:#fff;border-radius:20px;
  padding:26px 20px 22px;margin-bottom:16px;position:relative;overflow:hidden;text-align:center}
 .wc-hero:before{content:"";position:absolute;left:50%;top:-120px;width:320px;height:320px;transform:translateX(-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(198,161,91,.30),transparent 66%)}
@@ -96,7 +96,7 @@ a{color:inherit;text-decoration:none}
 /* 아키 말풍선 */
 .sgtalk{padding:14px}
 .sgt-hd{display:flex;align-items:center;gap:10px;padding-bottom:11px;border-bottom:1px solid var(--line2);margin-bottom:11px}
-.sgt-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#1D2D4F,#2B4173);
+.sgt-av{width:38px;height:38px;border-radius:50%;background:linear-gradient(140deg,#0A5148,#0F7B6C);
  display:flex;align-items:center;justify-content:center;font-size:19px;flex:none}
 .sgt-hd b{display:block;font-size:14px;font-weight:900;line-height:1.3}
 .sgt-hd i{font-style:normal;font-size:11.5px;color:var(--ink3)}
@@ -1171,7 +1171,7 @@ function vLearn(d){
    '<button class="act" onclick="openPron(\''+esc(e.f)+'\')">🎙️</button></div>';}).join('');
  var all=memoAll(d);var mdone=memoDoneN(d);var mday=Math.floor(mdone/MEMO_PER)+1;
  return langTabs(d)+
-  '<div class="card pad0" style="margin-bottom:14px"><div class="li" onclick="go(\'memo\')" style="background:linear-gradient(120deg,#1D2D4F,#2B4173);color:#fff;border-radius:16px">'+
+  '<div class="card pad0" style="margin-bottom:14px"><div class="li" onclick="go(\'memo\')" style="background:linear-gradient(120deg,#0A5148,#0F7B6C);color:#fff;border-radius:16px">'+
   '<div class="ic" style="background:rgba(255,255,255,.15)">🔁</div>'+
   '<div class="tx"><b style="color:#fff">100일 통암기 · DAY '+mday+'</b><span style="color:#C9D3E8">문장을 통째로 · '+mdone+'/'+all.length+'문장 완성</span></div>'+
   '<span class="go" style="color:#C6A15B">›</span></div></div>'+
@@ -1289,7 +1289,7 @@ function vMemo(d){
    '<div class="li"><div class="tx"><b>오늘 분량 완료 🎉</b><span>내일 새 문장이 열립니다. 복습으로 굳혀보세요.</span></div></div>';
  var dueRows=due.map(function(i){return memoRow(d,i,'rev');}).join('');
  return langTabs(d)+
-  '<div class="card" style="background:linear-gradient(140deg,#1D2D4F,#2B4173);color:#fff">'+
+  '<div class="card" style="background:linear-gradient(140deg,#0A5148,#0F7B6C);color:#fff">'+
   '<div style="font-size:12px;color:#C6A15B;font-weight:900;letter-spacing:.08em">100일 통암기 · DAY '+day+'</div>'+
   '<b style="font-size:19px;display:block;margin-top:4px">한 문장씩, 소리 내어, 매일</b>'+
   '<div style="font-size:13px;color:#C9D3E8;margin-top:5px">문법을 공부하지 말고 <b style="color:#fff">문장을 통째로</b> 외웁니다. 듣고 → 따라 말하고 → 안 보고 말하면 한 문장이 내 것이 됩니다.</div>'+
@@ -1757,7 +1757,7 @@ go('home');
 @keyframes crBob{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-2.5px) rotate(-.7deg)}}
 .cr-eyeL,.cr-eyeR{transform-origin:center;animation:crBlink 5.4s infinite}
 @keyframes crBlink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(.08)}}
-.cr-name{font-weight:900;font-size:19px;color:#1D2D4F;margin:2px 0 2px}
+.cr-name{font-weight:900;font-size:19px;color:#0A5148;margin:2px 0 2px}
 .cr-role{font-size:12.5px;color:#8a93a6;margin-bottom:10px}
 .cr-say{background:#fff;border:1.5px solid #e6e9f1;border-radius:16px;padding:14px 16px;font-size:15px;line-height:1.75;
  color:#26304a;text-align:left;box-shadow:0 8px 22px -18px rgba(29,45,79,.6);min-height:56px}
@@ -1766,7 +1766,7 @@ go('home');
 .cr-ring{position:relative;width:78px;height:78px;margin:14px auto 4px}
 .cr-ring svg{transform:rotate(-90deg)}
 .cr-ring i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
- font-style:normal;font-weight:900;font-size:22px;color:#1D2D4F}
+ font-style:normal;font-weight:900;font-size:22px;color:#0A5148}
 .cr-live{background:#f4f6fb;border-radius:12px;padding:11px 13px;font-size:14px;color:#3a4560;
  min-height:44px;text-align:left;margin-top:10px;line-height:1.6}
 .cr-live:empty:before{content:'말씀하시면 여기에 표시됩니다…';color:#b3bacb}
@@ -1776,20 +1776,20 @@ go('home');
 .cr-btn.ghost{background:#fff;color:#5a6478;border:1.5px solid #dfe3ec;font-weight:700;font-size:14px;padding:12px}
 .cr-lang{display:flex;gap:8px;justify-content:center;margin:12px 0 2px;flex-wrap:wrap}
 .cr-lang button{border:1.5px solid #dfe3ec;background:#fff;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;color:#46506a;cursor:pointer}
-.cr-lang button.on{background:#1D2D4F;border-color:#1D2D4F;color:#fff}
+.cr-lang button.on{background:#0A5148;border-color:#0A5148;color:#fff}
 .cr-log{max-height:190px;overflow:auto;text-align:left;margin-top:10px}
 .cr-log .r{display:flex;margin:5px 0}
 .cr-log .r.me{justify-content:flex-end}
 .cr-log .b{max-width:82%;padding:8px 12px;border-radius:14px;font-size:13.5px;line-height:1.6}
 .cr-log .ai .b{background:#eef2fa;color:#2a3550;border-top-left-radius:5px}
 .cr-log .me .b{background:#0E8A5A;color:#fff;border-top-right-radius:5px}
-.cr-band{margin:12px 0 6px;font-weight:900;font-size:26px;color:#1D2D4F;letter-spacing:-.4px}
+.cr-band{margin:12px 0 6px;font-weight:900;font-size:26px;color:#0A5148;letter-spacing:-.4px}
 .cr-cefr{display:inline-block;background:#C6A15B;color:#fff;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px}
 .cr-book{background:#fbf8f1;border:1.5px solid #eadfc6;border-radius:14px;padding:13px 15px;text-align:left;font-size:13.5px;color:#5c5236;margin-top:12px;line-height:1.75}
 .cr-book b{color:#8a6d2d}
 .cr-mx{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}
 .cr-mx div{background:#f4f6fb;border-radius:11px;padding:9px 4px;text-align:center;min-width:0}
-.cr-mx b{display:block;font-size:17px;color:#1D2D4F}
+.cr-mx b{display:block;font-size:17px;color:#0A5148}
 .cr-mx span{font-size:10.5px;color:#8a93a6}
 .cr-steps{display:flex;gap:5px;margin-top:12px}
 .cr-steps i{flex:1;height:7px;border-radius:99px;background:#e7eaf2;font-style:normal}
@@ -1807,7 +1807,7 @@ go('home');
 .cr-team .m{position:relative;width:64px;height:64px;margin:0 auto 7px;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 30%,#f3f6ff,#dfe6f7)}
 .cr-team .m svg,.cr-team .m img{position:absolute;inset:0;width:100%;height:100%}
 .cr-team .m img{object-fit:cover}
-.cr-team b{display:block;font-size:13px;color:#1D2D4F}
+.cr-team b{display:block;font-size:13px;color:#0A5148}
 .cr-team span{display:block;font-size:10.5px;color:#98a0b2;margin-top:2px}
 @media(max-width:480px){.cr-stage{width:168px;height:168px}}
 
