@@ -7789,7 +7789,7 @@ const PAGES={
   +SEC('인사말','<div class="lead">“언어는 시험이 아니라 기회입니다.” 영어·일본어·중국어 · 성인·직장인·유학 준비생·기업 대상. <b>— 대표 명충건</b></div>')
   +SEC('강사 소개','<div class="lead">과목별 전문 강사 + 원어민 강사.</div>'+CT(['구분','담당','특징'],[['영어','토익·토스·오픽·회화 전문 + 원어민','시험 점수 + 실전 회화 병행'],['일본어','JLPT·회화·면접 전문 + 원어민','유학·워홀·교환학생 대비'],['중국어','회화·HSK 전문 + 원어민','기초부터 자격까지']]))
   +SEC('학원 둘러보기','<div class="chips"><span>🏫 산본역 도보 1분</span><span>📚 레벨별 강의실</span><span>🗣️ 회화 전용 공간</span><span>💻 자기주도 학습존</span><span>🅿️ 주차 데스크 상담</span><span>☕ 라운지</span></div>')
-  +SEC('오시는 길','<div class="pgnote">📍 경기도 군포시 산본로323번길 16-7 롯데프라자 7층<br>🚇 산본역 3번 출구 도보 1분<br>☎ 031-466-6969 · 💬 카카오톡 채널 @산본글로벌어학원<br>🕙 <b>수업</b> 평일 06:30~22:00 / 토 10:00~16:30<br>🕤 <b>데스크(상담·등록·전화)</b> 평일 09:30~21:30 / 토 10:00~15:30 · 일·공휴일 휴무</div>')
+  +SEC('오시는 길','<div class="pgnote">📍 경기도 군포시 산본로323번길 16-7 롯데프라자 7층<br>🚇 산본역 3번 출구 도보 1분<br>🅿 주차장 산본대우디오플러스 (군포시 산본동 1142-2) · 등록은 데스크<br>☎ 031-466-6969 · 💬 카카오톡 채널 @산본글로벌어학원<br>🕙 <b>수업</b> 평일 06:30~22:00 / 토 10:00~16:30<br>🕤 <b>데스크(상담·등록·전화)</b> 평일 09:30~21:30 / 토 10:00~15:30 · 일·공휴일 휴무</div>')
   +SEC('전체 시간표','<a class="pgcta" href="#" onclick="closePage();openTT();return false;">강의시간표 열기 ›</a>')
   +CTA(),
  '공지사항':noticePage,
@@ -7879,7 +7879,7 @@ const PAGES={
    ['\uD83D\uDE45','수업이 아닙니다','교재·진도·평가 없음'],
    ['\uD83D\uDEAA','진행','학원 직원 1명'],
    ['\uD83D\uDDD3\uFE0F','자리 맡기','<b>결제 없음</b>'],
-   ['\uD83D\uDE97','주차','데스크 안내']]
+   ['\uD83D\uDE97','주차','산본대우디오플러스']]
   .map(function(x){return '<div class="dg-c"><span class="i">'+x[0]+'</span>'
     +'<div><b>'+x[1]+'</b><p>'+x[2]+'</p></div></div>';}).join('')
  +'</div>')+SEC('🗓️ 자리 맡기','<div id="dgBook"></div>')+'<div class="pgnote">☕ 커피·물·사탕 무료 · <b>참가비 없음</b> · 문의 031-466-6969 / 카카오톡 채널 @산본글로벌어학원</div>'+'<div class="dg-law">동글이는 <b>수업이 아니라 무료로 열어 두는 자리</b>입니다. 교습·평가·첨삭을 하지 않으며 어떤 비용도 받지 않습니다.<br>'+'산본글로벌어학원 · 학원등록번호 <b>제2234호</b>(경기도군포의왕교육지원청)</div>'+'<h3 class="pgh2">영어 고민은 1:1 상담</h3>'+'<p class="pgp"><b>1:1</b> 직접 상담 · 등록 권유 없음</p>'+dirCard()+SGCTA('동글이는 시간만 고르시면 됩니다. 돈은 받지 않습니다.')+'<a class="pgcta" href="#" onclick="dgGo();return false;">🗓️ 동글이 자리 맡기 ›</a>'+shareMini(),
@@ -16155,7 +16155,7 @@ function freePage(){return _pgHero('img/hall_10.jpg?v=1012','FREE · 무료 청�
   +'<div class="evstep"><div class="evn">STEP 2</div><div class="evb"><b>상담 + 레벨 진단</b><p>현재 레벨 · 목표까지 기간</p></div></div>'
   +'<div class="evstep"><div class="evn">STEP 3</div><div class="evb"><b>무료 청강 1회</b><p>맞는 반에서 1회 수강 후 결정</p></div></div>'
   +'</div>')
- +'<div class="pgnote">🚗 주차는 데스크에서 상담 · 산본역 3번 출구 도보 1분 · 롯데프라자 7층</div>'
+ +'<div class="pgnote">🚗 주차장 산본대우디오플러스(산본동 1142-2) · 등록은 데스크 · 산본역 3번 출구 도보 1분 · 롯데프라자 7층</div>'
  +'<div style="text-align:center;margin:22px 0"><button class="one-cta" style="max-width:520px" onclick="rsvOpen()">상담 · 청강 예약하기</button></div>'
  +SGCTA('상담과 청강은 무료입니다. 등록은 그다음에 결정하셔도 됩니다.');}
 /* 2026-10-20 대표님 「평생교육이용권 누르면 스크롤되서 밑으로 가는게 아니라
@@ -16461,7 +16461,7 @@ function mapPage(){return _pgHero('img/hall_01.jpg?v=1012','LOCATION · 오시�
   +'<li>롯데프라자 <b>7층</b> · 엘리베이터</li>'
   +'</ul>')
  +SEC('차로 오실 때',''
-  +CT(['구분','안내'],[['주차','데스크에서 상담']]))
+  +CT(['구분','안내'],[['주차','산본대우디오플러스 (경기도 군포시 산본동 1142-2) · 주차 등록은 데스크 문의']]))
  +'<div class="rtmapbtns" style="display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px"><a href="https://map.naver.com/p/search/%EC%82%B0%EB%B3%B8%EA%B8%80%EB%A1%9C%EB%B2%8C%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener" style="flex:1;min-width:150px;text-align:center;padding:14px 10px;border-radius:12px;background:#03C75A;color:#fff;font-weight:800;text-decoration:none">네이버지도로 길찾기</a><a href="https://map.kakao.com/link/search/%EC%82%B0%EB%B3%B8%EA%B8%80%EB%A1%9C%EB%B2%8C%EC%96%B4%ED%95%99%EC%9B%90" target="_blank" rel="noopener" style="flex:1;min-width:150px;text-align:center;padding:14px 10px;border-radius:12px;background:#FEE500;color:#3A1D1D;font-weight:800;text-decoration:none">카카오맵으로 길찾기</a></div>'
 +'<div class="pgnote">📍 길 안내 031-466-6969</div>'
  +'<div class="one-cta" style="cursor:pointer" onclick="openPage(\'갤러리\')">학원 내부 사진 보기 ›</div>'
