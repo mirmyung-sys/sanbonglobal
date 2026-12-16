@@ -751,7 +751,7 @@ function startTos(){M={};$('isub').textContent='토스 레벨테스트';
  nameStep('🎤 실전 말하기 9문항','결과·AI 등급',function(){spRun(TOS_SP,'토스 레벨테스트 · 실전 말하기','tos',tosDone);});}
 function tosDone(){var sk=!(M.recs&&M.recs.some(function(r){return r[2];})),n=(M.recs||[]).length,L=TOSLV[1];
  result({title:'토스 레벨테스트',score:(sk?'녹음 없음':'AI 채점 중')+'<small> · '+n+' / '+TOS_SP.length+'문항</small>',scoreTxt:'말하기 '+n+'문항',lv:sk?'선생님 판정':'AI 판정 기다리는 중…',parts:[['말한 문항',n+' / '+TOS_SP.length],['방식','실전 축약']],
-  rows:[['시험',' 실제 토익스피킹 순서 그대로 9문항'],['말하기',sk?'녹음 없음 — 선생님이 판정해 주세요':(spNote(TOS_SP.length)||'AI가 끝까지 듣고 채점 (아래)')],['수업','AI 등급이 나오면 맞는 반이 아래에 바뀌어 나옵니다']],cls:L.cls,ai:sk?null:'tos',tch:rateBox('토스',['IM1','IM2','IM3','IH','AL','AM'])});}
+  rows:[['시험',' 실제 토익스피킹 순서 그대로 9문항'],['말하기',sk?'녹음 없음 — 선생님이 판정해 주세요':(spNote(TOS_SP.length)||'AI가 끝까지 듣고 채점 (아래)')]],cls:L.cls,ai:sk?null:'tos',tch:rateBox('토스',['IM1','IM2','IM3','IH','AL','AM'])});}
 
 /* ============ 오픽 ============ */
 function startOpic(){M={};$('isub').textContent='오픽 레벨테스트';$('itx').innerHTML='<b>실제 오픽을 줄인 시험</b> — 자기평가(Self-Assessment) → 말하기 6문항 (약 12분)<br>&nbsp;&nbsp;Q1 자기소개 · Q2 묘사 · Q3 경험 · Q4·Q5 롤플레이 · Q6 고난도(비교)<br>&nbsp;&nbsp;실제 오픽처럼 질문은 <b>음성으로만</b> 나오고, 처음 5초 안에 한 번 더 들을 수 있습니다. 문항마다 최대 2분.<br><br>시작하면 마이크 사용을 <b>허용</b>해 주세요.';nameStep('자기평가 + 🎤 말하기 6','결과·AI 등급',startOpic1);}
@@ -760,7 +760,7 @@ function saSel(i){M.sa=i;document.querySelectorAll('#sab button').forEach(functi
 function opicTap(){spRun(OPIC_SP,'오픽 레벨테스트 · 실전 말하기','opic',opicDone);}
 function opicDone(){var sk=!(M.recs&&M.recs.some(function(r){return r[2];})),n=(M.recs||[]).length,sa=M.sa||0,b=sa<=1?0:(sa<=3?1:2),L=OPICLV[b];
  result({title:'오픽 레벨테스트',score:(sk?'녹음 없음':'AI 채점 중')+'<small> · '+n+' / '+OPIC_SP.length+'문항</small>',scoreTxt:'자기평가 '+(sa+1)+' · 말하기 '+n+'문항',lv:sk?'선생님 판정 · 자기평가 '+(sa+1)+'단계':'AI 판정 기다리는 중…',parts:[['자기평가',(sa+1)+'단계'],['말한 문항',n+' / '+OPIC_SP.length]],
-  rows:[['자기평가',(sa+1)+'단계 — '+SA[sa]],['말하기',sk?'녹음 없음 — 선생님이 판정해 주세요':(spNote(OPIC_SP.length)||'AI가 끝까지 듣고 채점 (아래)')],['수업','AI 등급이 나오면 맞는 반이 아래에 바뀌어 나옵니다']],cls:L.cls,ai:sk?null:'opic',tch:rateBox('오픽',['NH','IL','IM1','IM2','IM3','IH','AL'])});}
+  rows:[['자기평가',(sa+1)+'단계 — '+SA[sa]],['말하기',sk?'녹음 없음 — 선생님이 판정해 주세요':(spNote(OPIC_SP.length)||'AI가 끝까지 듣고 채점 (아래)')]],cls:L.cls,ai:sk?null:'opic',tch:rateBox('오픽',['NH','IL','IM1','IM2','IM3','IH','AL'])});}
 
 /* 2026-12-14 대표님: 로고 누르면 새로고침 */
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.brand');if(b){stopAll();location.reload();}});
