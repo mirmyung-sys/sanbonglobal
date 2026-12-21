@@ -615,6 +615,9 @@ var AI_CAL=' [Rater calibration: score like a strict certified ETS/ACTFL rater. 
 var AI_ORD=['NL','NM','NH','IL','IM1','IM2','IM3','IH','AL','AM','AH'];
 function wcount(t){t=String(t||'').replace(/\[inaudible\]/g,'').trim();if(!t)return 0;var cjk=(t.match(/[\u3040-\u30ff\u4e00-\u9fff]/g)||[]).length;if(cjk>t.length*0.3)return Math.round(t.replace(/[\s、。，．！？!?,.]/g,'').length/2);return t.split(/\s+/).length;}
 function med(a){a=a.slice().sort(function(x,y){return x-y;});var n=a.length;return n?(n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2):0;}
+function aiChunk(q,items){/* 12/21 마리: 문항이 많으면 제미나이가 실패 → 3문항씩 나눠 한 번씩 채점(서버가 3회 중앙값) */var N=2,parts=[],i;for(i=0;i<items.length;i+=N)parts.push(items.slice(i,i+N));var all=[],k=0;function one(p,tries){var o=JSON.parse(JSON.stringify(q));o.items=p;return api(o).then(function(g){if(g&&g.ok&&g.items)return g;if(tries>0)return new Promise(function(ok){setTimeout(ok,1500);}).then(function(){return one(p,tries-1);});return null;});}
+ var tot=parts.length;var z0=$('zaip');if(z0)z0.textContent='채점 중… 잠시만요';
+ return Promise.all(parts.map(function(p){return one(p,1).then(function(g){k++;var z=$('zaip');if(z)z.textContent='채점 중… '+k+' / '+tot;return g;});})).then(function(gs){for(var t=0;t<gs.length;t++){if(!gs[t])return null;for(var j=0;j<parts[t].length;j++)all.push(gs[t].items[j]||{});}return {ok:true,items:all};});}
 function aiMerge(test,items,gs){gs=(gs||[]).filter(function(g){return g&&g.ok&&g.items;});if(!gs.length)return null;
  var out=items.map(function(it,i){var w=wcount(it.transcript),v=gs.map(function(g){var x=g.items[i]||{},mx=Number(x.max)||5;return Math.max(0,Math.min(5,(Number(x.score)||0)*5/mx));});
   var sc=w?med(v):0,fb=((gs[0].items[i]||{}).fb)||'';return {q:it.q,score:Math.round(sc*10)/10,max:5,words:w,fb:fb};});
@@ -635,13 +638,14 @@ function aiTop(t,lv){var z=$('zscore');if(z)z.innerHTML=z.innerHTML.replace('AI 
 function aiGrade(test){if(!LT_API||!M.recs||!M.recs.some(function(r){return r[2];})){var e=$('zai');if(e)e.remove();aiTop('선생님 판정','선생님 판정 — 녹음을 선생님이 듣고 등급을 정합니다');return;}
  var id=M.logT,sp=M.sp.slice(),recs=M.recs.slice(),items=[],done=0;
  aiBox('<h3>🤖 AI 말하기 채점 중… <span style="color:var(--sub);font-size:17px;font-weight:700">약 30초~1분</span></h3><div id="zaip" style="font-size:18px;color:var(--sub)">녹음 듣는 중 0 / '+recs.length+'</div>');
- var chain=Promise.resolve();
- recs.forEach(function(r,i){chain=chain.then(function(){var T=sp[i]||{},it={q:r[0],task:taskOf(T)+AI_CAL,sec:T.sp||120,transcript:'',delivery:''};items.push(it);
-  if(!r[2])return;return toWav(r[2]).then(function(a){return api({act:'hear',audio:a,mime:'audio/wav',task:it.task,lang:test==='conv'?CONV_LANG[M.k][1]:'English'});}).then(function(h){if(h&&h.ok){it.transcript=h.transcript;it.delivery=h.delivery;}}).catch(function(){})
-  .then(function(){done++;var p=$('zaip');if(p&&M.logT===id)p.textContent='녹음 듣는 중 '+done+' / '+recs.length;});});});
+ var hs=[];
+ recs.forEach(function(r,i){(function(){var T=sp[i]||{},it={q:r[0],task:taskOf(T)+AI_CAL,sec:T.sp||120,transcript:'',delivery:''};items.push(it);
+  if(!r[2])return;hs.push(toWav(r[2]).then(function(a){return api({act:'hear',audio:a,mime:'audio/wav',task:it.task,lang:test==='conv'?CONV_LANG[M.k][1]:'English'});}).then(function(h){if(h&&h.ok){it.transcript=h.transcript;it.delivery=h.delivery;}}).catch(function(){})
+  .then(function(){done++;var p=$('zaip');if(p&&M.logT===id)p.textContent='녹음 듣는 중 '+done+' / '+recs.length;}));})();});
+ var chain=Promise.all(hs);
  chain.then(function(){var p=$('zaip');if(p&&M.logT===id)p.textContent='채점 중…';
   var q={act:'grade',test:test,items:items,lang:test==='conv'?CONV_LANG[M.k][1]:'English',selfLevel:M.sa!==undefined?(M.sa+1)+'단계':''};
-  return Promise.all([api(q),api(q),api(q)]).then(function(gs){return aiMerge(test,items,gs);});}).then(function(g){
+  return aiChunk(q,items).then(function(g){return aiMerge(test,items,g?[g]:[]);});}).then(function(g){
   if(M.logT!==id)return;
   if(!g||!g.ok){aiTop('선생님 판정','선생님 판정 — AI 채점이 안 돼 선생님이 녹음을 듣고 정합니다');aiBox('<h3>🤖 인터넷이 불안정해 AI 채점을 하지 못했습니다</h3><div style="font-size:18px;color:var(--sub)">아래 녹음을 선생님이 듣고 등급을 눌러 주세요.</div>');return;}
   var big=esc(g.level||'')+(g.score?' <small style="font-size:26px">· 약 '+g.score+'점</small>':'');if(test==='conv'){var sb=AI_ORD.indexOf(g.level)<=2?0:(AI_ORD.indexOf(g.level)<=5?1:2),cb=Math.round((M.cb+sb)/2-0.01),CL=CONVLV[M.k][cb];big=['입문','중급','고급'][sb]+' <small style="font-size:24px">('+esc(g.level||'')+')</small>';$('zlv').innerHTML='종합 '+CL[0];$('zcls').innerHTML='<div class="cls"><div><div class="t1">'+CL[1]+'</div><div class="t2">'+CL[2]+'</div></div></div>';api({act:'patch',id:id,f:{lv:'종합 '+CL[0]}});}else{$('zlv').innerHTML='AI 판정 '+big;aiTop(esc(g.level||'')+(g.score?'<small> 약 '+g.score+'점</small>':''));var ix=AI_ORD.indexOf(g.level),tb=ix<=4?0:(ix<=6?1:2),TL=(test==='tos'?TOSLV:OPICLV)[tb];if(TL){$('zlv').innerHTML='AI 판정 '+big+' · '+TL.lv+' (목표 '+TL.goal+')';$('zcls').innerHTML=TL.cls.map(function(c){return '<div class="cls">'+(c[0]?'<img src="img/teachers/'+c[0]+'.png" alt="">':'')+'<div><div class="t1">'+c[1]+'</div><div class="t2">'+c[2]+'</div></div></div>';}).join('');}}
