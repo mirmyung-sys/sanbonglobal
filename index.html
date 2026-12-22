@@ -20140,7 +20140,7 @@ var SGX_KEYS={
 };
 var SGX_AKI='img/aki/aki_default_240.png';
 /* 월간 전체 실전 모의고사(200문항·120분) — 매달 1일 새 호 추가: exam/full<YYMM>.json · audio/mock/f<YYMM>/ · img/mock/f<YYMM>/ · exam/book/ */
-var SGX_FULL={list:[{k:'2610',nm:'12월호',from:'2026-12-01',book:'exam/book/sangle_toeic_mock_2610.pdf'}]};(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),c='';SGX_FULL.list.forEach(function(x){if(x.from<=t)c=x.k;});SGX_FULL.cur=c||SGX_FULL.list[0].k;})();
+var SGX_FULL={list:[{k:'t10',nm:'10월호',from:'2026-10-01'},{k:'t11',nm:'11월호',from:'2026-11-01'},{k:'2610',nm:'12월호',from:'2026-12-01',book:'exam/book/sangle_toeic_mock_2610.pdf'}]};(function(){var d=new Date(),t=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),c='';SGX_FULL.list.forEach(function(x){if(x.from<=t)c=x.k;});SGX_FULL.cur=c||SGX_FULL.list[0].k;})();
 var _sxFullCache={};
 function _sxE(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function sgxHas(k){
@@ -20272,10 +20272,12 @@ function _sxFullBox(){
  var F=SGX_FULL.list.filter(function(x){return x.k===SGX_FULL.cur;})[0]; if(!F) return '';
  return '<div class="sx-full"><div class="sx-full-k">NEW · 실제 시험과 똑같이</div><h3>전체 실전 모의고사 '+_sxE(F.nm)+'<br><b>200문항 · 120분</b></h3>'
   +'<ul class="tos-li"><li><b>LC</b> Part 1 사진 6 · Part 2 25 · Part 3 39 · Part 4 30 <span>100문항 · 45분</span></li><li><b>RC</b> Part 5 30 · Part 6 16 · Part 7 54 <span>100문항 · 75분</span></li></ul>'
-  +'<button class="tos-go" onclick="sgxFull()">전체 200문항 시작</button>'
+  +'<div class="sx-iss" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">'+SGX_FULL.list.filter(function(x){return x.k===SGX_FULL.cur||!x.from||x.from<=new Date().toISOString().slice(0,10);}).map(function(x){var on=x.k===SGX_FULL.cur;return '<button type="button" onclick="sgxPick(\''+x.k+'\',this)" style="padding:8px 14px;border-radius:999px;font-weight:800;cursor:pointer;border:2px solid #c81f2b;'+(on?'background:#c81f2b;color:#fff':'background:#fff;color:#c81f2b')+'">'+_sxE(x.nm)+'</button>';}).join('')+'</div>'
+  +'<button class="tos-go" onclick="sgxFull()">'+_sxE(F.nm)+' 200문항 시작</button>'
   +(F.book?'<a class="sx-book" href="'+F.book+'" target="_blank" rel="noopener">📘 '+_sxE(F.nm)+' 문제풀이집 PDF 받기 (해설·대본 포함)</a>':'')
   +'</div>';
 }
+function sgxPick(k,el){ SGX_FULL.cur=k; try{ var bx=el.closest('.sx-full'); if(bx) bx.outerHTML=_sxFullBox(); }catch(e){} }
 function sgxFull(only){
  if(!only&&!(sgxHas('toeicM')||sgaXOk())){ sgaXGate('토익 전체 실전 모의고사',function(){ sgxFull(only); }); return; }
  var k=SGX_FULL.cur, go=function(F){
