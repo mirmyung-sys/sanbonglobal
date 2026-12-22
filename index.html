@@ -22758,6 +22758,74 @@ body.has-tab #lvPop .lv-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
 })();</script>
 
+<!-- 2026-12-22 12:35 대표님 「1. 해」 — 585회 토익 성적 발표 맞춤 첫 화면 팝업 (12/22~12/26 동안 토익 카드뉴스 팝업 대신 이것 하나). 확정 혜택만: 무료 레벨테스트 10분 · 맛보기 5문제 · 토익 등록 시 1년 매달 산본글로벌 실전 모의고사 · 2차 조기등록 12/26(토) 교재·메가커피 쿠폰. 검수용 ?scpop=1 -->
+<style id="scPopCss">
+#scPop{position:fixed;inset:0;z-index:2147483646;background:rgba(8,63,56,.62);display:flex;align-items:center;justify-content:center;padding:10px 14px calc(96px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .25s}
+body.has-tab #scPop{padding-bottom:calc(var(--sg-tabh,80px) + 90px + env(safe-area-inset-bottom,0px))}
+#scPop.on{opacity:1}
+#scPop .sc-card{width:100%;max-width:390px;max-height:100%;overflow:auto;border-radius:20px;background:#FBF7F1;box-shadow:0 22px 60px rgba(0,0,0,.4);border:1px solid #E8C97A;font-family:Pretendard,'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#2B211C;word-break:keep-all}
+#scPop .sc-hd{background:#0F7B6C;color:#fff;text-align:center;padding:14px 10px 12px;line-height:1.15}
+#scPop .sc-k{display:inline-block;background:#F6C445;color:#2B211C;font-weight:900;font-size:13px;padding:4px 11px;border-radius:999px;letter-spacing:.3px}
+#scPop .sc-t{display:block;font-size:min(31px,8.4vw);font-weight:900;letter-spacing:-1.2px;margin-top:8px}
+#scPop .sc-s{display:block;font-size:15px;font-weight:800;color:#FFE7A6;margin-top:6px}
+#scPop .sc-ph{position:relative;height:min(170px,20vh);background:#F1E4D3}
+#scPop .sc-ph img{width:100%;height:100%;object-fit:cover;object-position:center 22%;display:block}
+#scPop .sc-li{list-style:none;margin:0;padding:12px 16px 4px}
+#scPop .sc-li li{display:flex;gap:8px;align-items:flex-start;font-size:15.5px;font-weight:800;line-height:1.4;padding:5px 0;border-bottom:1px dashed #E3D2BF}
+#scPop .sc-li li:last-child{border-bottom:0}
+#scPop .sc-li i{flex:none;font-style:normal;width:22px;height:22px;border-radius:50%;background:#0F7B6C;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+#scPop .sc-li b{color:#0F7B6C}
+#scPop .sc-go{display:block;margin:8px 14px 0;padding:14px;border-radius:12px;background:#0F7B6C;color:#FFF8EC!important;text-align:center;font-weight:900;font-size:17px;text-decoration:none}
+#scPop .sc-go.s2{background:#F6D58A;color:#0A5148!important}
+#scPop .sc-ft{display:flex;justify-content:space-between;align-items:center;padding:10px 16px 4px;font-size:13px;color:#5A5750;font-weight:700}
+#scPop .sc-ft a{color:#5A5750;text-decoration:underline}
+#scPop .sc-lg{padding:0 16px 10px;font-size:9.5px;line-height:1.45;color:#7a6a70}
+#scPop .sc-x{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:60px;height:60px;border-radius:50%;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFD75E,#E8A912);border:3px solid #fff;box-shadow:0 6px 18px rgba(0,0,0,.3);font-size:26px;font-weight:900;color:#3a2a00;cursor:pointer}
+body.has-tab #scPop .sc-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area-inset-bottom,0px))}
+</style>
+<script id="scPopJs">
+(function(){
+ function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10);}
+ function force(){return /[?&]scpop=1/.test(location.search);}
+ var ON=today()>='2026-12-22'&&today()<='2026-12-26';
+ if(!ON&&!force())return;
+ window._sc585=1; /* 이 기간엔 토익 카드뉴스 팝업(#tkPop) 대신 이 팝업 */
+ function hidden(){try{return localStorage.getItem('sga_scpop_off')===today();}catch(e){return false;}}
+ function vis(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'&&e.offsetHeight>0;}
+ function busy(){return vis('introSplash')||vis('sgPromo')||vis('sgGate')||vis('pgModal')||vis('sgShop')||!!document.getElementById('admLogin');}
+ window.scPopClose=function(off){
+  if(off){try{localStorage.setItem('sga_scpop_off',today());}catch(e){}}
+  var p=document.getElementById('scPop'); if(p){p.classList.remove('on');setTimeout(function(){p.remove();},250);}
+ };
+ window.scPopGo=function(k){scPopClose(false);setTimeout(function(){try{ if(k==='lv')openPage('레벨테스트'); else if(k==='q')sgxStart('daily'); }catch(e){}},260);return false;};
+ function show(){
+  if(document.getElementById('scPop'))return;
+  window._sgPopShown=1; try{sessionStorage.setItem('sga_pop1','1');}catch(e){}
+  var m=document.createElement('div'); m.id='scPop'; m.setAttribute('role','dialog'); m.setAttribute('aria-label','585회 토익 성적 발표 안내');
+  m.innerHTML='<div class="sc-card">'
+   +'<div class="sc-hd"><span class="sc-k">585회 토익 성적 발표</span><span class="sc-t">점수, 생각대로 나왔나요?</span><span class="sc-s">다음 시험 전에 지금 실력부터 확인하세요</span></div>'
+   +'<div class="sc-ph"><img src="img/pop/fd_model2.jpg" alt="산본글로벌어학원"></div>'
+   +'<ul class="sc-li">'
+   +'<li><i>1</i><span><b>무료 레벨테스트 10분</b> — 지금 실력을 바로 알려 드려요</span></li>'
+   +'<li><i>2</i><span>토익 <b>맛보기 5문제</b> — 누구나 무료, 매일 바뀌어요</span></li>'
+   +'<li><i>3</i><span>토익반 등록하면 <b>1년 동안 매달</b> 「산본글로벌 실전 모의고사」</span></li>'
+   +'<li><i>4</i><span>겨울방학 얼리버드 <b>2차 마감 12/26(토)</b> · 교재 증정 · 메가커피 쿠폰</span></li>'
+   +'</ul>'
+   +'<a class="sc-go" href="#" onclick="return scPopGo(\'lv\')">무료 레벨테스트 10분 시작</a>'
+   +'<a class="sc-go s2" href="#" onclick="return scPopGo(\'q\')">📝 토익 맛보기 5문제 풀기</a>'
+   +'<a class="sc-go s2" href="tel:0314666969" style="background:#fff;border:2px solid #0F7B6C" onclick="scPopClose(false)">전화 상담 031-466-6969</a>'
+   +'<div class="sc-ft"><a href="#" onclick="scPopClose(false);try{openPage(\'겨울방학특강\');}catch(e){}return false;">겨울방학 특강 자세히</a><a href="#" onclick="scPopClose(true);return false;">오늘 하루 안보기</a></div>'
+   +'<div class="sc-lg">산본글로벌어학원 · 학원등록번호 제2234호(경기도군포의왕교육지원청)</div>'
+   +'</div><button class="sc-x" type="button" aria-label="닫기" onclick="scPopClose(false)">✕</button>';
+  m.addEventListener('click',function(e){if(e.target===m)scPopClose(false);});
+  document.body.appendChild(m); requestAnimationFrame(function(){m.classList.add('on');});
+ }
+ if(!force()&&hidden())return;
+ window._tkPend=true;
+ function start(){var n=0,calm=0,t=setInterval(function(){n++;if(n>120){clearInterval(t);window._tkPend=false;return;}if(busy()){calm=0;return;}if(++calm>=2){clearInterval(t);window._tkPend=false;show();}},500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 <style id="tkPopCss">
 #tkPop{position:fixed;inset:0;z-index:2147483646;background:rgba(8,63,56,.62);display:flex;align-items:center;justify-content:center;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .25s}
 body.has-tab #tkPop{padding-bottom:calc(var(--sg-tabh,80px) + 90px + env(safe-area-inset-bottom,0px))}
@@ -22809,6 +22877,7 @@ body.has-tab #tkPop .tk-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area
   var auto=setInterval(function(){if(!document.getElementById('tkPop')){clearInterval(auto);return;}var k=Math.round(r.scrollLeft/r.clientWidth);r.scrollTo({left:((k+1)%L.length)*r.clientWidth,behavior:'smooth'});},3500);
   r.addEventListener('touchstart',function(){clearInterval(auto);},{passive:true});
  }
+ if(!force()&&window._sc585)return; /* 12/22~26 585 팝업 기간 */
  if(!force()&&((Date.now()<OPEN&&!admin())||hidden()))return;
  window._tkPend=true;
  function start(){var n=0,calm=0,t=setInterval(function(){n++;if(n>120){clearInterval(t);window._tkPend=false;return;}if(busy()){calm=0;return;}if(++calm>=2){clearInterval(t);window._tkPend=false;show();}},500);}
