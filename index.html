@@ -5479,6 +5479,85 @@ sgLb.i=0;
 
 #hero{display:none!important}
 </style>
+
+<!-- ══ 첫 화면 상담 버튼 (2026-12-22 22:0x 대표님 「홈페이지 첫 화면을 올려」) — 홈 화면에서만 보임 ══ -->
+<style>#sgHero{--teal:#0E7C7B;--teal2:#14A3A0;--deep:#0B5D5C;--gold:#C9A15B;--cream:#F6FBFA;--ink:#1F2A2A}
+#sgHero *{box-sizing:border-box;margin:0;padding:0}
+#sgHero{position:relative;z-index:62;font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo",sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+#sgHero a{text-decoration:none;color:inherit}
+#sgHero .hero{max-width:1180px;margin:0 auto;padding:28px 20px 18px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
+#sgHero .badge{display:inline-flex;gap:6px;align-items:center;background:#E6F4F3;color:var(--deep);font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px}
+#sgHero .badge i{width:8px;height:8px;border-radius:50%;background:var(--teal2);display:inline-block}
+#sgHero h1{word-break:keep-all;font-size:44px;line-height:1.22;letter-spacing:-1.2px;margin:14px 0 10px}
+#sgHero h1 em{font-style:normal;color:var(--teal)}
+#sgHero .sub{font-size:17px;color:#4A5858;line-height:1.6}
+#sgHero .cta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+#sgHero .btn{display:flex;align-items:center;justify-content:center;gap:10px;height:64px;border-radius:16px;font-size:18px;font-weight:800;box-shadow:0 6px 18px rgba(14,124,123,.12);transition:transform .15s ease}
+#sgHero .btn:active{transform:scale(.98)}
+#sgHero .btn.lv{grid-column:1/-1;height:74px;font-size:21px;background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff}
+#sgHero .btn.lv small{font-size:14px;font-weight:600;opacity:.9}
+#sgHero .btn.tel{background:#fff;color:var(--deep);border:2px solid var(--teal)}
+#sgHero .btn.kakao{background:#FEE500;color:#3A1D1D}
+#sgHero .btn.place{grid-column:1/-1;background:#03C75A;color:#fff;height:58px;font-size:17px}
+#sgHero .btn svg{width:22px;height:22px}
+#sgHero .cal{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+#sgHero .cal span{background:#fff;border:1px solid #D7E9E8;border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600}
+#sgHero .cal span b{color:var(--teal)}
+#sgHero .teachers{background:#fff;border-radius:24px;padding:20px;box-shadow:0 10px 30px rgba(11,93,92,.08)}
+#sgHero .teachers h2{font-size:18px;margin-bottom:4px}
+#sgHero .teachers p{font-size:13px;color:#5B6B6B;margin-bottom:14px}
+#sgHero .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#sgHero .t{text-align:center}
+#sgHero .t .ph{width:100%;aspect-ratio:1;border-radius:18px;overflow:hidden;background:#EAF5F4}
+#sgHero .t img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#sgHero .t b{display:block;font-size:14px;margin-top:6px}
+#sgHero .t small{font-size:12px;color:var(--teal);font-weight:700}
+#sgHero .loc{max-width:1180px;margin:0 auto;padding:0 20px 24px;font-size:14px;color:#4A5858;display:flex;gap:16px;flex-wrap:wrap}
+#sgHero .loc b{color:var(--deep)}
+@media(max-width:860px){#sgHero .hero{grid-template-columns:1fr;padding:18px 16px 10px;gap:18px}
+#sgHero h1{font-size:27px;letter-spacing:-.8px}
+#sgHero .sub{font-size:15px}
+#sgHero .btn{height:56px;font-size:15px;border-radius:14px;white-space:nowrap;gap:6px}
+#sgHero .btn svg{width:18px;height:18px}
+#sgHero .btn.lv{height:64px;font-size:18px}
+#sgHero .btn.place{height:52px;font-size:15px}
+#sgHero .teachers{padding:16px;border-radius:20px}
+#sgHero .grid{grid-template-columns:repeat(3,1fr);gap:8px}
+#sgHero .loc{padding:0 16px 16px}
+}
+#sgHero h1,#sgHero h2,#sgHero p{margin:0}#sgHero h1{margin:14px 0 10px}#sgHero .teachers h2{margin-bottom:4px}#sgHero .teachers p{margin-bottom:14px}</style>
+<div id="sgHero"><div class="hero">
+ <section>
+  <span class="badge"><i></i>2027년 1월 개강 · 지금 상담 접수 중</span>
+  <h1>내 실력부터 <em>10분</em>에 확인하고,<br>나에게 맞는 수업을 고르세요</h1>
+  <p class="sub">토익 · 토스 · 오픽 · 영어회화 · 일본어 · 중국어<br>산본역 바로 앞, 산본글로벌어학원</p>
+  <div class="cta">
+   <a class="btn lv" href="level.html">무료 레벨테스트 10분 <small>지금 바로 시작 ›</small></a>
+   <a class="btn tel" href="tel:0314666969"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>전화 031-466-6969</a>
+   <a class="btn kakao" href="https://pf.kakao.com/_xbxkCFX/chat" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l3.9-2.6c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg>카톡 상담</a>
+   <a class="btn place" href="https://m.place.naver.com/place/1554688156/home" target="_blank" rel="noopener">N 네이버 플레이스 · 예약 · 길찾기 ›</a>
+  </div>
+  <div class="cal">
+   <span><b>월·수</b> 1/4(월) 개강</span>
+   <span><b>화·목</b> 1/5(화) 개강</span>
+   <span><b>새벽반</b> 1/5(화) 개강</span>
+   <span><b>토요반</b> 1/2(토) 개강</span>
+  </div>
+ </section>
+ <aside class="teachers">
+  <h2>산본글로벌 강사진</h2>
+  <p>과목마다 전담 강사가 끝까지 함께합니다</p>
+  <div class="grid">
+   <div class="t"><div class="ph"><img src="img/teachers/eng_13.png" alt="송윤정"></div><b>송윤정</b><small>토익 스파르타</small></div>
+   <div class="t"><div class="ph"><img src="img/teachers/elly.png" alt="엘리 킴"></div><b>엘리 킴</b><small>토익 정규반</small></div>
+   <div class="t"><div class="ph"><img src="img/teachers/eng_14.png" alt="유미용"></div><b>유미용</b><small>토스·오픽</small></div>
+   <div class="t"><div class="ph"><img src="img/teachers/eng_11.png" alt="제롤린"></div><b>제롤린</b><small>원어민 회화</small></div>
+   <div class="t"><div class="ph"><img src="img/teachers/jpn_4.png" alt="모모코"></div><b>모모코</b><small>원어민 일본어</small></div>
+   <div class="t"><div class="ph"><img src="img/teachers/chn_1.png" alt="하홍금"></div><b>하홍금</b><small>원어민 중국어</small></div>
+  </div>
+ </aside>
+</div><div class="loc"><span><b>위치</b> 산본역 3번 출구 롯데프라자 7층</span><span><b>상담</b> 031-466-6969</span><span><b>1월 1일</b> 신정 휴강</span></div></div>
+<script>(function(){function f(){var h=document.getElementById("sgHero");if(h)h.style.display=/p=/.test(decodeURIComponent(location.hash))?"none":"";}f();addEventListener("hashchange",f);})();</script>
 <section id="heroShelf"></section>
 <section class="hero" id="hero">
   <video class="hero-vid" autoplay muted loop playsinline preload="metadata"><source src="media/promo.mp4" type="video/mp4"></video>
