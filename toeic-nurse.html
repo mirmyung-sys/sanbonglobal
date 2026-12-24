@@ -78,4 +78,17 @@ section.card:last-of-type{grid-column:1/-1}section.card:last-of-type .pad{max-wi
 <a class="cta" href="tel:0314666969">☎ 031-466-6969 무료 레벨테스트</a>
 <div class="foot"><b>산본글로벌어학원</b><br>산본역 3번 출구 도보 1분 · 롯데프라자 7층<div class="others"><a href="toeic.html">토익 과정 안내</a><a href="toeic-how.html">토익 이렇게 배워요</a><a href="index.html">홈으로</a></div></div></div></section>
 </div><a class="fab" href="tel:0314666969">☎ 무료 상담 031-466-6969</a><script src="sga-guide.js?v=1122"></script><script src="nop.js?v=1122"></script>
+<script id="sgaAdLog">/* 2026-12-24 광고클릭 IP 기록(부정클릭 후보) — 네이버 광고로 들어온 방문만, 90일 뒤 자동 삭제 */
+(function(){try{
+var U='https://script.google.com/macros/s/AKfycbzu-0VjSrSitQKr8o9W1RVYLZdxDzU7PNovqwpVX0rmw2EwkXDS0sjA7MgQJ0Jj6Sdc/exec';
+var q=new URLSearchParams(location.search),ad=/n_media|n_query|n_keyword|NaPm|n_ad/.test(location.search);
+var S=sessionStorage,t0=Date.now();
+if(!ad&&!S.getItem('sgaAd'))return;
+function send(type,ip){var b=new URLSearchParams({action:'adclick',type:type,ip:ip||'',sec:Math.round((Date.now()-t0)/1000),kw:q.get('n_keyword')||q.get('n_query')||'',rank:q.get('n_rank')||'',ad:q.get('n_ad')||q.get('n_ad_group')||'',page:location.pathname,ua:/Mobi/.test(navigator.userAgent)?'m':'pc',test:/sgatest/.test(location.search)?'1':''});
+ if(navigator.sendBeacon)navigator.sendBeacon(U,b);else fetch(U,{method:'POST',mode:'no-cors',body:b});}
+function withIp(cb){var ip=S.getItem('sgaIp');if(ip)return cb(ip);fetch('https://api.ipify.org?format=json').then(function(r){return r.json()}).then(function(j){S.setItem('sgaIp',j.ip);cb(j.ip)}).catch(function(){cb('')});}
+if(ad){S.setItem('sgaAd','1');withIp(function(ip){send('in',ip)});}
+addEventListener('pagehide',function(){send('out',S.getItem('sgaIp')||'')});
+}catch(e){}})();</script>
+
 </body></html>
