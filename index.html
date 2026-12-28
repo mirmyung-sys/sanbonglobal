@@ -5627,6 +5627,7 @@ sgLb.i=0;
 <script>(function(){function mv(){var o=document.getElementById('openAd'),h=document.getElementById('sgHero');if(o&&h&&h.previousElementSibling!==o)h.parentNode.insertBefore(o,h);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mv);else mv();})();</script>
 <!-- 2026-12-28 19:37 대표님 「맨위로 올려」 — 광고칸을 헤더 바로 밑(첫 화면 맨 위)으로 -->
 <!-- 2026-12-28 18:54 대표님 「개강확정 팝업창 말고 눈사람 밑에 아키강의실 밑으로 내리고 개설확정 개설모집중 토익 토스 오픽 카추사 간호사 그 옆에 광고로 만들어서 올려」 -->
+<style id="rsvNvCss">.rsv-way.rsv-nvw{border-color:#03C75A!important;background:#F1FCF5!important;text-decoration:none}.rsv-way .ic.nv{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;background:#03C75A;color:#fff;font-weight:900;font-size:18px;font-style:normal}.rsv-nvw .tag{background:#03C75A!important;color:#fff!important}.rsv-nvbox{margin:14px 0 4px;padding:14px;border-radius:14px;background:#F1FCF5;border:1.5px solid #03C75A}.rsv-nvbox b{display:block;font-size:15px;font-weight:900;color:#0A7A3C}.rsv-nvbox span{display:block;font-size:13px;font-weight:700;color:#3f4757;margin-top:4px;line-height:1.5}.rsv-nvbtns{display:flex;gap:8px;margin-top:10px}.rsv-nvbtns a{flex:1;text-align:center;padding:11px 6px;border-radius:10px;font-weight:900;font-size:14px;text-decoration:none;background:#03C75A;color:#fff!important}.rsv-nvbtns a+a{background:#fff;color:#03A94D!important;border:1.5px solid #03C75A}</style>
 <style id="oadCss">
 #openAd{max-width:1200px;margin:14px auto 14px;padding:0 16px;box-sizing:border-box}
 #openAd .oa-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
@@ -6714,6 +6715,7 @@ function rsvStep1(){
  '<button class="rsv-way" onclick="rsvPick(\'visit\',\'방문 상담\')"><span class="ic">&#127979;</span><span><b>방문 상담 예약</b><span>레벨테스트 + 상담까지 한 번에 (약 40분)</span></span><span class="tag">추천</span></button>'+
  '<button class="rsv-way" onclick="rsvPick(\'call\',\'전화 상담 예약\')"><span class="ic">&#128198;</span><span><b>전화 상담 예약</b><span>원하는 시간에 저희가 전화드립니다</span></span></button>'+
  '<button class="rsv-way" onclick="rsvPick(\'kakao\',\'카카오톡 상담\')"><span class="ic">&#128172;</span><span><b>카카오톡으로 문의</b><span>편한 시간에 채팅으로</span></span></button>'+
+ '<a class="rsv-way rsv-nvw" href="https://m.place.naver.com/place/1554688156/home" target="_blank" rel="noopener" onclick="try{sgTrack(\'rsv_naver\')}catch(e){}"><span class="ic nv">N</span><span><b>네이버 플레이스에서 보기</b><span>저장·길찾기 · 방문 후기 확인</span></span><span class="tag">네이버</span></a>'+
  '</div><p class="rsv-note">전화가 어려우시면 예약을 남겨주세요. 영업시간 내에 순서대로 연락드립니다.</p>';
 }
 function rsvPick(way,label){RSV.way=way;RSV.wayLabel=label;rsvStep2();}
@@ -6778,6 +6780,7 @@ function rsvStep3(){
  '<button class="rsv-kko" onclick="rsvKko()"><span>&#128172;</span><span>카카오톡 채널로 문의하기</span></button>'+
  '<a class="rsv-tel" href="tel:'+RSV_TEL_RAW+'"><span>&#128222;</span><span>바로 전화하기 '+RSV_TEL+'</span></a>'+
  '</div>'+
+ '<div class="rsv-nvbox"><b>네이버 플레이스도 함께 열어 두세요</b><span>저장해 두시면 길찾기·연락이 쉬워집니다. 상담 받으신 뒤 네이버에 후기를 남겨 주시면 큰 힘이 됩니다.</span><div class="rsv-nvbtns"><a href="https://m.place.naver.com/place/1554688156/home" target="_blank" rel="noopener" onclick="try{sgTrack(\'rsv_nv_home\')}catch(e){}">N 플레이스 저장·길찾기</a><a href="https://m.place.naver.com/place/1554688156/review/visitor" target="_blank" rel="noopener" onclick="try{sgTrack(\'rsv_nv_review\')}catch(e){}">✍ 네이버 리뷰 쓰기</a></div></div>'+
  '<div class="rsv-btns"><button class="rsv-back" onclick="rsvStep2()">수정하기</button><button class="rsv-go" onclick="rsvClose()">닫기</button></div>'+
  '<p class="rsv-note">※ 접수 후 영업시간 내에 담당자가 연락드려 일정을 확정합니다. 예약 없이 방문하셔도 상담 가능하지만, 상담이 겹치면 기다리실 수 있습니다.</p>';
 }
