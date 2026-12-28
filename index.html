@@ -5632,7 +5632,8 @@ sgLb.i=0;
 #openAd .oa-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 #openAd .oa-h b{font-size:24px;font-weight:900;color:#0F7B6C;letter-spacing:-.04em}
 #openAd .oa-h span{font-size:14px;font-weight:800;color:#E0362C!important}
-#openAd .oa-row{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+#openAd .oa-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:thin}
+#openAd .oa-c{flex:0 0 calc((100% - 48px)/5);scroll-snap-align:start}
 #openAd .oa-c{display:flex;flex-direction:column;background:#fff;border:1.5px solid #E8DCCF;border-radius:18px;overflow:hidden;text-decoration:none;color:#1F1A17;box-shadow:0 6px 18px rgba(15,123,108,.10);transition:transform .2s,box-shadow .2s}
 #openAd .oa-c:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,123,108,.18)}
 #openAd .oa-p{position:relative;height:190px;background-size:cover;background-position:center}
@@ -5656,15 +5657,18 @@ sgLb.i=0;
 }
 </style>
 <section id="openAd" data-nop-keep="1" aria-label="토익은 기본, 토스·오픽까지">
- <div class="oa-h"><b>토익은 기본, 토스·오픽까지</b><span>토익·토스 1월 개강 확정 · 토스·오픽 2월 개강 모집중 · 031-466-6969</span></div>
+ <div class="oa-h"><b>토익은 기본, 토스·오픽까지</b><span>토익·토스 1월 개강 확정 · 토스·오픽 2월 개강 모집중 · 일대일·퍼스널 1:1 · 031-466-6969</span></div>
  <div class="oa-row">
   <a class="oa-c" href="#" onclick="try{openPage('수강신청');bkGo('토익')}catch(e){location.href='toeic.html'};return false;"><div class="oa-p fc"><span class="oa-tag">개설 확정</span><img src="img/teachers/eng_13.png" alt="송윤정 강사" loading="lazy"></div><div class="oa-tx"><span class="oa-k">TOEIC</span><span class="oa-t">토익 스파르타<br>초급 · 중급</span><span class="oa-s">1/4(월) 개강 · 월~금 매일<br>토익 만점 강사 송윤정</span><span class="oa-go">수강신청 ›</span></div></a>
   <a class="oa-c" href="#" onclick="try{openPage('수강신청');bkGo('토스')}catch(e){};return false;"><div class="oa-p fc or"><span class="oa-tag">1월 개강 확정</span><img src="img/teachers/eng_15.png" alt="김현정 강사" loading="lazy"></div><div class="oa-tx"><span class="oa-k">TOEIC SPEAKING</span><span class="oa-t">토스<br>1월 개강 확정</span><span class="oa-s">정규 오전반 화·목 · 김현정<br>방학특강 화·목 · 켈리</span><span class="oa-go">수강신청 ›</span></div></a>
   <a class="oa-c" href="#" onclick="try{openPage('수강신청');bkGo('토스')}catch(e){};return false;"><div class="oa-p fc"><span class="oa-tag g">2월 개강 모집중</span><img src="img/teachers/kelly.png" alt="켈리 강사" loading="lazy"></div><div class="oa-tx"><span class="oa-k">TOEIC SPEAKING · OPIc</span><span class="oa-t">토스·오픽<br>2월 개강 모집중</span><span class="oa-s">화·목반 · 켈리 강사<br>삼성전자 임직원 가르친 오픽 전문</span><span class="oa-go">수강신청 ›</span></div></a>
   <a class="oa-c" href="#" onclick="try{noticeOpen('n37')}catch(e){};return false;"><div class="oa-p" style="background-image:url(img/katusa_hero.jpg?v=1215k);background-position:42% center"><span class="oa-tag g">개강 모집중</span></div><div class="oa-tx"><span class="oa-k">KATUSA</span><span class="oa-t">카투사<br>지원 점수반</span><span class="oa-s">토익 780 · 토스 140<br>오픽 IM2</span><span class="oa-go">지원 조건 보기 ›</span></div></a>
   <a class="oa-c" href="#" onclick="try{noticeOpen('n41')}catch(e){location.href='toeic-nurse.html'};return false;"><div class="oa-p" style="background-image:url(img/nurse_hero.jpg);background-position:center 35%"><span class="oa-tag g">개강 모집중</span></div><div class="oa-tx"><span class="oa-k">NURSING TOEIC</span><span class="oa-t">간호학과<br>토익</span><span class="oa-s">대학병원 목표 800점<br>방학 2개월 과정</span><span class="oa-go">간호학과 토익 보기 ›</span></div></a>
+ <a class="oa-c" href="one1.html"><div class="oa-p" style="background-image:url(img/one_chn.jpg);background-position:center 30%"><span class="oa-tag g">원하는 날 시작</span></div><div class="oa-tx"><span class="oa-k">1:1 PRIVATE</span><span class="oa-t">일대일<br>맞춤 수업</span><span class="oa-s">영어 · 일본어 · 중국어<br>10·20시간권 · 요일·시간 자유</span><span class="oa-go">일대일 보기 ›</span></div></a>
+  <a class="oa-c" href="personal.html"><div class="oa-p" style="background-image:url(img/one_jpn.jpg);background-position:62% center"><span class="oa-tag">NEW</span></div><div class="oa-tx"><span class="oa-k">PERSONAL 1:1</span><span class="oa-t">퍼스널<br>일본어 · 중국어</span><span class="oa-s">매주 같은 요일 고정 1:1<br>A과정 50분 · B과정 80분</span><span class="oa-go">퍼스널 과정 보기 ›</span></div></a>
  </div>
 </section>
+<script id="oadRot">(function(){try{if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;var r=document.querySelector('#openAd .oa-row');if(!r)return;var hold=0;function stop(){hold=Date.now()+6000}['mouseenter','touchstart','pointerdown','wheel'].forEach(function(e){r.addEventListener(e,stop,{passive:true})});setInterval(function(){if(document.hidden||Date.now()<hold)return;var c=r.querySelector('.oa-c');if(!c)return;var w=c.getBoundingClientRect().width+12;if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)r.scrollTo({left:0,behavior:'smooth'});else r.scrollBy({left:w,behavior:'smooth'})},3500)}catch(e){}})();</script>
 
 <script>
 (function(){
