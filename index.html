@@ -23093,6 +23093,54 @@ body.has-tab #p3Pop .p3x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area-
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 </script>
+<!-- 2026-12-29 11:19 대표님 「이대로 만들어봐 똑같이 우리 강의된걸로 팝업창으로 뜨게 해서 1/2일까지 얼리버드 3차」 — 금정이지 겨울방학특강 공지 형식(얼리버드 티켓 + 과목별 반 안내) 팝업. ~2027-01-02까지 · 검수 ?gjpop=1 -->
+<style id="gjPopCss">
+#gjPop{position:fixed;inset:0;z-index:2147483646;background:rgba(8,63,56,.62);display:flex;align-items:center;justify-content:center;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .25s}
+body.has-tab #gjPop{padding-bottom:calc(var(--sg-tabh,80px) + 90px + env(safe-area-inset-bottom,0px))}
+#gjPop.on{opacity:1}
+#gjPop .gj-card{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 22px 60px rgba(0,0,0,.4);border:1px solid #CDE9E3}
+#gjPop .gj-sc{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#gjPop .gj-sc img{display:block;width:100%;height:auto}
+#gjPop .gj-hint{position:sticky;bottom:0;text-align:center;font-size:13px;font-weight:800;color:#0F7B6C;background:linear-gradient(transparent,#fff 60%);padding:14px 0 6px}
+#gjPop .gj-go{display:block;margin:8px 12px 0;padding:13px;border-radius:12px;background:#0F7B6C;color:#FFF8EC;text-align:center;font-weight:900;font-size:16px;text-decoration:none}
+#gjPop .gj-ft{display:flex;justify-content:space-between;align-items:center;padding:9px 16px 11px;font-size:13px;color:#5A5750}
+#gjPop .gj-ft a{color:#5A5750;text-decoration:underline;font-weight:700}
+#gjPop .gj-x{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:60px;height:60px;border-radius:50%;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFD75E,#E8A912);border:3px solid #fff;color:#3A2410;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 6px 20px rgba(10,81,72,.38)}
+body.has-tab #gjPop .gj-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area-inset-bottom,0px))}
+</style>
+<script id="gjPopJs">
+(function(){
+ function today(){var d=new Date(Date.now()+9*3600e3);return d.toISOString().slice(0,10);}
+ var F=/[?&]gjpop=1/.test(location.search), KEY='sga_gjpop_off';
+ if(!F&&today()>'2027-01-02')return;
+ try{if(!F&&localStorage.getItem(KEY)===today())return;}catch(e){}
+ window._sc585=1; window._tkPend=true;
+ function vis(id){var e=document.getElementById(id);return e&&getComputedStyle(e).display!=='none'&&e.offsetHeight>0;}
+ function busy(){return vis('introSplash')||vis('sgPromo')||vis('sgGate')||vis('pgModal')||vis('sgShop')||vis('scPop')||!!document.getElementById('admLogin');}
+ window.gjPopClose=function(off){if(off){try{localStorage.setItem(KEY,today());}catch(e){}}var p=document.getElementById('gjPop');if(p){p.classList.remove('on');setTimeout(function(){p.remove();},250);}};
+ function show(){
+  if(document.getElementById('gjPop'))return; window._sgPopShown=1;
+  var v='?v=1229c',im=function(n,a){return '<img src="img/gjpop_'+n+'.jpg'+v+'" alt="'+a+'" loading="'+(n==='eb'?'eager':'lazy')+'">';};
+  var m=document.createElement('div');m.id='gjPop';m.setAttribute('role','dialog');m.setAttribute('aria-label','겨울방학특강 얼리버드 3차 안내');
+  m.innerHTML='<div class="gj-card"><div class="gj-sc">'
+   +im('eb','겨울방학특강 얼리버드 3차 · 1월 2일(토)까지 · 수강료 최대 20만원 할인 · 메가커피 쿠폰 증정')
+   +im('p1','2027 겨울방학 특강 · 초급·중급 토익 — 스파르타 송윤정 · 정규반 엘리 킴')
+   +im('p2','토스·오픽 — 토스 정규 오전반 김현정·방학특강 켈리 개설 확정 · 오픽 저녁반 6:20·토스 저녁반 8:00 모집중 · 토스·오픽 정규 한 달 8회 190,000원')
+   +im('p3','토플·JLPT — 토플 겨울 집중반 김현정 · JLPT N2 서정아 · N3 김민정')
+   +im('p4','영어회화·일본어·중국어 — 원어민 영어회화 제롤린 · 새벽·저녁반 · 영어회화 주말반 김현정 모집중 · 일본어 첫걸음 토요특강 · 스피킹 중국어')
+   +'<a href="personal.html" onclick="gjPopClose(false)" style="display:block">'+im('p5','1:1 퍼스널 — 원하는 요일·시간, 60분 12회 또는 90분 8회 · 눌러서 자세히 보기')+'</a>'
+   +'<div class="gj-hint">↓ 아래로 내리면 과목별 시간표</div></div>'
+   +'<a class="gj-go" href="tel:0314666969" onclick="gjPopClose(false)">📞 상담 예약 031-466-6969</a>'
+   +'<div class="gj-ft"><a href="#" onclick="gjPopClose(false);try{openPage(\'겨울방학특강\');}catch(e){}return false;">겨울방학 특강 전체 보기</a><a href="#" onclick="gjPopClose(true);return false;">오늘 하루 안보기</a></div>'
+   +'</div><button class="gj-x" type="button" aria-label="닫기" onclick="gjPopClose(false)">✕</button>';
+  m.addEventListener('click',function(e){if(e.target===m)gjPopClose(false);});
+  var sc=m.querySelector('.gj-sc'),h=m.querySelector('.gj-hint');sc.addEventListener('scroll',function(){if(sc.scrollTop>60)h.style.display='none';},{passive:true});
+  document.body.appendChild(m);requestAnimationFrame(function(){m.classList.add('on');});
+ }
+ function start(){var n=0,calm=0,t=setInterval(function(){n++;if(n>120){clearInterval(t);window._tkPend=false;return;}if(busy()){calm=0;return;}if(++calm>=2){clearInterval(t);window._tkPend=false;show();}},500);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 <style id="tkPopCss">
 #tkPop{position:fixed;inset:0;z-index:2147483646;background:rgba(8,63,56,.62);display:flex;align-items:center;justify-content:center;padding:14px 14px calc(96px + env(safe-area-inset-bottom,0px));opacity:0;transition:opacity .25s}
 body.has-tab #tkPop{padding-bottom:calc(var(--sg-tabh,80px) + 90px + env(safe-area-inset-bottom,0px))}
