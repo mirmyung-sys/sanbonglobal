@@ -23120,9 +23120,10 @@ body.has-tab #gjPop .gj-x{bottom:calc(var(--sg-tabh,80px) + 14px + env(safe-area
  window.gjPopClose=function(off){if(off){try{localStorage.setItem(KEY,today());}catch(e){}}var p=document.getElementById('gjPop');if(p){p.classList.remove('on');setTimeout(function(){p.remove();},250);}};
  function show(){
   if(document.getElementById('gjPop'))return; window._sgPopShown=1;
-  var v='?v=1229e',im=function(n,a){return '<img src="img/gjpop_'+n+'.jpg'+v+'" alt="'+a+'" loading="'+(n==='eb'?'eager':'lazy')+'">';};
+  var v='?v=1229f',im=function(n,a){return '<img src="img/gjpop_'+n+'.jpg'+v+'" alt="'+a+'" loading="'+(n==='eb'||n==='ann'?'eager':'lazy')+'">';};
   var m=document.createElement('div');m.id='gjPop';m.setAttribute('role','dialog');m.setAttribute('aria-label','겨울방학특강 얼리버드 3차 안내');
   m.innerHTML='<div class="gj-card"><div class="gj-sc">'
+   +im('ann','산본이지어학원이 산본글로벌어학원으로 새롭게 바뀌었습니다 · 강사님 그대로 · 위치 그대로 · 전화번호 그대로 · 산본이지어학원의 모든 혜택을 그대로 담아 더 많은 서비스와 더 많은 혜택을 드리도록 하겠습니다')
    +im('eb','겨울방학특강 얼리버드 3차 · 1월 2일(토)까지 · 등록하면 교재 1권 무료 증정 · 메가커피 쿠폰 증정')
    +im('p1','2027 겨울방학 특강 · 초급·중급 토익 — 스파르타 송윤정 · 정규반 엘리 킴')
    +im('p2','토스·오픽 — 토스 정규 오전반 김현정·방학특강 켈리·송윤정 토스·오픽 한달특강(월·수·금 2:10·4:00) 개설 확정 · 오픽 저녁반 6:20·토스 저녁반 8:00 모집중 · 토스·오픽 정규 한 달 8회 190,000원')
