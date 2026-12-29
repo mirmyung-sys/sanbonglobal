@@ -5076,6 +5076,7 @@ html.sg-nov .ev-oct{display:none!important}html:not(.sg-nov) .ev-nov{display:non
 <!-- 2026-12-09 15:41 대표님 「겨울방학 오픽 토스 만점강사한테 스파르타 한달 끝내기」 월·수·금(금 격주) 14:10~15:40 / 16:00~17:30 · 90분 총 10회 · 290,000원 --><!-- 2026-12-09 17:30 대표님 「일본어 팝업창으로 올려 일본어 입문반」 — 팝업 첫 장 c6_jpfirst --><body><!-- 2026-12-29 대표님 「야구장 광고판처럼 얇은 띠가 계속 돌게」 — 맨 위 흐르는 띠(멈춤: 마우스 올리면) -->
 <style>
 #sgTk{position:relative;z-index:62;overflow:hidden;height:40px;background:linear-gradient(90deg,#FFC93C,#FFE27A 50%,#FFC93C);border-top:2px solid #E5484D;border-bottom:2px solid #E5484D;font-family:Pretendard,'Noto Sans KR',sans-serif}
+#sgTk.fx{position:fixed;top:0;left:0;right:0;z-index:9500;box-shadow:0 2px 10px rgba(0,0,0,.18)}#sgTkPh{display:none}#sgTkPh.on{display:block}
 #sgTk .tk-row{display:flex;width:max-content;height:40px;align-items:center;animation:sgTkMove 70s linear infinite;will-change:transform}
 #sgTk:hover .tk-row{animation-play-state:paused}
 #sgTk .tk-row a{flex:none;color:#0A4A42;text-decoration:none;font-weight:800;font-size:15px;white-space:nowrap;padding:0 4px;letter-spacing:-.01em}
@@ -25653,5 +25654,5 @@ function withIp(cb){var ip=S.getItem('sgaIp');if(ip)return cb(ip);fetch('https:/
 if(ad){S.setItem('sgaAd','1');withIp(function(ip){send('in',ip)});}
 addEventListener('pagehide',function(){send('out',S.getItem('sgaIp')||'')});
 }catch(e){}})();</script>
-<script>/* 12/26 16:34 대표님 「토스오전오후개강확정, 오픽정규반 모집중 넣어」 — 맨 위 고정 */(function(){function t(){var e=document.getElementById("sgTk");if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}[0,500,1500,3000,6000].forEach(function(d){setTimeout(t,d)});window.addEventListener("load",t);})();</script></body>
+<script>/* 12/26 16:34 대표님 「토스오전오후개강확정, 오픽정규반 모집중 넣어」 — 맨 위 고정 */(function(){function t(){var e=document.getElementById("sgTk");if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}[0,500,1500,3000,6000].forEach(function(d){setTimeout(t,d)});window.addEventListener("load",t);})();</script><script>/* 12/29 「띠는 왜 없어졌어」 — 내리면 띠가 화면 위에 붙어 계속 보이게 */(function(){var t=document.getElementById("sgTk");if(!t)return;var ph=document.createElement("div");ph.id="sgTkPh";t.parentNode.insertBefore(ph,t.nextSibling);var y0=0;function m(){if(!t.classList.contains("fx"))y0=t.getBoundingClientRect().top+scrollY;}function f(){m();var on=scrollY>y0;if(on!==t.classList.contains("fx")){ph.style.height=t.offsetHeight+"px";t.classList.toggle("fx",on);ph.classList.toggle("on",on);}}addEventListener("scroll",f,{passive:true});addEventListener("resize",function(){t.classList.remove("fx");ph.classList.remove("on");f();});f();})();</script></body>
 </html>
