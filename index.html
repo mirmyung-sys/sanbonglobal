@@ -24095,11 +24095,15 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
    t:[['하홍금','chn_1','원어민 · 초중급 · 고급','발음·성조부터 고급 회화까지'],['오금한','chn_5','입문 · 중급','처음 배우는 분도 편하게'],['현지인','chn_7','중고급 · 새벽반','시험과 회화를 함께']],
    f:[['단계','입문 → 초중급 → 중급 → 중고급 → 고급'],['시간','평일 저녁 6시 20분~8시 30분 사이 시작 / 토요일 오전 10시~오후 1시 / 새벽반 화·수·목 6시 30분'],['HSK','HSK 탭에서 3·4급 · 5·6급 · 토요반 · HSK와 회화를 같이 듣는 반을 모집하고 있습니다']]}
  };
+ /* 2026-12-29 21:00 대표님 「지금해」 — 폰에서 반 고르기가 2.5화면 아래 → 위: 제목·강사 얼굴(짧게) / 가운데: 반 목록 / 아래: 큰 이력 사진·이력·특징 (11/23 「강사 먼저」는 위 강사 얼굴줄로 유지) */
  function bkIntro(k){var I=BKINTRO[k];if(!I)return '';
-  return '<div class="bk-intro"><h3>'+esc(I.h)+'</h3><p class="ld">'+esc(I.l)+'</p>'
+  return '<div class="bk-intro bk-top"><h3>'+esc(I.h)+'</h3><p class="ld">'+esc(I.l)+'</p>'
+   +'<div class="tch">'+I.t.map(function(x){return '<div class="tc1"><img src="img/teachers/'+x[1]+'.png" alt="'+esc(x[0])+' 강사" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(x[0])+'</b><em>'+esc(x[2])+'</em><span>'+esc(x[3])+'</span></div></div>';}).join('')+'</div>'
+   +'<div class="bk-jump">👇 아래에서 반을 고르세요</div></div>';}
+ function bkIntroMore(k){var I=BKINTRO[k];if(!I)return '';
+  return '<div class="bk-intro bk-more">'
    +(I.hero?'<img class="hero" src="'+I.hero[0]+'" alt="'+esc(I.hero[1])+'" loading="lazy">':'')
    +(I.cv?'<div class="cv"><b>'+esc(I.cv[0])+'</b><ul>'+I.cv[1].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul></div>':'')
-   +'<div class="tch">'+I.t.map(function(x){return '<div class="tc1"><img src="img/teachers/'+x[1]+'.png" alt="'+esc(x[0])+' 강사" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div><b>'+esc(x[0])+'</b><em>'+esc(x[2])+'</em><span>'+esc(x[3])+'</span></div></div>';}).join('')+'</div>'
    +'<div class="fx">'+I.f.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>';}).join('')+'</div>'
    +'<div class="go"><button type="button" onclick="openPage(\'무료청강\')">첫 수업 무료로 들어 보기</button><button type="button" class="g2" onclick="openPage(\'강사소개\')">강사 전체 보기</button></div></div>';}
  window.bkStore=function(cat){
@@ -24115,7 +24119,7 @@ header .ddown a:hover{color:var(--pw)!important;background:var(--piv)!important}
    +'<div class="bk-tabs" id="bkTabs">'+tabs+'</div>'+bkIntro(C.k)
    +'<div class="bk-shelf"><div class="bk-sh-t"><b>'+esc(C.k)+' 책방</b><span>'+(L.length?L.length+'개 반':'')+'</span></div>'+body
    +'<div class="bk-note">반을 누르면 선생님 · 시간 · 달력이 한 화면에 나옵니다</div>'
-   +'<div class="bk-call"><a class="c1" href="tel:0314666969">📞 031-466-6969</a><a class="c2" href="https://pf.kakao.com/_xbxkCFX/chat" target="_blank" rel="noopener">💬 카카오톡</a></div></div></div>';
+   +'<div class="bk-call"><a class="c1" href="tel:0314666969">📞 031-466-6969</a><a class="c2" href="https://pf.kakao.com/_xbxkCFX/chat" target="_blank" rel="noopener">💬 카카오톡</a></div></div>'+bkIntroMore(C.k)+'</div>';
  };
  window.bkGo=function(cat){var pb=document.getElementById('pgbody');if(!pb)return;pb.innerHTML=bkStore(cat);
   try{var on=pb.querySelector('.bk-tabs .on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});}catch(e){}
@@ -25656,5 +25660,5 @@ function withIp(cb){var ip=S.getItem('sgaIp');if(ip)return cb(ip);fetch('https:/
 if(ad){S.setItem('sgaAd','1');withIp(function(ip){send('in',ip)});}
 addEventListener('pagehide',function(){send('out',S.getItem('sgaIp')||'')});
 }catch(e){}})();</script>
-<script>/* 12/26 16:34 대표님 「토스오전오후개강확정, 오픽정규반 모집중 넣어」 — 맨 위 고정 */(function(){function t(){var e=document.getElementById("sgTk");if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}[0,500,1500,3000,6000].forEach(function(d){setTimeout(t,d)});window.addEventListener("load",t);})();</script><script>/* 12/29 「띠는 왜 없어졌어」 — 내리면 띠가 화면 위에 붙어 계속 보이게 */(function(){var t=document.getElementById("sgTk");if(!t)return;var ph=document.createElement("div");ph.id="sgTkPh";t.parentNode.insertBefore(ph,t.nextSibling);var y0=0;function m(){if(!t.classList.contains("fx"))y0=t.getBoundingClientRect().top+scrollY;}function f(){m();var on=scrollY>y0;if(on!==t.classList.contains("fx")){ph.style.height=t.offsetHeight+"px";t.classList.toggle("fx",on);ph.classList.toggle("on",on);}}addEventListener("scroll",f,{passive:true});addEventListener("resize",function(){t.classList.remove("fx");ph.classList.remove("on");f();});f();})();</script></body>
+<script>/* 12/26 16:34 대표님 「토스오전오후개강확정, 오픽정규반 모집중 넣어」 — 맨 위 고정 */(function(){function t(){var e=document.getElementById("sgTk");if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}[0,500,1500,3000,6000].forEach(function(d){setTimeout(t,d)});window.addEventListener("load",t);})();</script><script>/* 12/29 「띠는 왜 없어졌어」 — 내리면 띠가 화면 위에 붙어 계속 보이게 */(function(){var t=document.getElementById("sgTk");if(!t)return;var ph=document.createElement("div");ph.id="sgTkPh";t.parentNode.insertBefore(ph,t.nextSibling);var y0=0;function m(){if(!t.classList.contains("fx"))y0=t.getBoundingClientRect().top+scrollY;}function f(){m();var on=scrollY>y0;if(on!==t.classList.contains("fx")){ph.style.height=t.offsetHeight+"px";t.classList.toggle("fx",on);ph.classList.toggle("on",on);}}addEventListener("scroll",f,{passive:true});addEventListener("resize",function(){t.classList.remove("fx");ph.classList.remove("on");f();});f();})();</script><style>.bk-intro.bk-top .tch{margin-bottom:6px}.bk-jump{margin-top:8px;font-size:14px;font-weight:900;color:#C62828;text-align:center}.bk-intro.bk-more{margin-top:18px}</style></body>
 </html>
