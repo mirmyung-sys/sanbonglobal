@@ -13035,6 +13035,7 @@ function sgaXGrant(){ try{ var G=sgaGrants(), t=new Date(Date.now()+9*3600e3).to
   for(var k in G.ex){ if(!SGA_XEX.test(k)) continue; var d=G.ex[k]; if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<t) continue; return true; } }catch(e){} return false; }
 function sgaXOk(){ try{ if(sgaIsMaster()) return true; }catch(e){}
  if(sgaXGrant()) return true;
+ try{ if(sgaX1yOk()) return true; }catch(e){}
  try{ if(localStorage.getItem('sga_xc')===SGA_XC_H) return true; }catch(e){} return false; }
 function _sgaXGo(){ try{ aiLsClose(); }catch(e){} var cb=window._sgaXcb; window._sgaXcb=null; if(cb) setTimeout(cb,120); }
 function _sgaXErr(t){ var er=document.getElementById('sgaXcErr'); if(er){ er.textContent=t; er.style.display='block'; } }
@@ -13086,6 +13087,22 @@ function sgaXVerify(){
  if(!u||!sid){ _sgaXErr('먼저 맨 위 「회원가입」 또는 「로그인」을 해 주세요.'); return; }
  if(!nm||p4.length!==4){ _sgaXErr('이름과 휴대폰 뒤 4자리를 넣어 주세요.'); return; }
  _sgaXErr('확인하는 중입니다…');
+ sgaX1yCheck(nm,p4,function(ok){ if(ok){ _sgaXGo(); return; } _sgaXVerifySrv(u,sid,nm,p4); });
+}
+/* 2026-12-29 대표님 「앞으로 토익하시는 분들한테는 1년권 … 학생 명부하고 상관없이 따로 보관해」
+   토익 1년권 = x1y.json(이름+뒤4자리 해시 · 끝나는 날) — 명부·수강기간과 별개. 맞으면 끝나는 날까지 모의고사 열림 */
+function sgaX1yOk(){ try{ var e=localStorage.getItem('sga_x1y')||''; var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10); return /^\d{4}-\d{2}-\d{2}$/.test(e)&&e>=t; }catch(e){ return false; } }
+function sgaX1yCheck(nm,p4,cb){
+ _sxSha('SGA1Y|'+nm+'|'+p4).then(function(h){
+  if(!h){ cb(false); return; }
+  fetch('x1y.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():{list:[]}; }).then(function(d){
+   var t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10), hit=null;
+   (d.list||[]).forEach(function(x){ if(x.h===h&&x.end>=t) hit=x; });
+   if(hit){ try{ localStorage.setItem('sga_x1y',hit.end); }catch(e){} cb(true); } else cb(false);
+  }).catch(function(){ cb(false); });
+ });
+}
+function _sgaXVerifySrv(u,sid,nm,p4){
  _sgaSrv('a=verify&uid='+encodeURIComponent(u)+'&sid='+encodeURIComponent(sid)+'&nm='+encodeURIComponent(nm)+'&p4='+p4,function(d){
   if(!d||(!d.ok&&!d.err&&!d.kicked)){ _sgaXErr('서버 준비 중입니다. 잠시 뒤 다시 해 주세요.'); return; }
   if(d.kicked){ sgaKick(); try{ aiLsClose(); }catch(e){} return; }
