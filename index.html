@@ -5591,6 +5591,8 @@ sgLb.i=0;
    <span><b>화·목</b> 1/5(화) 개강</span>
    <span><b>새벽반</b> 1/5(화) 개강</span>
    <span><b>토요반</b> 1/2(토) 개강</span>
+   <span><b>2월 개강</b> 월·수·월·목반 2/1(월) · 화·목·새벽반 2/2(화) · 토요반 1/30(토)</span>
+   <span style="cursor:pointer;background:#0F7B6C;color:#fff;border-color:#0F7B6C" onclick="openPage('강의날짜')"><b style="color:#FFE27A">📅</b> 1·2월 달력 보기 ›</span>
   </div>
  </section>
  <aside class="teachers">
@@ -25677,5 +25679,31 @@ addEventListener('pagehide',function(){send('out',S.getItem('sgaIp')||'')});
 <script>/* 12/26 16:34 대표님 「토스오전오후개강확정, 오픽정규반 모집중 넣어」 — 맨 위 고정 */(function(){function t(){var e=document.getElementById("sgTk");if(e&&document.body.firstElementChild!==e)document.body.insertBefore(e,document.body.firstChild);}[0,500,1500,3000,6000].forEach(function(d){setTimeout(t,d)});window.addEventListener("load",t);})();</script><script>/* 12/29 「띠는 왜 없어졌어」 — 내리면 띠가 화면 위에 붙어 계속 보이게 */(function(){var t=document.getElementById("sgTk");if(!t)return;var ph=document.createElement("div");ph.id="sgTkPh";t.parentNode.insertBefore(ph,t.nextSibling);var y0=0;function m(){if(!t.classList.contains("fx"))y0=t.getBoundingClientRect().top+scrollY;}function f(){m();var on=scrollY>y0;if(on!==t.classList.contains("fx")){ph.style.height=t.offsetHeight+"px";t.classList.toggle("fx",on);ph.classList.toggle("on",on);}}addEventListener("scroll",f,{passive:true});addEventListener("resize",function(){t.classList.remove("fx");ph.classList.remove("on");f();});f();})();</script><style>@media(max-width:760px){.bk-intro.bk-top{padding:14px 12px 12px}.bk-intro.bk-top h3{font-size:19px!important;line-height:1.3!important}.bk-intro.bk-top .ld{margin:4px 0 10px;font-size:13px}.bk-intro.bk-top .tch{display:flex;overflow-x:auto;gap:8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}.bk-intro.bk-top .tc1{flex:0 0 118px;flex-direction:column;text-align:center;gap:6px;padding:10px 6px;scroll-snap-align:start}.bk-intro.bk-top .tc1 img{width:60px;height:60px;flex:0 0 60px}.bk-intro.bk-top .tc1 b{font-size:15px}.bk-intro.bk-top .tc1 em{font-size:12px}.bk-intro.bk-top .tc1 span{display:none}}.bk-intro.bk-top .tch{margin-bottom:6px}.bk-jump{margin-top:8px;font-size:14px;font-weight:900;color:#C62828;text-align:center}.bk-intro.bk-more{margin-top:18px}</style><script>/* 2026-12-29 23:4x 대표님 「카톡·전화·플레이스 누르는 사람 있어?」 — 첫 화면 버튼 3개(전화·카톡·플레이스) 클릭을 날짜별로 셈: cta_tel_YYYYMMDD 등 */
 document.addEventListener('click',function(e){try{var a=e.target.closest&&e.target.closest('#sgHero .cta a');if(!a)return;var k=/tel/.test(a.className)?'tel':/kakao/.test(a.className)?'kakao':'place';var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10).replace(/-/g,'');sgaHit('cta_'+k+'_'+d);sgaHit('cta_'+k);}catch(x){}},true);</script><script>/* 2026-12-29 23:4x 대표님 「아키 AI 강의실 56회 신기하니까 맨 위로」 — 소식 영역 맨 위에 아키 AI 강의실 */
 (function(){function up(){var h=document.getElementById('heroShelf'),a=document.getElementById('akDemo');if(h&&a&&h.firstElementChild!==a)h.insertBefore(a,h.firstElementChild);}up();try{var h=document.getElementById('heroShelf');if(h)new MutationObserver(up).observe(h,{childList:true});}catch(e){}addEventListener('load',up);})();</script><script>/* 2026-12-29 23:5x 대표님 「수강신청·레벨테스트·강사소개·오시는길·유튜브·인스타·블로그·카카오채널·당근·수강후기 쓰기 맨 위로 · 공지사항 그 밑에」 — 머리말(공지사항 줄) 바로 밑으로 옮김 */
-(function(){function mv(){try{var h=document.querySelector('body>header'),q=document.querySelector('.quickbar'),s=document.querySelector('.snsbar.snsbar-top');if(!h||!q||!s)return;if(h.nextElementSibling===q&&q.nextElementSibling===s)return;h.parentNode.insertBefore(q,h.nextSibling);q.parentNode.insertBefore(s,q.nextSibling);}catch(e){}}mv();addEventListener('DOMContentLoaded',mv);addEventListener('load',mv);})();</script></body>
+(function(){function mv(){try{var h=document.querySelector('body>header'),q=document.querySelector('.quickbar'),s=document.querySelector('.snsbar.snsbar-top');if(!h||!q||!s)return;if(h.nextElementSibling===q&&q.nextElementSibling===s)return;h.parentNode.insertBefore(q,h.nextSibling);q.parentNode.insertBefore(s,q.nextSibling);}catch(e){}}mv();addEventListener('DOMContentLoaded',mv);addEventListener('load',mv);})();</script><style>/* 2026-12-29 24시 대표님 「지금 광고하는 것만 딱 보이게 · 중구난방」 — 지금 모집 중 */
+#sgNow{max-width:1100px;margin:14px auto 6px;padding:0 12px;font-family:Pretendard,'Noto Sans KR',sans-serif}
+#sgNow h2{margin:0 0 10px;font-size:22px;font-weight:900;color:#0A5148;display:flex;align-items:center;gap:8px}
+#sgNow h2 i{font-style:normal;background:#E5484D;color:#fff;font-size:12px;padding:3px 9px;border-radius:999px;animation:sgNowB 1.2s ease-in-out infinite}
+@keyframes sgNowB{50%{opacity:.55}}
+#sgNow .g{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:900px){#sgNow .g{grid-template-columns:repeat(4,1fr)}}
+#sgNow a{position:relative;display:block;text-decoration:none;border-radius:16px;padding:40px 14px 44px;min-height:132px;box-shadow:0 4px 14px rgba(10,81,72,.14);color:#fff}
+#sgNow a b{display:block;font-size:19px;line-height:1.25;font-weight:900;margin:0 0 6px}
+#sgNow a small{display:block;font-size:13px;line-height:1.4;font-weight:700;opacity:.95}
+#sgNow a em{position:absolute;left:14px;top:12px;font-style:normal;font-size:11.5px;font-weight:900;background:#FFE27A;color:#7A2E0E;padding:2px 8px;border-radius:999px}
+#sgNow a u{position:absolute;right:12px;bottom:10px;text-decoration:none;font-size:13px;font-weight:900;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px}
+#sgNow a.c1{background:linear-gradient(135deg,#C9392C,#E5484D)}
+#sgNow a.c2{background:linear-gradient(135deg,#0A5148,#0F7B6C)}
+#sgNow a.c3{background:linear-gradient(135deg,#B85A0A,#E08A1E)}
+#sgNow a.c4{background:linear-gradient(135deg,#6B3A8E,#8E5BB5)}
+</style>
+<script>(function(){function mk(){try{if(document.getElementById('sgNow'))return;var s=document.querySelector('.snsbar.snsbar-top');if(!s)return;var eb=Date.now()<new Date('2027-01-03T00:00:00+09:00').getTime();
+var it=[
+ ['c1','개설 확정','토익 스파르타<br>초급·중급','1월 개강 · 송윤정 강사',"openPage('과목_toeic')"],
+ ['c2','1/5(화) 개강','새벽반 영어회화<br>STEP 1','화·수·목 아침 7:30~8:30 · 김현정',"openPage('과목_english')"],
+ ['c3','개설 확정','토스 오전·오후반','화·목 10:00 김현정 · 16:00 켈리<br>오픽·토스 저녁반 2월 모집',"openPage('과목_toss')"],
+ eb?['c4','~1/2(토)','겨울방학 얼리버드','등록하면 교재 1권 무료 증정<br>+ 메가커피 쿠폰',"openPage('겨울방학특강')"]
+   :['c4','모집중','직장인 영어회화','회사 제출 서류 바로 발급 · 동료 2인 동반 할인',"openPage('과목_english')"]];
+var d=document.createElement('section');d.id='sgNow';d.innerHTML='<h2>지금 모집 중 <i>NOW</i></h2><div class="g">'+it.map(function(x){return '<a href="#" class="'+x[0]+'" onclick="try{sgaHit(\'now_'+x[0]+'\')}catch(e){};'+x[4]+';return false;"><em>'+x[1]+'</em><b>'+x[2]+'</b><small>'+x[3]+'</small><u>자세히 ›</u></a>';}).join('')+'</div>';
+s.parentNode.insertBefore(d,s.nextSibling);}catch(e){}}
+mk();addEventListener('DOMContentLoaded',mk);addEventListener('load',function(){mk();var n=document.getElementById('sgNow'),s=document.querySelector('.snsbar.snsbar-top');if(n&&s&&s.nextElementSibling!==n)s.parentNode.insertBefore(n,s.nextSibling);});})();</script></body>
 </html>
