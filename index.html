@@ -25702,7 +25702,7 @@ document.addEventListener('click',function(e){try{var a=e.target.closest&&e.targ
 var it=[
  ['c1','개설 확정','토익 스파르타<br>초급·중급','1월 개강 · 송윤정 강사',"openPage('과목_toeic')"],
  ['c2','1/5(화) 개강','새벽반 영어회화<br>STEP 1','화·수·목 아침 7:30~8:30 · 김현정',"openPage('과목_english')"],
- ['c3','개설 확정','토스 오전·오후·저녁반','화·목 10:00 김현정 · 16:00 켈리<br>월·수 저녁 8:00 최자운',"openPage('과목_toss')"],
+ ['c3','개설 확정','토스 오전·오후·저녁반','오전 김현정 · 오후 켈리<br>저녁 최자운 강사',"openPage('과목_toss')"],
  eb?['c4','~1/2(토)','겨울방학 얼리버드','등록하면 교재 1권 무료 증정<br>+ 메가커피 쿠폰',"openPage('겨울방학특강')"]
    :['c4','모집중','직장인 영어회화','회사 제출 서류 바로 발급 · 동료 2인 동반 할인',"openPage('과목_english')"]];
 var d=document.createElement('section');d.id='sgNow';d.innerHTML='<h2>지금 모집 중 <i>NOW</i></h2><div class="g">'+it.map(function(x){return '<a href="#" class="'+x[0]+'" onclick="try{sgaHit(\'now_'+x[0]+'\')}catch(e){};'+x[4]+';return false;"><em>'+x[1]+'</em><b>'+x[2]+'</b><small>'+x[3]+'</small><u>자세히 ›</u></a>';}).join('')+'</div>';
