@@ -115,7 +115,7 @@
   }
   function wm() { return (typeof window.sgaQzWM === 'function') ? window.sgaQzWM() : ''; }
   function shell(inner) {
-    var w = $('akx'); if (!w) { w = document.createElement('div'); w.id = 'akx'; document.body.appendChild(w); }
+    var w = $('akx'); if (!w) { w = document.createElement('div'); w.id = 'akx'; w.setAttribute('data-nop-keep','1'); w.className='np-keep'; /* 시험 화면의 시각·금액을 가격 숨김이 지우지 않게 */ document.body.appendChild(w); }
     w.innerHTML = inner; document.body.style.overflow = 'hidden';
     w.oncontextmenu = function (e) { e.preventDefault(); };
     w.oncopy = function (e) { e.preventDefault(); };
