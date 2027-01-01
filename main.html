@@ -13184,7 +13184,10 @@ var AKX_SETS={
  jl:{nm:'JLPT',sets:[{id:'jlpt_n3_2',nm:'JLPT N3 실전 2회 · 최근 3년 경향',d:'102문항 · 140분',g:['jlpt']},{id:'jlpt_n3',nm:'JLPT N3 실전 1회',d:'102문항 · 140분',g:['jlpt']},{id:'jlpt_n2_2',nm:'JLPT N2 실전 2회 · 최근 3년 경향',d:'107문항 · 155분',g:['jlpt']},{id:'jlpt_n2',nm:'JLPT N2 실전 1회',d:'107문항 · 155분',g:['jlpt']},{id:'jlpt_n1',nm:'JLPT N1 실전 1회 · 최근 3년 경향',d:'96문항 · 165분',g:['jlpt']},{id:'jlpt_n4',nm:'JLPT N4 실전 1회',d:'85문항 · 115분',g:['jlpt']}]},
  hs:{nm:'HSK',sets:[{id:'hsk3_2',nm:'HSK 3급 실전 2회 · 최근 3년 경향',d:'80문항 · 약 90분',g:['hsk']},{id:'hsk3',nm:'HSK 3급 실전 1회',d:'80문항 · 약 90분',g:['hsk']},{id:'hsk4_2',nm:'HSK 4급 실전 2회 · 최근 3년 경향',d:'100문항 · 약 105분',g:['hsk']},{id:'hsk4',nm:'HSK 4급 실전 1회',d:'100문항 · 약 105분',g:['hsk']},{id:'hsk5_2',nm:'HSK 5급 실전 2회 · 최근 3년 경향',d:'100문항 · 약 125분',g:['hsk']},{id:'hsk5',nm:'HSK 5급 실전 1회',d:'100문항 · 약 125분',g:['hsk']},{id:'hsk6',nm:'HSK 6급 실전 1회 · 최근 3년 경향',d:'101문항 · 약 135분',g:['hsk']}]}};
 function akxSetOf(id){ for(var k in AKX_SETS){ var L=AKX_SETS[k].sets; for(var i=0;i<L.length;i++) if(L[i].id===id) return L[i]; } return null; }
+/* 2027-01-01 대표님 「토익·토스·오픽 1회는 등록 안 하신 분도 제공, 200문항」 — 아래 세 회차는 누구나 */
+var SGA_QZ_FREE={toeic_b1:1,tos_1:1,opic_1:1};
 function sgaQzState(id){
+ if(SGA_QZ_FREE[id||'toeic_b1']) return {who:true,win:{open:true,past:false,from:'',to:'언제든'},id:'free',free:true};
  var G=sgaGrants(), st=akxSetOf(id||'toeic_b1'), gid='';
  if(st) for(var i=0;i<st.g.length;i++){ if(st.g[i] in G.ex){ gid=st.g[i]; break; } }
  var master=false; try{ master=sgaIsMaster(); }catch(e){}
@@ -13202,7 +13205,7 @@ function sgaQzBanner(pre){
   if(X.soon){ rows+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E7CDB5"><div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px;font-weight:900;color:#1A1A18">'+st.nm+'</b><span style="display:block;font-size:12.5px;font-weight:700;color:#3d3833">'+st.d+' · <b>업데이트 예정</b>입니다</span></div>'
    +'<span style="flex:none;height:42px;line-height:42px;padding:0 12px;border-radius:10px;background:#8A7E72;color:#fff;font-size:14px;font-weight:900">업데이트 예정</span></div>'; return; }
   if(!S.who){ s='입장코드를 넣으면 바로 시작합니다 · 입장코드는 데스크·담당 강사님께'; btn='🔑 입장코드'; on=true; }
-  else if(S.win.open){ s='<b>지금 열려 있습니다</b>'+(S.win.to&&S.win.to!=='언제든'?' · '+S.win.to+'까지':' · 입장코드 확인됨'); btn='▶ 실전 시작'; }
+  else if(S.win.open){ s='<b>지금 열려 있습니다</b>'+(S.free?' · 누구나 무료':S.win.to&&S.win.to!=='언제든'?' · '+S.win.to+'까지':' · 입장코드 확인됨'); btn='▶ 실전 시작'; }
   else if(S.win.past){ s='등록 기간이 끝나 닫혔습니다 · 재등록하시면 다시 열립니다'; btn='🔒 닫힘'; }
   else { s='<b>'+S.win.from+'</b>에 열립니다 · '+S.win.to+'까지 7일간'; btn='🔒 '+S.win.from; }
   rows+='<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid #E7CDB5"><div style="flex:1;min-width:0"><b style="display:block;font-size:14.5px;font-weight:900;color:#1A1A18">'+st.nm+'</b><span style="display:block;font-size:12.5px;font-weight:700;color:#3d3833">'+st.d+' · '+s+'</span></div>'
@@ -13252,7 +13255,7 @@ function sgaQzOpen(id){
  if(!S.win.open){ aiLockShowSimple('아키 시험문제풀이반 · '+st.nm, S.win.past?'등록 기간이 끝나 닫혔습니다. 재등록하시면 다시 열립니다.':('<b>'+S.win.from+' ~ '+S.win.to+'</b> 7일 동안 열립니다.')); return; }
  var go=function(){ window.AKX.start(id); };
  if(window.AKX) return go();
- var sc=document.createElement('script'); sc.src='exam/akx.js?v=20261002d'; sc.onload=go; sc.onerror=function(){ aiLockShowSimple('아키 시험문제풀이반','시험 화면을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); }; document.head.appendChild(sc);
+ var sc=document.createElement('script'); sc.src='exam/akx.js?v=20270101a'; sc.onload=go; sc.onerror=function(){ aiLockShowSimple('아키 시험문제풀이반','시험 화면을 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.'); }; document.head.appendChild(sc);
 }
 function aiJoinShow(t){
  var m=document.createElement('div');m.className='sp-modal on';m.id='lsModal';
@@ -16801,6 +16804,12 @@ function sgHoverize(){
    index.html#ai-free → AI 학습관 + 1과 무료 맛보기까지 자동으로 열립니다
    앱의 「무료 체험관 입장」이 이 주소를 씁니다. 경로: 앱 버튼 → 맛보기, 두 번이면 끝. */
 /* 2026-09-17 — sanbonglobal.com/#p=영어 로 들어오면 그 페이지가 바로 열립니다 */
+(function(){ /* #exam=toeic_b1 로 들어오면 무료 회차를 바로 엽니다 */
+ var m=/^#exam=([a-z0-9_]+)$/.exec(location.hash||''); if(!m||!SGA_QZ_FREE[m[1]])return; var n=0;
+ var st=document.createElement('style');st.textContent='#gjPop,#scPop,#introSplash{display:none!important}';document.head.appendChild(st);
+ var t=setInterval(function(){ if(++n>100){clearInterval(t);return;} if(typeof sgaQzOpen!=='function'||document.readyState==='loading')return; clearInterval(t);
+  try{var sp=document.getElementById('introSplash');if(sp)sp.style.display='none';document.body.classList.remove('scPop');}catch(e){}
+  setTimeout(function(){ sgaQzOpen(m[1]); },300); },100); })();
 (function(){
  var h=(location.hash||'');
  if(h.indexOf('#p=')!==0)return;
