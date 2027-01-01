@@ -349,6 +349,15 @@
     AU.onpause = function () { if (!AU.ended && !S.done && S.si === D.sections.indexOf(sec)) setTimeout(function () { try { AU.play(); } catch (e) { } }, 300); };
     AU.onended = function () { AU.onpause = null; setTimeout(function () { between(D.sections.indexOf(sec)); }, 1500); };
     AU.onerror = function () { var e = $('akxTm'); if (e) e.textContent = '음성 오류'; };
+    /* 2027-01-01 대표님 「이거 뭐야?」 — 시작 안내 방송 설명 + 건너뛰기 */
+    if (cues[0] && cues[0].t > 8) {
+      var sk = document.createElement('div'); sk.id = 'akxSkip'; sk.setAttribute('role', 'status');
+      sk.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:2147483000;width:min(440px,calc(100vw - 28px));background:#0b4a50;color:#fff;border-radius:18px;padding:18px;text-align:center;font-size:18px;font-weight:700;line-height:1.5;box-shadow:0 12px 34px rgba(0,0,0,.3)';
+      sk.innerHTML = '지금 나오는 영어는 시험 안내 방송입니다<br><span style="font-weight:500;font-size:16px">진짜 시험도 이렇게 시작합니다</span><button type="button" style="display:block;width:100%;min-height:54px;margin-top:12px;border:0;border-radius:12px;background:#ffd23f;color:#14302f;font:inherit;font-size:19px;cursor:pointer">건너뛰고 1번부터 듣기</button>';
+      sk.querySelector('button').onclick = function () { try { AU.currentTime = cues[0].t; AU.play(); } catch (e) { } sk.remove(); };
+      document.body.appendChild(sk);
+      var si = setInterval(function () { if (!sk.isConnected || !AU || AU.currentTime >= cues[0].t || !$('akxTm')) { clearInterval(si); sk.remove(); } }, 300);
+    }
     var p = AU.play(); if (p && p.catch) p.catch(function () {
       confirmBox('듣기 음성을 시작하려면 아래 버튼을 눌러 주세요.', '듣기 시작', function () { AU.play(); });
     });
