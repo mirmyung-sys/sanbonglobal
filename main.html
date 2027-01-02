@@ -25572,9 +25572,12 @@ var n=0,t=setInterval(function(){if(put()||++n>40)clearInterval(t);},300);
  function mem(){try{return sgaIsMember();}catch(e){return false;}}
  var TO=/^(toeic|toeicB|tc_)/;
  var _so=window.sgaSubjOpen;
- if(_so) window.sgaSubjOpen=function(sj){ if(_so(sj)) return true; return mem()&&!TO.test(String(sj||'')); };
+ /* 2027-01-02 00:53 대표님 「응」(회원가입만 한 분은 1강만) + 「토익생에게는 전부」 → 12/03 「회원 전부 열림」 대체. 명부 확인된 등록생(과목 무관·기간 안)이면 강의·영상 전부, 가입만 한 회원은 1강. 회원 토익 모의고사 1회는 그대로 */
+ function enr(){try{if(!mem())return false;if(sgaX1yOk())return true;var G=sgaGrants(),t=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),k,d;if(G.all)return true;for(k in G.lang)return true;for(k in G.ex){d=G.ex[k];if(d&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&d<t)continue;return true;}}catch(e){}return false;}
+ window.sgaEnrolled=enr;
+ if(_so) window.sgaSubjOpen=function(sj){ if(_so(sj)) return true; return enr()&&!TO.test(String(sj||'')); };
  var _vo=window._sgvOpen;
- if(_vo) window._sgvOpen=function(c){ if(_vo(c)) return true; return mem(); };
+ if(_vo) window._sgvOpen=function(c){ if(_vo(c)) return true; return enr(); };
  var _xo=window.sgxOpen;
  if(_xo) window.sgxOpen=function(k){
   try{ if(k==='toeicM'&&mem()&&!(sgxHas(k)||sgaXOk())){ var d=new Date(Date.now()+9*3600e3).toISOString().slice(0,10),f=localStorage.getItem('sga_xfree1');
